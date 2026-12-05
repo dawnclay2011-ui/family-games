@@ -517,7 +517,20 @@ test("pages and scripts do not publish private or sibling routes", () => {
     assert.match(html, /form-action 'none'/);
   }
   const rootIndex = readFileSync(join(repo, "index.html"), "utf8");
-  assert.equal(rootIndex.includes("daily"), false);
+  // Each boy starts on his own page. The home page does not open the shared
+  // daily index, a preview, or a score.
+  const hrefs = [...rootIndex.matchAll(/href="([^"]*)"/g)].map((match) => match[1]);
+  assert.deepEqual(hrefs, [
+    "daily/cam/",
+    "daily/christian/",
+    "case-files/",
+    "food-truck/",
+  ]);
+  assert.match(rootIndex, /My day: Cam/);
+  assert.match(rootIndex, /My day: Christian/);
+  assert.equal(rootIndex.includes("preview"), false);
+  assert.equal(hrefs.some((href) => href.includes("?")), false);
+  assert.equal(/\b(score|points|best|rank)\b/i.test(rootIndex), false);
   const js = readFileSync(join(daily, "checklist.js"), "utf8");
   const model = readFileSync(join(daily, "checklist-model.js"), "utf8");
   assert.equal((js.match(/fetch\(/g) || []).length, 1);
