@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<title>Yeast Balloon Lab — Biology</title>
+<style>
+ *{box-sizing:border-box}
+ :root{color-scheme:dark}
+ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1115;color:#e8e8e8;line-height:1.45}
+ header{padding:14px 18px;background:#151922;border-bottom:1px solid #2a2f3a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+ h1{margin:0;font-size:1.2rem;color:#f4a261;letter-spacing:.5px;line-height:1.3}
+ h2{margin:0 0 8px;font-size:1.15rem}
+ h3{color:#f4a261;margin:14px 0 6px;font-size:1rem}
+ main{max-width:900px;margin:16px auto;padding:0 12px 40px}
+ .panel{background:#171b24;border:1px solid #2a2f3a;border-radius:10px;padding:16px;margin-bottom:14px}
+ button{font:inherit;font-weight:600;background:#f4a261;color:#111;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 0 0;max-width:100%;white-space:normal}
+ button.sec{background:#2a2f3a;color:#e8e8e8}
+ button:disabled{cursor:default;opacity:.9}
+ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f4a261;outline-offset:2px}
+ .good{color:#7bd389}.bad{color:#ef6f6c}.warn{color:#f4a261}.muted{color:#9aa3b2;font-size:.9rem}
+ .report{margin:10px 0}.rstat{display:block;margin-top:4px;font-weight:600;font-size:.95rem}
+ button.rep{background:#7bd389}button.rep.small{font-size:.85rem;padding:7px 12px}button.rep.sent{background:#2a9d8f;color:#fff}
+ button.alt{background:#2a2f3a;color:#e8e8e8}
+ button.small{font-size:.85rem;padding:7px 12px}
+ .tag{display:inline-block;background:#2a2f3a;color:#f4a261;border-radius:6px;padding:3px 8px;font-size:.8rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+ .stake{border-left:3px solid #f4a261;padding:6px 10px;color:#c9cfd9;background:#1b202b;border-radius:0 6px 6px 0;margin:10px 0}
+ .goal{font-size:1.08rem;background:#1e2330;border:1px solid #f4a261;border-radius:8px;padding:12px 14px;margin:12px 0}
+ .note{background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin-top:10px}
+ .hint{color:#9aa3b2;font-size:.9rem;margin:4px 0 0}
+ .hint.bad{color:#ef6f6c;font-weight:600}
+ .hint.good{color:#7bd389;font-weight:600}
+ label.lbl{display:block;font-weight:700;margin:12px 0 4px}
+ input[type=text],textarea{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid #39404f;background:#0f1115;color:#e8e8e8;width:100%}
+ textarea{min-height:160px;line-height:1.45;resize:vertical}
+ ol.steps{margin:8px 0 0;padding-left:1.2rem}
+ ol.steps li{margin:6px 0}
+ .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table{width:100%;border-collapse:collapse}
+ table.meas th,table.meas td{padding:8px 6px;border-bottom:1px solid #2a2f3a;vertical-align:top;text-align:left}
+ table.meas thead th{color:#9aa3b2;font-size:.78rem;letter-spacing:.4px;text-transform:uppercase;text-align:center}
+ table.meas th[scope=row]{color:#f4a261;font-size:.95rem;white-space:nowrap;width:5.2rem}
+ table.meas caption{caption-side:bottom;text-align:left;padding-top:8px;color:#9aa3b2;font-size:.9rem}
+ input.meas{text-align:center;padding:10px 6px}
+ input.meas.ok{border-color:#2a9d8f}
+ input.meas.bad{border-color:#ef6f6c}
+ input.meas.warn{border-color:#f4a261}
+ .cellhint{font-size:.78rem;line-height:1.25;margin-top:4px}
+ .cellhint:empty{display:none}
+ .cellhint.bad{color:#ef6f6c;font-weight:600}
+ .cellhint.warn{color:#f4a261;font-weight:600}
+ .check{list-style:none;padding:0;margin:8px 0 0}
+ .check li{display:flex;gap:10px;align-items:flex-start;background:#1e2330;border-radius:8px;padding:10px 12px;margin-top:8px;border-left:3px solid #39404f}
+ .check li.pass{border-left-color:#7bd389}
+ .mark{font-weight:800;width:1.2rem;color:#9aa3b2;flex:none}
+ .check li.pass .mark{color:#7bd389}
+ .status{color:#9aa3b2;font-size:.9rem}
+ svg.graph{width:100%;height:auto;display:block;background:#12151c;border-radius:8px;border:1px solid #2a2f3a;margin-top:12px}
+ svg.graph text{font-family:system-ui,Segoe UI,Arial,sans-serif}
+ .legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:10px 0 0;margin:0}
+ .legend li{display:flex;align-items:center;gap:8px;font-weight:600}
+ .verbatim{white-space:pre-wrap;word-wrap:break-word;background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin:8px 0}
+ table.preview td,table.preview th{text-align:center;padding:6px;border-bottom:1px solid #2a2f3a}
+ table.preview th:first-child,table.preview td:first-child{text-align:left}
+ a{color:#f4a261}
+ .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ @media (max-width:700px){
+  table.meas thead{display:none}
+  table.meas,table.meas tbody,table.meas tr,table.meas td,table.meas th{display:block;width:100%}
+  table.meas tr{border:1px solid #2a2f3a;border-radius:8px;margin:0 0 10px;padding:8px 10px}
+  table.meas td,table.meas th{border:none;padding:6px 0}
+  table.meas td::before{content:attr(data-label);display:block;font-size:.75rem;color:#9aa3b2;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+  table.meas th[scope=row]{padding-bottom:2px}
+  table.meas caption{padding:0 0 8px}
+ }
+</style>
+</head>
+<body>
+<header>
+ <h1>Biology — Yeast Balloon Lab</h1>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <section class="panel">
+  <span class="tag">Biology lab</span>
+  <h2 style="margin-top:8px">Yeast and balloons</h2>
+  <p class="goal" id="goal"><b>Finish line: all 12 measurements, a labeled graph, and your own conclusion.</b></p>
+  <div class="stake" id="safety"><b>Safety.</b> An adult checks the water temperature. Use warm tap water, about 110 °F, never boiling. Boiling water can kill the yeast, and it can burn you.</div>
+  <ol class="steps">
+   <li>Set out four bottles. Each one gets the same warm tap water and one packet of yeast.</li>
+   <li>Sugar is the only thing you change: 0 tablespoons, 1 tablespoon, 2 tablespoons, and 3 tablespoons. One bottle for each amount.</li>
+   <li>Stretch a balloon over the opening of each bottle.</li>
+   <li>At 10 minutes, 20 minutes, and 30 minutes, measure the circumference of each balloon in centimeters.</li>
+  </ol>
+  <p class="hint">Yeast uses sugar and gives off carbon dioxide gas. That gas inflates the balloon. The bottle with 0 tablespoons is the control: same water, same yeast, no sugar. Circumference means the distance around the widest part of the balloon. A string and a ruler works. You decide what your numbers show. This page will not write that for you.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <p class="muted">The lab is finished only when all three pass. There is no skip.</p>
+  <ul class="check" id="checklist">
+   <li id="ck1"><span class="mark" id="m1" aria-hidden="true">○</span><div><b>All 12 measurements are valid</b><div class="status" id="s1"></div></div></li>
+   <li id="ck2"><span class="mark" id="m2" aria-hidden="true">○</span><div><b>Both axis labels pass</b><div class="status" id="s2"></div></div></li>
+   <li id="ck3"><span class="mark" id="m3" aria-hidden="true">○</span><div><b>Conclusion passes the minimum check</b><div class="status" id="s3"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status">
+   <b class="good">Lab finished.</b>
+   <span id="doneWhen"></span>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="tableHead">
+  <h2 id="tableHead">Data table</h2>
+  <p class="hint" id="tableHint">Each cell needs a number and the unit cm, like 24 cm or 24.5 cm. A bare number or a different unit will not count. Stay between 0 and 200 cm — if you land outside that, double-check that measurement.</p>
+  <div class="scroll">
+   <table class="meas">
+    <caption>Balloon circumference for each bottle. Sugar is the only difference.</caption>
+    <thead>
+     <tr>
+      <th scope="col">Sugar</th>
+      <th scope="col">10 min</th>
+      <th scope="col">20 min</th>
+      <th scope="col">30 min</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th scope="row">0 tbsp</th>
+      <td data-label="10 min"><input class="meas" id="c-0-10" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="0 tablespoons at 10 minutes, circumference" aria-describedby="h-0-10"><div class="cellhint" id="h-0-10"></div></td>
+      <td data-label="20 min"><input class="meas" id="c-0-20" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="0 tablespoons at 20 minutes, circumference" aria-describedby="h-0-20"><div class="cellhint" id="h-0-20"></div></td>
+      <td data-label="30 min"><input class="meas" id="c-0-30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="0 tablespoons at 30 minutes, circumference" aria-describedby="h-0-30"><div class="cellhint" id="h-0-30"></div></td>
+     </tr>
+     <tr>
+      <th scope="row">1 tbsp</th>
+      <td data-label="10 min"><input class="meas" id="c-1-10" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="1 tablespoon at 10 minutes, circumference" aria-describedby="h-1-10"><div class="cellhint" id="h-1-10"></div></td>
+      <td data-label="20 min"><input class="meas" id="c-1-20" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="1 tablespoon at 20 minutes, circumference" aria-describedby="h-1-20"><div class="cellhint" id="h-1-20"></div></td>
+      <td data-label="30 min"><input class="meas" id="c-1-30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="1 tablespoon at 30 minutes, circumference" aria-describedby="h-1-30"><div class="cellhint" id="h-1-30"></div></td>
+     </tr>
+     <tr>
+      <th scope="row">2 tbsp</th>
+      <td data-label="10 min"><input class="meas" id="c-2-10" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="2 tablespoons at 10 minutes, circumference" aria-describedby="h-2-10"><div class="cellhint" id="h-2-10"></div></td>
+      <td data-label="20 min"><input class="meas" id="c-2-20" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="2 tablespoons at 20 minutes, circumference" aria-describedby="h-2-20"><div class="cellhint" id="h-2-20"></div></td>
+      <td data-label="30 min"><input class="meas" id="c-2-30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="2 tablespoons at 30 minutes, circumference" aria-describedby="h-2-30"><div class="cellhint" id="h-2-30"></div></td>
+     </tr>
+     <tr>
+      <th scope="row">3 tbsp</th>
+      <td data-label="10 min"><input class="meas" id="c-3-10" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="3 tablespoons at 10 minutes, circumference" aria-describedby="h-3-10"><div class="cellhint" id="h-3-10"></div></td>
+      <td data-label="20 min"><input class="meas" id="c-3-20" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="3 tablespoons at 20 minutes, circumference" aria-describedby="h-3-20"><div class="cellhint" id="h-3-20"></div></td>
+      <td data-label="30 min"><input class="meas" id="c-3-30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="3 tablespoons at 30 minutes, circumference" aria-describedby="h-3-30"><div class="cellhint" id="h-3-30"></div></td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="graphHead">
+  <h2 id="graphHead">Graph</h2>
+  <p class="hint">Type both axis labels yourself. The page will not fill them in. X-axis: mention time, with the unit min or minutes. Y-axis: mention circumference or size, with cm.</p>
+  <label class="lbl" for="xLabel">X-axis label</label>
+  <input id="xLabel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="xHint">
+  <p class="hint" id="xHint"></p>
+  <label class="lbl" for="yLabel">Y-axis label</label>
+  <input id="yLabel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="yHint">
+  <p class="hint" id="yHint"></p>
+  <svg id="graph" class="graph" role="img" aria-labelledby="graphTitle graphDesc" viewBox="0 0 640 420"></svg>
+  <ul class="legend" id="legend" aria-label="Sugar amounts"></ul>
+  <p class="hint">One line for each sugar amount. Time is on the x-axis and circumference is on the y-axis. A missing dot means that cell is not a valid measurement yet.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="concHead">
+  <h2 id="concHead">Conclusion</h2>
+  <p class="hint">Write this yourself. The box starts empty, and the page will not put words in it.</p>
+  <label class="lbl" for="conclusion">Your conclusion</label>
+  <textarea id="conclusion" aria-describedby="cHint cMore" autocomplete="off" spellcheck="true"></textarea>
+  <p class="hint" id="cHint"></p>
+  <p class="muted" id="cMore"></p>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically.</p>
+  <button type="button" class="sec" id="clearBtn">Start this lab over</button>
+  <p><a href="../../">Family Games</a></p>
+ </section>
+</main>
+<script>
+const KEY = "biologyYeastBalloonLab";
+const PREVIEW = false;
+const SUGARS = [0, 1, 2, 3];
+const TIMES = [10, 20, 30];
+const SERIES = [
+ {sugar:0, color:"#f4f1de", dash:""},
+ {sugar:1, color:"#f4a261", dash:"8 5"},
+ {sugar:2, color:"#56B4E9", dash:""},
+ {sugar:3, color:"#7bd389", dash:"2 4"}
+];
+const UNIT_HINT = "Add the unit — like 24 cm";
+const RANGE_HINT = "Double-check that measurement.";
+const CONC_HINT = "Say whether more sugar made more gas, and point to a number from your table.";
+let finishedAt = null;
+let reportShown = false;
+
+function parseMeasurement(raw){
+ const s = String(raw == null ? "" : raw).trim();
+ if (!s) return {ok:false, empty:true};
+ const m = s.match(/^(-?\d+(?:\.\d+)?)\s*cm\.?$/i);
+ if (!m) return {ok:false, unit:true};
+ const n = parseFloat(m[1]);
+ if (m[1].charAt(0) === "-" || !isFinite(n) || n < 0 || n > 200) return {ok:false, range:true, n:n};
+ return {ok:true, n:n};
+}
+function xCheck(raw){
+ const t = String(raw || "").trim().toLowerCase();
+ if (!t) return {ok:false, hint:"Type the x-axis label yourself. Mention time, and include the unit min or minutes."};
+ const hasTime = /\btime\b/.test(t);
+ const hasUnit = /\b(?:minutes|min)\b/.test(t);
+ if (hasTime && hasUnit) return {ok:true, hint:""};
+ if (hasTime) return {ok:false, hint:"Add the unit for time — min or minutes."};
+ return {ok:false, hint:"The x-axis should mention time, with the unit min or minutes."};
+}
+function yCheck(raw){
+ const t = String(raw || "").trim().toLowerCase();
+ if (!t) return {ok:false, hint:"Type the y-axis label yourself. Mention circumference or size, and include cm."};
+ const hasWhat = /\b(?:circumference|size)s?\b/.test(t);
+ const hasCm = /\bcm\b/.test(t);
+ if (hasWhat && hasCm) return {ok:true, hint:""};
+ if (hasWhat) return {ok:false, hint:"Add the unit cm to the y-axis label."};
+ return {ok:false, hint:"The y-axis should say circumference or size, and include cm."};
+}
+function sentenceCount(text){
+ const shielded = String(text).replace(/(\d)\.(\d)/g, "$1#$2");
+ return shielded.split(/[.!?]+/).map(function(s){ return s.trim(); }).filter(function(s){
+  const words = s.match(/[A-Za-z]+(?:'[A-Za-z]+)*/g) || [];
+  return words.length >= 2;
+ }).length;
+}
+function citesOwn(text, numbers){
+ if (!numbers.length) return false;
+ const re = /(\d+(?:\.\d+)?)\s*cm\b/gi;
+ let m;
+ while ((m = re.exec(text))) {
+  const n = parseFloat(m[1]);
+  if (numbers.some(function(v){ return Math.abs(v - n) < 1e-6; })) return true;
+ }
+ return false;
+}
+function conclusionCheck(text, numbers){
+ const t = String(text || "").trim();
+ const count = sentenceCount(t);
+ const sugar = /\bsugars?\b/i.test(t);
+ const cited = citesOwn(t, numbers);
+ return {ok: count >= 2 && sugar && cited, count:count, sugar:sugar, cited:cited};
+}
+function readCells(){
+ const out = [];
+ SUGARS.forEach(function(sugar){
+  TIMES.forEach(function(time){
+   const id = "c-" + sugar + "-" + time;
+   const raw = document.getElementById(id).value;
+   out.push({sugar:sugar, time:time, id:id, raw:raw, parsed:parseMeasurement(raw)});
+  });
+ });
+ return out;
+}
+function validNumbers(cells){
+ return cells.filter(function(c){ return c.parsed.ok; }).map(function(c){ return c.parsed.n; });
+}
+function labState(){
+ const cells = readCells();
+ const nums = validNumbers(cells);
+ const x = xCheck(document.getElementById("xLabel").value);
+ const y = yCheck(document.getElementById("yLabel").value);
+ const conc = conclusionCheck(document.getElementById("conclusion").value, nums);
+ const measOk = cells.length === 12 && cells.every(function(c){ return c.parsed.ok; });
+ return {cells:cells, nums:nums, x:x, y:y, conc:conc, measOk:measOk, complete: measOk && x.ok && y.ok && conc.ok};
+}
+function isComplete(){ return labState().complete; }
+
+function paintCells(cells){
+ cells.forEach(function(c){
+  const input = document.getElementById(c.id);
+  const hint = document.getElementById(c.id.replace("c-", "h-"));
+  input.classList.remove("ok", "bad", "warn");
+  if (c.parsed.ok) {
+   input.classList.add("ok");
+   input.dataset.state = "ok";
+   hint.textContent = "";
+   hint.className = "cellhint";
+   input.setAttribute("aria-invalid", "false");
+  } else if (c.parsed.range) {
+   input.classList.add("warn");
+   input.dataset.state = "range";
+   hint.textContent = RANGE_HINT;
+   hint.className = "cellhint warn";
+   input.setAttribute("aria-invalid", "true");
+  } else if (c.parsed.unit) {
+   input.classList.add("bad");
+   input.dataset.state = "unit";
+   hint.textContent = UNIT_HINT;
+   hint.className = "cellhint bad";
+   input.setAttribute("aria-invalid", "true");
+  } else {
+   input.dataset.state = "empty";
+   hint.textContent = "";
+   hint.className = "cellhint";
+   input.removeAttribute("aria-invalid");
+  }
+ });
+}
+function paintAxis(inputId, hintId, check){
+ const input = document.getElementById(inputId);
+ const hint = document.getElementById(hintId);
+ const typed = String(input.value || "").trim();
+ if (check.ok) {
+  hint.textContent = "This label passes.";
+  hint.className = "hint good";
+  input.setAttribute("aria-invalid", "false");
+ } else {
+  hint.textContent = check.hint;
+  hint.className = "hint bad";
+  if (typed) input.setAttribute("aria-invalid", "true");
+  else input.removeAttribute("aria-invalid");
+ }
+}
+function paintConclusion(conc){
+ const hint = document.getElementById("cHint");
+ const more = document.getElementById("cMore");
+ const box = document.getElementById("conclusion");
+ if (conc.ok) {
+  hint.textContent = "Minimum check passed. Your teacher reviews what you wrote.";
+  hint.className = "hint good";
+  more.textContent = "";
+  box.setAttribute("aria-invalid", "false");
+  return;
+ }
+ hint.textContent = CONC_HINT;
+ hint.className = "hint bad";
+ more.textContent = [
+  conc.count >= 2 ? "Sentences: at least 2." : "Sentences: " + conc.count + ". You need at least 2.",
+  conc.sugar ? "Sugar: mentioned." : "Sugar: not mentioned yet.",
+  conc.cited ? "A measurement from your table, with cm: found." : "A measurement from your table, with cm: not yet."
+ ].join(" ");
+ if (box.value.trim()) box.setAttribute("aria-invalid", "true");
+ else box.removeAttribute("aria-invalid");
+}
+function setCheck(li, mark, status, ok, text){
+ document.getElementById(li).classList.toggle("pass", ok);
+ document.getElementById(mark).textContent = ok ? "✓" : "○";
+ document.getElementById(status).textContent = text;
+}
+function paintChecklist(s){
+ const nOk = s.cells.filter(function(c){ return c.parsed.ok; }).length;
+ setCheck("ck1", "m1", "s1", s.measOk, s.measOk ? "12 of 12 valid." : nOk + " of 12 valid.");
+ const xWord = s.x.ok ? "X-axis passes." : "X-axis does not pass yet.";
+ const yWord = s.y.ok ? "Y-axis passes." : "Y-axis does not pass yet.";
+ setCheck("ck2", "m2", "s2", s.x.ok && s.y.ok, xWord + " " + yWord);
+ setCheck("ck3", "m3", "s3", s.conc.ok, s.conc.ok ? "Passes the minimum check." : "Not yet.");
+ const banner = document.getElementById("doneBanner");
+ if (s.complete) {
+  banner.hidden = false;
+  document.getElementById("doneWhen").textContent = "Finished " + fmtTime(finishedAt) + ". Your teacher reviews the conclusion. This page does not award credit or a grade.";
+ } else banner.hidden = true;
+ document.getElementById("checkLive").textContent = "Measurements " + nOk + " of 12. " + xWord + " " + yWord + " Conclusion " + (s.conc.ok ? "passes." : "not yet.");
+}
+
+function svgEl(name, attrs, text){
+ const n = document.createElementNS("http://www.w3.org/2000/svg", name);
+ if (attrs) Object.keys(attrs).forEach(function(k){
+  if (attrs[k] != null && attrs[k] !== "") n.setAttribute(k, String(attrs[k]));
+ });
+ if (text != null) n.textContent = text;
+ return n;
+}
+function niceMax(v){
+ if (!(v > 0)) return 40;
+ const padded = v * 1.08;
+ const steps = [10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250];
+ for (let i = 0; i < steps.length; i++) if (steps[i] >= padded) return steps[i];
+ return Math.ceil(padded / 50) * 50;
+}
+function tickStep(yMax){
+ if (yMax <= 30) return 5;
+ if (yMax <= 60) return 10;
+ if (yMax <= 100) return 20;
+ return 50;
+}
+function drawGraph(cells, xLabel, yLabel){
+ const svg = document.getElementById("graph");
+ while (svg.firstChild) svg.removeChild(svg.firstChild);
+ const W = 640, H = 420, left = 62, right = 18, top = 18, bottom = 78;
+ const plotR = W - right, plotB = H - bottom;
+ const bySugar = {};
+ let max = 0, count = 0;
+ cells.forEach(function(c){
+  if (!bySugar[c.sugar]) bySugar[c.sugar] = {};
+  if (c.parsed.ok) {
+   bySugar[c.sugar][c.time] = {n:c.parsed.n, label:String(c.raw).trim()};
+   if (c.parsed.n > max) max = c.parsed.n;
+   count++;
+  }
+ });
+ const yMax = niceMax(max);
+ function yOf(v){ return plotB - (v / yMax) * (plotB - top); }
+ function xOf(time){
+  const innerL = left + 28, innerR = plotR - 16;
+  return innerL + ((time - 10) / 20) * (innerR - innerL);
+ }
+ svg.appendChild(svgEl("rect", {width:W, height:H, rx:8, fill:"#12151c"}));
+ svg.appendChild(svgEl("title", {id:"graphTitle"}, "Balloon circumference over time"));
+ svg.appendChild(svgEl("desc", {id:"graphDesc"}, count ? count + " of 12 measurements plotted. One line per sugar amount." : "No valid measurements yet."));
+ const step = tickStep(yMax);
+ for (let v = 0; v < yMax - 1e-6; v += step) {
+  const y = yOf(v);
+  svg.appendChild(svgEl("line", {x1:left, y1:y, x2:plotR, y2:y, stroke:"#2a2f3a", "stroke-width":1}));
+  svg.appendChild(svgEl("text", {x:left - 8, y:y + 4, "text-anchor":"end", fill:"#9aa3b2", "font-size":12}, String(Math.round(v * 100) / 100)));
+ }
+ const yTop = yOf(yMax);
+ svg.appendChild(svgEl("line", {x1:left, y1:yTop, x2:plotR, y2:yTop, stroke:"#2a2f3a", "stroke-width":1}));
+ svg.appendChild(svgEl("text", {x:left - 8, y:yTop + 4, "text-anchor":"end", fill:"#9aa3b2", "font-size":12}, String(yMax)));
+ svg.appendChild(svgEl("line", {x1:left, y1:top, x2:left, y2:plotB, stroke:"#9aa3b2", "stroke-width":1.5}));
+ svg.appendChild(svgEl("line", {x1:left, y1:plotB, x2:plotR, y2:plotB, stroke:"#9aa3b2", "stroke-width":1.5}));
+ TIMES.forEach(function(time){
+  const x = xOf(time);
+  svg.appendChild(svgEl("line", {x1:x, y1:top, x2:x, y2:plotB, stroke:"#2a2f3a", "stroke-width":1}));
+  svg.appendChild(svgEl("line", {x1:x, y1:plotB, x2:x, y2:plotB + 6, stroke:"#9aa3b2"}));
+  svg.appendChild(svgEl("text", {x:x, y:plotB + 22, "text-anchor":"middle", fill:"#9aa3b2", "font-size":12}, String(time)));
+ });
+ const xText = String(xLabel || "").trim();
+ if (xText) {
+  svg.appendChild(svgEl("text", {
+   x:(left + plotR) / 2, y:H - 16, "text-anchor":"middle", fill:"#e8e8e8",
+   "font-size": xText.length > 48 ? 12 : 15, "font-weight":700
+  }, xText));
+ }
+ const yText = String(yLabel || "").trim();
+ if (yText) {
+  const t = svgEl("text", {
+   fill:"#e8e8e8", "font-size": yText.length > 42 ? 12 : 15, "font-weight":700, "text-anchor":"middle"
+  }, yText);
+  t.setAttribute("transform", "translate(16 " + ((top + plotB) / 2) + ") rotate(-90)");
+  svg.appendChild(t);
+ }
+ if (!count) {
+  svg.appendChild(svgEl("text", {
+   x:(left + plotR) / 2, y:(top + plotB) / 2, "text-anchor":"middle", fill:"#9aa3b2", "font-size":15
+  }, "Lines show up after a measurement is valid, like 24 cm."));
+ }
+ SERIES.forEach(function(s){
+  const map = bySugar[s.sugar] || {};
+  let run = [];
+  function flush(){
+   if (run.length >= 2) {
+    const d = run.map(function(p, i){ return (i ? "L" : "M") + xOf(p.t).toFixed(1) + " " + yOf(p.v).toFixed(1); }).join(" ");
+    svg.appendChild(svgEl("path", {
+     d:d, fill:"none", stroke:s.color, "stroke-width":2.75,
+     "stroke-linecap":"round", "stroke-linejoin":"round",
+     "stroke-dasharray": s.dash || null, "data-series": String(s.sugar)
+    }));
+   }
+   run = [];
+  }
+  TIMES.forEach(function(time){
+   if (!map[time]) flush();
+   else run.push({t:time, v:map[time].n});
+  });
+  flush();
+  TIMES.forEach(function(time){
+   if (!map[time]) return;
+   const c = svgEl("circle", {
+    cx:xOf(time).toFixed(1), cy:yOf(map[time].n).toFixed(1), r:5,
+    fill:s.color, stroke:"#12151c", "stroke-width":1.5
+   });
+   c.appendChild(svgEl("title", {}, s.sugar + " tbsp at " + time + " min: " + map[time].label));
+   svg.appendChild(c);
+  });
+ });
+}
+function paintLegend(){
+ const ul = document.getElementById("legend");
+ if (ul.childElementCount) return;
+ SERIES.forEach(function(s){
+  const li = document.createElement("li");
+  const icon = svgEl("svg", {width:44, height:12, "aria-hidden":"true", viewBox:"0 0 44 12"});
+  icon.appendChild(svgEl("line", {
+   x1:1, y1:6, x2:42, y2:6, stroke:s.color, "stroke-width":3,
+   "stroke-linecap":"round", "stroke-dasharray": s.dash || null
+  }));
+  li.appendChild(icon);
+  const name = document.createElement("span");
+  name.textContent = s.sugar + " tbsp sugar";
+  li.appendChild(name);
+  ul.appendChild(li);
+ });
+}
+function paintPreview(){
+ const root = document.getElementById("reportPreview");
+ root.replaceChildren();
+ const intro = document.createElement("p");
+ intro.className = "muted";
+ intro.textContent = "Mom's report includes the table, your axis labels, and your conclusion word for word, plus the time you finished.";
+ root.appendChild(intro);
+ const when = document.createElement("p");
+ when.id = "previewWhen";
+ when.textContent = "Finished: " + fmtTime(finishedAt);
+ root.appendChild(when);
+ const table = document.createElement("table");
+ table.id = "previewTable";
+ table.className = "preview";
+ const thead = document.createElement("thead");
+ const hr = document.createElement("tr");
+ ["Sugar", "10 min", "20 min", "30 min"].forEach(function(h){
+  const th = document.createElement("th");
+  th.textContent = h;
+  hr.appendChild(th);
+ });
+ thead.appendChild(hr);
+ table.appendChild(thead);
+ const tb = document.createElement("tbody");
+ SUGARS.forEach(function(sugar){
+  const tr = document.createElement("tr");
+  const th = document.createElement("th");
+  th.scope = "row";
+  th.textContent = sugar + " tbsp";
+  tr.appendChild(th);
+  TIMES.forEach(function(time){
+   const td = document.createElement("td");
+   td.textContent = document.getElementById("c-" + sugar + "-" + time).value;
+   tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+ });
+ table.appendChild(tb);
+ root.appendChild(table);
+ function labeled(id, title, value){
+  const p = document.createElement("p");
+  p.id = id;
+  const b = document.createElement("b");
+  b.textContent = title;
+  p.appendChild(b);
+  p.appendChild(document.createTextNode(value));
+  root.appendChild(p);
+ }
+ labeled("previewX", "X-axis label: ", document.getElementById("xLabel").value);
+ labeled("previewY", "Y-axis label: ", document.getElementById("yLabel").value);
+ const ch = document.createElement("h3");
+ ch.textContent = "Conclusion";
+ root.appendChild(ch);
+ const cv = document.createElement("div");
+ cv.id = "previewConclusion";
+ cv.className = "verbatim";
+ cv.textContent = document.getElementById("conclusion").value;
+ root.appendChild(cv);
+ const note = document.createElement("p");
+ note.id = "previewNote";
+ note.className = "note";
+ note.textContent = "Christian's teacher reviews the conclusion. This page does not award credit or a grade.";
+ root.appendChild(note);
+}
+function paintReport(complete){
+ const panel = document.getElementById("donePanel");
+ if (!complete) {
+  panel.hidden = true;
+  document.getElementById("reportHost").innerHTML = "";
+  document.getElementById("reportPreview").replaceChildren();
+  reportShown = false;
+  return;
+ }
+ panel.hidden = false;
+ paintPreview();
+ if (!reportShown) {
+  document.getElementById("reportHost").innerHTML = reportBtn("labReport", "📨 Send lab report to Mom");
+  reportShown = true;
+ }
+}
+function tableBlock(cells){
+ const lines = ["Sugar    10 min        20 min        30 min"];
+ SUGARS.forEach(function(sugar){
+  const vals = TIMES.map(function(time){
+   const cell = cells.filter(function(c){ return c.sugar === sugar && c.time === time; })[0];
+   return String(cell.raw).trim().padEnd(14, " ");
+  }).join("");
+  lines.push((sugar + " tbsp").padEnd(9, " ") + vals);
+ });
+ return lines.join("\n");
+}
+function labReport(){
+ const s = labState();
+ if (!s.complete) throw new Error("Lab is not finished");
+ if (!finishedAt) finishedAt = new Date().toISOString();
+ const f = {
+  "Report type": "Biology yeast balloon lab",
+  "Lab setup": "Four bottles. Same warm tap water (about 110 °F) and one yeast packet each. Sugar: 0, 1, 2, and 3 tablespoons. Balloon circumference at 10, 20, and 30 minutes.",
+  "Finished at": fmtTime(finishedAt),
+  "Data table": tableBlock(s.cells),
+  "X-axis label (his words)": document.getElementById("xLabel").value,
+  "Y-axis label (his words)": document.getElementById("yLabel").value,
+  "Conclusion (his words, verbatim)": document.getElementById("conclusion").value,
+  "Teacher note": "Christian's teacher reviews the conclusion. This page does not award credit or a grade."
+ };
+ s.cells.forEach(function(c){
+  f[c.sugar + " tbsp at " + c.time + " min"] = c.raw;
+ });
+ return f;
+}
+function persist(cells){
+ const data = {v:1, cells:{}, xLabel:document.getElementById("xLabel").value, yLabel:document.getElementById("yLabel").value, conclusion:document.getElementById("conclusion").value, finishedAt:finishedAt};
+ cells.forEach(function(c){ data.cells[c.id] = c.raw; });
+ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+function restore(){
+ let data = null;
+ try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { data = null; }
+ if (!data || typeof data !== "object") return;
+ if (data.cells && typeof data.cells === "object") {
+  SUGARS.forEach(function(sugar){
+   TIMES.forEach(function(time){
+    const id = "c-" + sugar + "-" + time;
+    if (typeof data.cells[id] === "string") document.getElementById(id).value = data.cells[id];
+   });
+  });
+ }
+ if (typeof data.xLabel === "string") document.getElementById("xLabel").value = data.xLabel;
+ if (typeof data.yLabel === "string") document.getElementById("yLabel").value = data.yLabel;
+ if (typeof data.conclusion === "string") document.getElementById("conclusion").value = data.conclusion;
+ if (typeof data.finishedAt === "string") finishedAt = data.finishedAt;
+}
+function refresh(){
+ const s = labState();
+ if (s.complete) { if (!finishedAt) finishedAt = new Date().toISOString(); }
+ else finishedAt = null;
+ paintCells(s.cells);
+ paintAxis("xLabel", "xHint", s.x);
+ paintAxis("yLabel", "yHint", s.y);
+ paintConclusion(s.conc);
+ paintChecklist(s);
+ drawGraph(s.cells, document.getElementById("xLabel").value, document.getElementById("yLabel").value);
+ paintReport(s.complete);
+ persist(s.cells);
+}
+function wire(){
+ const inputs = [];
+ SUGARS.forEach(function(sugar){
+  TIMES.forEach(function(time){ inputs.push(document.getElementById("c-" + sugar + "-" + time)); });
+ });
+ inputs.forEach(function(input, i){
+  input.addEventListener("input", refresh);
+  input.addEventListener("keydown", function(e){
+   if (e.key === "Enter") {
+    e.preventDefault();
+    (inputs[i + 1] || document.getElementById("xLabel")).focus();
+   }
+  });
+ });
+ ["xLabel", "yLabel", "conclusion"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", refresh);
+ });
+ document.getElementById("clearBtn").addEventListener("click", function(){
+  if (!confirm("Erase the table, the axis labels, and the conclusion on this device?")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  finishedAt = null;
+  inputs.forEach(function(input){ input.value = ""; });
+  document.getElementById("xLabel").value = "";
+  document.getElementById("yLabel").value = "";
+  document.getElementById("conclusion").value = "";
+  refresh();
+ });
+}
+
+/* ---- Report to Mom (FormSubmit AJAX) — same mechanism as the main games ---- */
+const REPORT_SUBJECT = "Lab Report: Christian – Biology Yeast Balloon Lab";
+const REPORT_PLAYER = "Christian (age 14)";
+const REPORT_GAME = "Biology: Yeast Balloon Lab";
+const MOM_EMAIL="8caedc1e9653325b52b367e2e172d2a3"; // FormSubmit alias (hides Mom's address)
+const REPORT_URL="https://formsubmit.co/ajax/"+MOM_EMAIL;
+function nowStr(){try{return new Date().toLocaleString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});}catch(e){return new Date().toString();}}
+function fmtTime(iso){ if(!iso) return "—"; try{return new Date(iso).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});}catch(e){return iso;} }
+function postReport(fields){
+ const ctl=typeof AbortController!=="undefined"?new AbortController():null;
+ const t=ctl?setTimeout(()=>ctl.abort(),15000):null;
+ return fetch(REPORT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(fields),signal:ctl?ctl.signal:undefined})
+  .then(r=>r.json().catch(()=>({success:r.ok?"true":"false",message:"HTTP "+r.status})).then(j=>{j._status=r.status;return j;}))
+  .finally(()=>{if(t)clearTimeout(t);});
+}
+function reportBtn(builder,label,small){
+ if(PREVIEW) return `<div class="report"><button type="button" class="rep${small?" small":""}" disabled>📨 Reports off (preview)</button><span class="rstat">Preview – reports off</span></div>`;
+ return `<div class="report"><button type="button" class="rep${small?" small":""}" onclick="reportToMom(this,${builder})">${label}</button><span class="rstat" role="status" aria-live="polite"></span></div>`;
+}
+/*BACKUP_SENDER_v1*/
+const MOM_MAILTO="dawnclay2011@gmail.com"; // optional real address for the Email button; empty = kid's mail app asks for it
+function reportText(f){return Object.keys(f).filter(k=>k[0]!=="_").map(k=>k+": "+(typeof f[k]==="object"?JSON.stringify(f[k]):f[k])).join("\n");}
+function retryReport(fields){
+ const body=new URLSearchParams();Object.keys(fields).forEach(k=>body.append(k,typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k])));
+ return fetch(REPORT_URL,{method:"POST",headers:{"Accept":"application/json"},body:body}).then(r=>r.json()).then(j=>{if(String(j.success)!=="true")throw new Error(j.message||"retry failed");return j;});
+}
+function formPost(fields){try{
+ let fr=document.getElementById("bkFrame");if(!fr){fr=document.createElement("iframe");fr.name=fr.id="bkFrame";fr.style.display="none";document.body.appendChild(fr);}
+ const fm=document.createElement("form");fm.method="POST";fm.action="https://formsubmit.co/"+MOM_EMAIL;fm.target="bkFrame";fm.style.display="none";
+ Object.keys(fields).forEach(k=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k]);fm.appendChild(i);});
+ document.body.appendChild(fm);fm.submit();setTimeout(()=>fm.remove(),5000);}catch(e){}}
+function backupPanel(btn,fields){
+ const host=btn.parentNode;let p=host.querySelector(".bkp");if(p)return;
+ const txt=(fields._subject||"Game Report")+"\n\n"+reportText(fields);
+ p=document.createElement("div");p.className="bkp";p.style.cssText="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center";
+ const sub=encodeURIComponent(fields._subject||"Game Report");let b=txt;if(b.length>1800)b=b.slice(0,1800)+"\n…(cut short — tap Copy report and paste the rest)";
+ const mk=(l,fn)=>{const x=document.createElement("button");x.type="button";x.className="alt small";x.textContent=l;x.onclick=fn;p.appendChild(x);return x;};
+ mk("✉️ Send to Mom by email",()=>{location.href="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);});
+ const cp=mk("📋 Copy report",()=>{const ok=()=>{cp.textContent="Copied! ✅";};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt,ok));else fallbackCopy(txt,ok);});
+ if(navigator.share)mk("📤 Share report",()=>{navigator.share({title:fields._subject||"Game Report",text:txt}).catch(()=>{});});
+ const n=document.createElement("div");n.style.cssText="width:100%;font-size:.85em";n.textContent="Backup: email or copy your report to Mom, or tap Try again.";p.appendChild(n);
+ host.appendChild(p);p.dataset.mailto="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);
+}
+function fallbackCopy(t,ok){try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok();}catch(e){prompt("Copy this report:",t);}}
+function reportToMom(btn,build){
+ const st=btn.nextElementSibling;
+ if(PREVIEW){btn.disabled=true;st.textContent="Preview – reports off";return;}
+ if(btn.dataset.sent||btn.disabled)return;
+ if(navigator.onLine===false){st.className="rstat bad";st.textContent="No internet — try again later.";btn.textContent="🔁 Try again";return;}
+ let fields;
+ try{fields=Object.assign({_subject:REPORT_SUBJECT,_template:"box",_captcha:"false",Date:nowStr(),Player:REPORT_PLAYER,Game:REPORT_GAME},build());}
+ catch(e){st.className="rstat bad";st.textContent="Oops — couldn't build the report.";return;}
+ btn.disabled=true;btn.textContent="Sending… 📤";st.className="rstat";st.textContent="";
+ postReport(fields).then(j=>{
+  if(String(j.success)!=="true")throw new Error(j.message||"Send failed");
+  btn.dataset.sent="1";btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Report sent to Mom.";
+ }).catch(e=>{ if(navigator.onLine!==false&&!/activat/i.test(e&&e.message||"")&&!btn.dataset.retried){btn.dataset.retried="1";btn.textContent="Trying another way… 📤";return retryReport(fields).then(()=>{btn.dataset.sent="1";btn.disabled=true;btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Mom got your report!";}).catch(e2=>{formPost(fields);bkFail(btn,st,fields,e2);});}
+  bkFail(btn,st,fields,e);
+ });
+}
+function bkFail(btn,st,fields,e){ backupPanel(btn,fields);
+ btn.disabled=false;btn.textContent="🔁 Try again";st.className="rstat bad";
+ st.textContent=navigator.onLine===false?"No internet — try again later.":/activat/i.test(e&&e.message||"")?"Reports aren't switched on yet. Try again later.":"That didn't send. Tap to try again.";
+}
+
+paintLegend();
+wire();
+restore();
+refresh();
+</script>
+</body>
+</html>
