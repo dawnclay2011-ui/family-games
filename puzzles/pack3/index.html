@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Officer Cam's Word Puzzles, Pack 3</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: #1c2541;
+    color: #1c1c1c;
+    min-height: 100vh;
+  }
+  header {
+    background: #0b132b;
+    color: #ffd166;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  header h1 {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(1rem, 3.8vw, 1.35rem);
+    letter-spacing: .04em;
+    line-height: 1.25;
+  }
+  .badge {
+    background: #ffd166;
+    color: #0b132b;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-weight: bold;
+    font-size: .9rem;
+    flex: 0 0 auto;
+  }
+  main { max-width: 860px; margin: 18px auto; padding: 0 12px; }
+  .card {
+    background: #fdf6e3;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 0 #0b132b;
+  }
+  .file { background: #f4e1b0; border-left: 8px solid #c0392b; }
+  h2 { margin-top: 0; color: #0b132b; }
+  h3 { margin: 0 0 8px; color: #0b132b; }
+  #friday, #tuesday, #interview { scroll-margin-top: 12px; }
+  .half-head { color: #ffd166; margin: 18px 0 4px; }
+  .when { color: #f4e1b0; margin: 0 0 12px; font-size: .95rem; }
+  p { line-height: 1.45; }
+  button, a.jump {
+    font: inherit;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 4px;
+    cursor: pointer;
+    background: #3a86ff;
+    color: #fff;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 100%;
+    white-space: normal;
+  }
+  button:hover, a.jump:hover { filter: brightness(1.1); }
+  button.alt { background: #6c757d; }
+  button:focus, a:focus {
+    outline: 3px solid #c0392b;
+    outline-offset: 3px;
+  }
+  .hint { font-size: .9rem; color: #555; font-style: italic; }
+  .rebus {
+    background: #fff;
+    border: 3px solid #0b132b;
+    border-radius: 10px;
+    min-height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+  .say { margin: 0 0 8px; font-weight: bold; }
+  .forest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .22em;
+    font-weight: 900;
+    font-size: clamp(1.45rem, 7.2vw, 3.1rem);
+    letter-spacing: .04em;
+    color: #0b132b;
+    white-space: nowrap;
+  }
+  .inbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #3a86ff;
+    border: 3px solid #3a86ff;
+    border-radius: 8px;
+    font-size: .55em;
+    padding: .08em .28em;
+    margin: 0 .06em;
+    line-height: 1.2;
+  }
+  .behind {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: 6px;
+  }
+  .behind-word {
+    color: #666;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 8vw, 2.8rem);
+    letter-spacing: .14em;
+    line-height: 1;
+    margin: 0 0 -.5em;
+  }
+  .camera-sign {
+    background: #f4e1b0;
+    color: #0b132b;
+    border: 3px solid #0b132b;
+    border-radius: 14px;
+    padding: 18px 16px 14px;
+    font-weight: 900;
+    font-size: clamp(1.5rem, 8vw, 2.7rem);
+    letter-spacing: .08em;
+    position: relative;
+    line-height: 1;
+  }
+  .big-word {
+    font-weight: 900;
+    font-size: clamp(2.5rem, 16vw, 4.5rem);
+    letter-spacing: .04em;
+    color: #0b132b;
+    line-height: 1;
+  }
+  .pair, .row, .split {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-weight: 900;
+    color: #0b132b;
+    letter-spacing: .06em;
+  }
+  .pair { gap: clamp(1rem, 8vw, 3.2rem); font-size: clamp(1.15rem, 5.4vw, 2.2rem); }
+  .row { gap: clamp(.45rem, 3vw, 1.2rem); font-size: clamp(1.2rem, 6vw, 2.3rem); }
+  .arrow { font-size: 1.15em; line-height: 1; }
+  .split { gap: clamp(.4rem, 3vw, 1.1rem); font-size: clamp(1.7rem, 8vw, 3rem); }
+  .split-line { width: 0; align-self: stretch; min-height: 64px; border-left: 2px dashed #0b132b; }
+  .folder { width: min(280px, 100%); }
+  .folder-tab {
+    display: inline-block;
+    background: #f4e1b0;
+    color: #0b132b;
+    border: 3px solid #0b132b;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 4px 16px 2px;
+    margin: 0 0 -3px 16px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    position: relative;
+  }
+  .folder-body {
+    background: #f4e1b0;
+    border: 3px solid #0b132b;
+    border-radius: 4px 12px 12px 12px;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stamp {
+    display: inline-block;
+    border: 4px solid #c0392b;
+    color: #c0392b;
+    padding: 6px 12px;
+    font-size: clamp(1.15rem, 5vw, 1.6rem);
+    transform: rotate(-8deg);
+    font-weight: 900;
+    letter-spacing: .06em;
+  }
+  .on-case {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(280px, 100%);
+  }
+  .on-word {
+    font-weight: 900;
+    font-size: clamp(1.5rem, 6.5vw, 2.3rem);
+    letter-spacing: .12em;
+    color: #0b132b;
+    background: #fff;
+    padding: 0 8px;
+    margin-bottom: -16px;
+    position: relative;
+    z-index: 1;
+  }
+  .stack {
+    text-align: center;
+    font-weight: 900;
+    letter-spacing: .08em;
+    line-height: 1.05;
+    font-size: clamp(1.7rem, 8vw, 3rem);
+    color: #0b132b;
+  }
+  .mud-frame { padding: 0; }
+  .mud {
+    background: #8d6e63;
+    width: 100%;
+    min-height: 164px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 7px;
+  }
+  .mud-label {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: #efebe9;
+    font-weight: 800;
+    letter-spacing: .08em;
+    font-size: .95rem;
+  }
+  .mud-word {
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(1.15rem, 5.5vw, 2rem);
+    letter-spacing: .06em;
+  }
+  .scramble {
+    display: flex;
+    gap: clamp(.7rem, 5vw, 2rem);
+    align-items: center;
+    justify-content: center;
+  }
+  .tilt {
+    display: inline-block;
+    font-weight: 900;
+    font-size: clamp(2rem, 10vw, 3.4rem);
+    color: #0b132b;
+  }
+  .tilt.a { transform: rotate(-12deg); }
+  .tilt.b { transform: rotate(8deg); }
+  .tilt.c { transform: rotate(-6deg); }
+  .tilt.d { transform: rotate(14deg); }
+  .premiere {
+    background: #0b132b;
+    border: 3px solid #ffd166;
+    border-radius: 12px;
+    color: #ffd166;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 14px;
+    width: min(100%, 440px);
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-align: center;
+  }
+  .premiere-words div:first-child { font-size: clamp(1.25rem, 6vw, 2.2rem); }
+  .premiere-words div:last-child { font-size: clamp(1.05rem, 5vw, 1.7rem); margin-top: 4px; }
+  .spark { font-size: 1.4rem; }
+  .question {
+    font-size: clamp(1.25rem, 4.6vw, 1.75rem);
+    font-weight: 900;
+    color: #0b132b;
+  }
+  .know { font-weight: bold; color: #0b132b; margin-bottom: 0; }
+  .done-line {
+    text-align: center;
+    color: #fdf6e3;
+    font-size: .95rem;
+    margin: 4px 0 8px;
+  }
+  .center { text-align: center; }
+  footer {
+    text-align: center;
+    color: #f4e1b0;
+    font-size: .85rem;
+    padding: 4px 12px 28px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔍 OFFICER CAM'S WORD PUZZLES</h1>
+  <span class="badge">Pack 3</span>
+</header>
+<main>
+  <section class="card">
+    <h2>Word Puzzles Pack 3</h2>
+    <p>Say what you see out loud. Every puzzle is a picture made of words. Look at where the words are, how big they are, or what happened to them.</p>
+    <p>Stuck? Tap Show a hint. When you have an idea, tap Show the answer to check. Other answers are fine when the clues support them.</p>
+    <p>
+      <a class="jump" href="#friday">Friday half</a>
+      <a class="jump" href="#tuesday">Tuesday half</a>
+      <a class="jump" href="#interview">Officer Cam interview</a>
+    </p>
+  </section>
+
+  <section id="friday" class="half">
+    <h2 class="half-head">Friday half: Puzzles 23–28</h2>
+    <p class="when">For Friday, Dec 11.</p>
+
+    <article class="card">
+      <h3>Puzzle 23</h3>
+      <div class="rebus" role="img" aria-label="The letters F O R, then a small boxed word IN, then the letters E S T.">
+        <div class="forest" aria-hidden="true"><span>F</span><span>O</span><span>R</span><span class="inbox">IN</span><span>E</span><span>S</span><span>T</span></div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-23">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-23">Show the answer</button>
+      </p>
+      <div id="hint-23" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Find the small word inside FOREST.</p></div>
+      <div id="answer-23" aria-live="polite"><p hidden><strong>Answer:</strong> In the forest</p><p hidden>IN is written inside FOREST: in the forest.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 24</h3>
+      <div class="rebus" role="img" aria-label="A sign that says CAMERA, with the word BEHIND behind it.">
+        <div class="behind" aria-hidden="true">
+          <div class="behind-word">BEHIND</div>
+          <div class="camera-sign">CAMERA</div>
+        </div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-24">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-24">Show the answer</button>
+      </p>
+      <div id="hint-24" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Which word is behind the sign?</p></div>
+      <div id="answer-24" aria-live="polite"><p hidden><strong>Answer:</strong> Behind the camera</p><p hidden>BEHIND is drawn behind a sign that says CAMERA: behind the camera.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 25</h3>
+      <div class="rebus" role="img" aria-label="The word CLUE printed very large.">
+        <div class="big-word" aria-hidden="true">CLUE</div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-25">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-25">Show the answer</button>
+      </p>
+      <div id="hint-25" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Look at the size of the word, not just what it says.</p></div>
+      <div id="answer-25" aria-live="polite"><p hidden><strong>Answer:</strong> Big clue</p><p hidden>CLUE is printed very large: a big clue.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 26</h3>
+      <div class="rebus" role="img" aria-label="Two copies of the word SCENE side by side.">
+        <div class="pair" aria-hidden="true"><span>SCENE</span><span>SCENE</span></div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-26">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-26">Show the answer</button>
+      </p>
+      <div id="hint-26" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> How are the two copies of SCENE placed?</p></div>
+      <div id="answer-26" aria-live="polite"><p hidden><strong>Answer:</strong> Scene by scene</p><p hidden>Two copies of SCENE sit beside each other: scene by scene.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 27</h3>
+      <div class="rebus" role="img" aria-label="The word SCENE split into two parts, SC and ENE.">
+        <div class="split" aria-hidden="true"><span>SC</span><span class="split-line"></span><span>ENE</span></div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-27">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-27">Show the answer</button>
+      </p>
+      <div id="hint-27" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> What has happened to the word SCENE?</p></div>
+      <div id="answer-27" aria-live="polite"><p hidden><strong>Answer:</strong> Split scene</p><p hidden>SCENE is split into two parts: a split scene.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 28</h3>
+      <div class="rebus" role="img" aria-label="A file folder with CASE on the tab and a stamp that says CLOSED.">
+        <div class="folder" aria-hidden="true">
+          <div class="folder-tab">CASE</div>
+          <div class="folder-body"><span class="stamp">CLOSED</span></div>
+        </div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-28">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-28">Show the answer</button>
+      </p>
+      <div id="hint-28" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Read the word on the folder tab, then read the stamp.</p></div>
+      <div id="answer-28" aria-live="polite"><p hidden><strong>Answer:</strong> Case closed</p><p hidden>A folder labeled CASE has a stamp that says CLOSED: case closed.</p></div>
+    </article>
+
+    <p class="done-line">Friday half done! The Officer Cam interview is at the bottom of the page.</p>
+    <p class="center"><a class="jump" href="#interview">Go to the Officer Cam interview</a></p>
+  </section>
+
+  <section id="tuesday" class="half">
+    <h2 class="half-head">Tuesday half: Puzzles 29–34</h2>
+    <p class="when">For Tuesday, Dec 15.</p>
+
+    <article class="card">
+      <h3>Puzzle 29</h3>
+      <div class="rebus" role="img" aria-label="The word ON sitting on top of a folder labeled CASE.">
+        <div class="on-case" aria-hidden="true">
+          <div class="on-word">ON</div>
+          <div class="folder">
+            <div class="folder-tab">CASE</div>
+            <div class="folder-body"></div>
+          </div>
+        </div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-29">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-29">Show the answer</button>
+      </p>
+      <div id="hint-29" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Where is the word ON?</p></div>
+      <div id="answer-29" aria-live="polite"><p hidden><strong>Answer:</strong> On the case</p><p hidden>ON sits on the CASE folder: on the case.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 30</h3>
+      <div class="rebus" role="img" aria-label="The word CLOSE above the word UP.">
+        <div class="stack" aria-hidden="true"><div>CLOSE</div><div>UP</div></div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-30">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-30">Show the answer</button>
+      </p>
+      <div id="hint-30" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Read the top word, then the word under it.</p></div>
+      <div id="answer-30" aria-live="polite"><p hidden><strong>Answer:</strong> Close-up</p><p hidden>CLOSE is written over UP: close-up.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 31</h3>
+      <div class="rebus" role="img" aria-label="The word CLUE, an arrow pointing right, and the word CLUE again.">
+        <div class="row" aria-hidden="true"><span>CLUE</span><span class="arrow">→</span><span>CLUE</span></div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-31">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-31">Show the answer</button>
+      </p>
+      <div id="hint-31" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Read left to right. What comes after the first CLUE?</p></div>
+      <div id="answer-31" aria-live="polite"><p hidden><strong>Answer:</strong> Clue after clue</p><p hidden>One CLUE comes after another CLUE: clue after clue.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 32</h3>
+      <div class="rebus mud-frame" role="img" aria-label="A brown area labeled MUD, with the word FOOTPRINT inside it.">
+        <div class="mud" aria-hidden="true">
+          <span class="mud-label">MUD</span>
+          <span class="mud-word">FOOTPRINT 👣</span>
+        </div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-32">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-32">Show the answer</button>
+      </p>
+      <div id="hint-32" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> What word is inside the mud?</p></div>
+      <div id="answer-32" aria-live="polite"><p hidden><strong>Answer:</strong> Footprint in the mud</p><p hidden>FOOTPRINT is written inside the mud: a footprint in the mud.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 33</h3>
+      <div class="rebus" role="img" aria-label="Four mixed-up letters: U, L, E, C.">
+        <div class="scramble" aria-hidden="true"><span class="tilt a">U</span><span class="tilt b">L</span><span class="tilt c">E</span><span class="tilt d">C</span></div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-33">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-33">Show the answer</button>
+      </p>
+      <div id="hint-33" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Unscramble the letters to find a detective word. What was done to the letters?</p></div>
+      <div id="answer-33" aria-live="polite"><p hidden><strong>Answer:</strong> Scrambled clue</p><p hidden>The letters of CLUE are mixed up: a scrambled clue.</p></div>
+    </article>
+
+    <article class="card">
+      <h3>Puzzle 34</h3>
+      <div class="rebus" role="img" aria-label="A dark card with the words PREMIERE NIGHT.">
+        <div class="premiere" aria-hidden="true">
+          <span class="spark">✨</span>
+          <div class="premiere-words"><div>PREMIERE</div><div>NIGHT</div></div>
+          <span class="spark">✨</span>
+        </div>
+      </div>
+      <p class="say">Say what you see out loud.</p>
+      <p>
+        <button type="button" data-kind="hint" aria-expanded="false" aria-controls="hint-34">Show a hint</button>
+        <button type="button" data-kind="answer" aria-expanded="false" aria-controls="answer-34">Show the answer</button>
+      </p>
+      <div id="hint-34" aria-live="polite"><p class="hint" hidden><strong>Hint:</strong> Read the two words on the card.</p></div>
+      <div id="answer-34" aria-live="polite"><p hidden><strong>Answer:</strong> Premiere night</p><p hidden>The card says PREMIERE NIGHT: premiere night.</p></div>
+    </article>
+  </section>
+
+  <section id="interview" class="card file">
+    <h2>🎙️ Officer Cam interview</h2>
+    <p class="know">Know who you are</p>
+    <p>The reporter asks Officer Cam one question:</p>
+    <p class="question">Officer Cam, what are you really good at?</p>
+    <p>Answer it your way: say it out loud, record a voice memo, or draw a sketch.</p>
+    <p class="hint">Nothing to type here. This page does not save anything.</p>
+  </section>
+
+  <p class="center"><button type="button" class="alt" id="hide-all">Hide all hints and answers</button></p>
+</main>
+<footer>Officer Cam's Word Puzzles, Pack 3</footer>
+<script>
+(function () {
+  var labels = {
+    hint: ["Show a hint", "Hide the hint"],
+    answer: ["Show the answer", "Hide the answer"]
+  };
+
+  function setOpen(button, open) {
+    var panel = document.getElementById(button.getAttribute("aria-controls"));
+    var kind = button.getAttribute("data-kind");
+    var bits = panel ? panel.querySelectorAll("p") : [];
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    for (var i = 0; i < bits.length; i++) bits[i].hidden = !open;
+    button.textContent = labels[kind][open ? 1 : 0];
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("button");
+    if (!button) return;
+    if (button.id === "hide-all") {
+      var all = document.querySelectorAll("button[data-kind]");
+      for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+      return;
+    }
+    if (!button.hasAttribute("data-kind")) return;
+    setOpen(button, button.getAttribute("aria-expanded") !== "true");
+  });
+})();
+</script>
+</body>
+</html>

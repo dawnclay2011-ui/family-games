@@ -613,6 +613,397 @@
           ]
         }
       }
+    },
+    {
+      "date": "2026-12-10",
+      "status": "preparing",
+      "message": "Your plan is being prepared.",
+      "children": {
+        "cam": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "handwriting",
+              "version": 1,
+              "title": "Handwriting: 5 minutes",
+              "instruction": "Copy one sentence in print, then write today's cursive letter.",
+              "steps": [
+                "Get paper and a pencil.",
+                "Copy this sentence in print: The camera caught a harvest scene.",
+                "Write today's cursive letter: c. Write it three times."
+              ],
+              "finishedMeans": "The sentence is copied in print, and the cursive letter c is written."
+            },
+            {
+              "id": "detectives-report",
+              "version": 1,
+              "title": "Detective's Report: one sentence",
+              "instruction": "Write one sentence of your own by hand on paper. You can say it out loud first, then write it.",
+              "steps": [
+                "Today's prompt: Write one sentence about a game you like to play.",
+                "Word bank: clue, evidence, suspect, detective, scene, camera, woods, forest, footprint, premiere.",
+                "Pick a word from the word bank if you want one.",
+                "Write your one sentence by hand on paper."
+              ],
+              "finishedMeans": "Your one sentence is written by hand on paper."
+            },
+            {
+              "id": "case-14",
+              "version": 1,
+              "title": "Today's case: Daily Case #14: The Old Park Mystery",
+              "instruction": "Open Daily Case #14: The Old Park Mystery and work through today's case.",
+              "steps": [
+                "Open Daily Case #14: The Old Park Mystery.",
+                "Follow the case from the start.",
+                "Finish the case."
+              ],
+              "finishedMeans": "You have finished Daily Case #14: The Old Park Mystery.",
+              "materials": [
+                {
+                  "label": "Daily Case #14: The Old Park Mystery",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/case-files/day14/"
+                }
+              ]
+            },
+            {
+              "id": "flight-lab",
+              "version": 1,
+              "title": "Officer Cam's Flight Lab (printed, with Mom)",
+              "instruction": "With Mom, use your printed Flight Lab card. Fold, predict, test, measure and record.",
+              "steps": [
+                "Get your printed Flight Lab card, paper and a pencil.",
+                "Fold a paper plane and throw it 3 times. Mark your best throw.",
+                "Change one thing, then predict: will it fly farther or shorter?",
+                "Throw 3 more times and record your results on the card."
+              ],
+              "finishedMeans": "Your plane is tested, and your results are recorded on the Flight Lab card."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "status": "preparing",
+      "message": "Your plan is being prepared.",
+      "children": {
+        "cam": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "handwriting",
+              "version": 1,
+              "title": "Handwriting: 5 minutes",
+              "instruction": "Copy one sentence in print, then write today's cursive letter.",
+              "steps": [
+                "Get paper and a pencil.",
+                "Copy this sentence in print: Officer Cam found a clue in the woods.",
+                "Write today's cursive letter: o. Write it three times."
+              ],
+              "finishedMeans": "The sentence is copied in print, and the cursive letter o is written."
+            },
+            {
+              "id": "detectives-report",
+              "version": 1,
+              "title": "Detective's Report: one sentence",
+              "instruction": "Write one sentence of your own by hand on paper. You can say it out loud first, then write it.",
+              "steps": [
+                "Today's prompt: Write one sentence about a hike or a walk outside.",
+                "Word bank: clue, evidence, suspect, detective, scene, camera, woods, forest, footprint, premiere.",
+                "Pick a word from the word bank if you want one.",
+                "Write your one sentence by hand on paper."
+              ],
+              "finishedMeans": "Your one sentence is written by hand on paper."
+            },
+            {
+              "id": "word-puzzles-pack-3",
+              "version": 1,
+              "title": "Word Puzzles Pack 3: Friday half (puzzles 23-28)",
+              "instruction": "Open Word Puzzles Pack 3 and do the Friday half, puzzles 23-28. Say what you see out loud. Hints are free.",
+              "steps": [
+                "Open Word Puzzles Pack 3.",
+                "Do the Friday half, puzzles 23 through 28.",
+                "Tap Show a hint if you want one, then tap Show the answer to check.",
+                "Then go to the Officer Cam interview at the bottom of the page and answer it out loud, as a voice memo, or as a sketch."
+              ],
+              "finishedMeans": "You have tried puzzles 23-28 in the Friday half of Word Puzzles Pack 3, and you answered the Officer Cam interview.",
+              "materials": [
+                {
+                  "label": "Word Puzzles Pack 3: Friday half",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/puzzles/pack3/#friday"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "status": "preparing",
+      "message": "Your plan is being prepared.",
+      "children": {
+        "cam": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "handwriting",
+              "version": 1,
+              "title": "Handwriting: 5 minutes",
+              "instruction": "Copy one sentence in print, then write today's cursive word. Saturday is optional, so do this only if you want to.",
+              "steps": [
+                "Get paper and a pencil.",
+                "Copy this sentence in print: The dough and yeast make the bread rise.",
+                "Write today's cursive word: scene. Write it twice."
+              ],
+              "finishedMeans": "The sentence is copied in print, and the cursive word scene is written."
+            },
+            {
+              "id": "detectives-report",
+              "version": 1,
+              "title": "Detective's Report: one sentence",
+              "instruction": "Write one sentence of your own by hand on paper. You can say it out loud first, then write it. Saturday is optional, so do this only if you want to.",
+              "steps": [
+                "Today's prompt: Write one sentence about something you like to cook or bake.",
+                "Word bank: clue, evidence, suspect, detective, scene, camera, woods, forest, footprint, premiere.",
+                "Pick a word from the word bank if you want one.",
+                "Write your one sentence by hand on paper."
+              ],
+              "finishedMeans": "Your one sentence is written by hand on paper."
+            },
+            {
+              "id": "free-choice",
+              "version": 1,
+              "title": "Optional: free choice",
+              "instruction": "Saturday is optional. If you want to, pick a word puzzle, some reading, or a build. Nothing is owed.",
+              "steps": [
+                "Pick a word puzzle, some reading, or a build.",
+                "Enjoy it for a little while."
+              ],
+              "finishedMeans": "You chose something and enjoyed it, or you chose to rest."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "status": "preparing",
+      "message": "Your plan is being prepared.",
+      "children": {
+        "cam": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "handwriting",
+              "version": 1,
+              "title": "Handwriting: 5 minutes",
+              "instruction": "Copy one sentence in print, then write today's cursive word.",
+              "steps": [
+                "Get paper and a pencil.",
+                "Copy this sentence in print: The forest path had a footprint in the mud.",
+                "Write today's cursive word: forest. Write it twice."
+              ],
+              "finishedMeans": "The sentence is copied in print, and the cursive word forest is written."
+            },
+            {
+              "id": "detectives-report",
+              "version": 1,
+              "title": "Detective's Report: one sentence",
+              "instruction": "Write one sentence of your own by hand on paper. You can say it out loud first, then write it.",
+              "steps": [
+                "Today's prompt: Write one sentence about your favorite part of one of your cases.",
+                "Word bank: clue, evidence, suspect, detective, scene, camera, woods, forest, footprint, premiere.",
+                "Pick a word from the word bank if you want one.",
+                "Write your one sentence by hand on paper."
+              ],
+              "finishedMeans": "Your one sentence is written by hand on paper."
+            },
+            {
+              "id": "case-15",
+              "version": 1,
+              "title": "Today's case: Daily Case #15: Premiere Night",
+              "instruction": "Open Daily Case #15: Premiere Night and work through today's case. This is the last case in the set.",
+              "steps": [
+                "Open Daily Case #15: Premiere Night.",
+                "Follow the case from the start.",
+                "Finish the case."
+              ],
+              "finishedMeans": "You have finished Daily Case #15: Premiere Night.",
+              "materials": [
+                {
+                  "label": "Daily Case #15: Premiere Night",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/case-files/day15/"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "status": "preparing",
+      "message": "Your plan is being prepared.",
+      "children": {
+        "cam": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "handwriting",
+              "version": 1,
+              "title": "Handwriting: 5 minutes",
+              "instruction": "Copy one sentence in print, then write today's cursive word.",
+              "steps": [
+                "Get paper and a pencil.",
+                "Copy this sentence in print: The detective checked the camera for clues.",
+                "Write today's cursive word: camera. Write it twice."
+              ],
+              "finishedMeans": "The sentence is copied in print, and the cursive word camera is written."
+            },
+            {
+              "id": "detectives-report",
+              "version": 1,
+              "title": "Detective's Report: one sentence",
+              "instruction": "Write one sentence of your own by hand on paper. You can say it out loud first, then write it.",
+              "steps": [
+                "Today's prompt: Write one sentence about something you cooked in the kitchen lab.",
+                "Word bank: clue, evidence, suspect, detective, scene, camera, woods, forest, footprint, premiere.",
+                "Pick a word from the word bank if you want one.",
+                "Write your one sentence by hand on paper."
+              ],
+              "finishedMeans": "Your one sentence is written by hand on paper."
+            },
+            {
+              "id": "spelling-detective",
+              "version": 1,
+              "title": "Spelling detective: your practice words",
+              "instruction": "Be a spelling detective with your own practice words. Look at each word, cover it, and write it from memory.",
+              "steps": [
+                "Get your practice words: Thanksgiving, harvest, dough, yeast, forest, camera, scene, history.",
+                "Look at one word, then cover it.",
+                "Write the word from memory.",
+                "Check it against the list. If a letter is different, look again and write it once more."
+              ],
+              "finishedMeans": "You have practiced your practice words by writing each one from memory."
+            },
+            {
+              "id": "word-puzzles-pack-3",
+              "version": 1,
+              "title": "Word Puzzles Pack 3: Tuesday half (puzzles 29-34)",
+              "instruction": "Open Word Puzzles Pack 3 and do the Tuesday half, puzzles 29-34. Say what you see out loud. Hints are free.",
+              "steps": [
+                "Open Word Puzzles Pack 3.",
+                "Do the Tuesday half, puzzles 29 through 34.",
+                "Tap Show a hint if you want one, then tap Show the answer to check."
+              ],
+              "finishedMeans": "You have tried puzzles 29-34 in the Tuesday half of Word Puzzles Pack 3.",
+              "materials": [
+                {
+                  "label": "Word Puzzles Pack 3: Tuesday half",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/puzzles/pack3/#tuesday"
+                }
+              ]
+            },
+            {
+              "id": "reading-choice",
+              "version": 1,
+              "title": "Reading: 20 minutes, your choice",
+              "instruction": "Read a book of your choice for 20 minutes.",
+              "steps": [
+                "Pick a book you want to read.",
+                "Read for 20 minutes."
+              ],
+              "finishedMeans": "You have read a book of your choice for 20 minutes."
+            },
+            {
+              "id": "look-walk",
+              "version": 1,
+              "title": "Look-walk (with Mom, if it's dry)",
+              "instruction": "Take a short walk near home with a clipboard. Notice three tracks or trees, then make a sketch. Walk first. The prompts are optional.",
+              "steps": [
+                "Take a short walk near home with a clipboard.",
+                "Notice three tracks or trees.",
+                "Sketch one of them if you want."
+              ],
+              "finishedMeans": "You took the walk and noticed three tracks or trees."
+            },
+            {
+              "id": "kitchen-lab",
+              "version": 1,
+              "title": "Kitchen lab with Mom",
+              "instruction": "Cook with Mom in the kitchen lab: your next Professional Chef lesson, with measuring and fractions.",
+              "steps": [
+                "Get the recipe and the measuring cups and spoons.",
+                "Measure the ingredients with Mom.",
+                "Cook the recipe together."
+              ],
+              "finishedMeans": "You measured the ingredients and cooked the recipe with Mom."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "status": "preparing",
+      "message": "Your plan is being prepared.",
+      "children": {
+        "cam": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "handwriting",
+              "version": 1,
+              "title": "Handwriting: 5 minutes",
+              "instruction": "Copy one sentence in print, then write today's cursive word.",
+              "steps": [
+                "Get paper and a pencil.",
+                "Copy this sentence in print: I solved the case with one good clue.",
+                "Write today's cursive word: harvest. Write it twice."
+              ],
+              "finishedMeans": "The sentence is copied in print, and the cursive word harvest is written."
+            },
+            {
+              "id": "detectives-report",
+              "version": 1,
+              "title": "Detective's Report: one sentence",
+              "instruction": "Write one sentence of your own by hand on paper. You can say it out loud first, then write it.",
+              "steps": [
+                "Today's prompt: Write one sentence about something you want to show at show-and-tell.",
+                "Word bank: clue, evidence, suspect, detective, scene, camera, woods, forest, footprint, premiere.",
+                "Pick a word from the word bank if you want one.",
+                "Write your one sentence by hand on paper."
+              ],
+              "finishedMeans": "Your one sentence is written by hand on paper."
+            },
+            {
+              "id": "finish-open",
+              "version": 1,
+              "title": "Finish anything still open from the week",
+              "instruction": "Look back at this week's checklist. Pick anything still open and finish it. Then check off what you finished.",
+              "steps": [
+                "Use the date picker to look back at this week's days.",
+                "Pick anything still open. It is your pick.",
+                "Finish it, then check it off."
+              ],
+              "finishedMeans": "You looked back at the week and finished what you picked, or nothing was left open."
+            },
+            {
+              "id": "show-and-tell-prep",
+              "version": 1,
+              "title": "Show-and-tell prep",
+              "instruction": "Pick one thing from this week to show at show-and-tell, and get it ready.",
+              "steps": [
+                "Pick one thing from this week to show.",
+                "Get it ready.",
+                "Think of one sentence to say about it."
+              ],
+              "finishedMeans": "You picked one thing from this week and got it ready to show."
+            }
+          ]
+        }
+      }
     }
   ],
   "sample": {
