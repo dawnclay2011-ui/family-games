@@ -312,31 +312,31 @@ function formatLoad(grams, unit){
  }
  return String(Math.round(grams)) + " g";
 }
-function linSlope(xs, ys){
- const n = xs.length;
- if (n < 2) return null;
- let sx = 0, sy = 0, sxy = 0, sxx = 0;
- for (let i = 0; i < n; i++){ sx += xs[i]; sy += ys[i]; sxy += xs[i] * ys[i]; sxx += xs[i] * xs[i]; }
- const den = n * sxx - sx * sx;
- const dx = xs[n - 1] - xs[0];
- return {
-  endpoint: Math.abs(dx) < 1e-9 ? null : (ys[n - 1] - ys[0]) / dx,
-  fit: Math.abs(den) < 1e-9 ? null : (n * sxy - sx * sy) / den
- };
-}
-function slopeCandidates(points){
- const out = [];
- const actual = linSlope(points.map(function(p){ return p.grams / 500; }), points.map(function(p){ return p.sag; }));
- const steps = linSlope(points.map(function(p, i){ return i; }), points.map(function(p){ return p.sag; }));
- [actual, steps].forEach(function(s){
-  if (!s) return;
-  if (s.endpoint != null && isFinite(s.endpoint)) out.push(s.endpoint);
-  if (s.fit != null && isFinite(s.fit)) out.push(s.fit);
- });
- return out;
-}
 function slopeClose(typed, candidate){
  return Math.abs(typed - candidate) <= Math.max(0.15, 0.02 * Math.abs(candidate)) + 1e-6;
+}
+function gramText(g){
+ const r = Math.round(g * 1000) / 1000;
+ return (Math.abs(r - Math.round(r)) < 1e-6 ? String(Math.round(r)) : String(r)) + " g";
+}
+function matchSlopePair(typed, points){
+ let best = null;
+ for (let i = 0; i < points.length; i++){
+  for (let j = i + 1; j < points.length; j++){
+   const low = points[i].grams <= points[j].grams ? points[i] : points[j];
+   const high = points[i].grams <= points[j].grams ? points[j] : points[i];
+   const nLow = nominalG(low.grams);
+   const nHigh = nominalG(high.grams);
+   if (nLow == null || nHigh == null) continue;
+   const steps = (nHigh - nLow) / 500;
+   if (!(steps > 0)) continue;
+   const value = (high.sag - low.sag) / steps;
+   if (!isFinite(value) || !slopeClose(typed, value)) continue;
+   const cand = {diff: Math.abs(typed - value), low: low.grams, high: high.grams};
+   if (!best || cand.diff < best.diff - 1e-9 || (Math.abs(cand.diff - best.diff) <= 1e-9 && (cand.low < best.low - 1e-9 || (Math.abs(cand.low - best.low) <= 1e-9 && cand.high < best.high)))) best = cand;
+  }
+ }
+ return best;
 }
 function loadHint(parsed, unit){
  if (parsed.needUnit) return "Choose grams or kilograms first.";
@@ -402,14 +402,15 @@ function analyzeBeam(b, unit){
   }
  }
  const slope = parseSlope(b.slope);
- let slopeHint = "", slopeMatch = false;
+ let slopeHint = "", slopeMatch = false, slopeFrom = null;
  const points = good.map(function(s){ return {grams:s.load.grams, sag:s.sag.n}; });
  if (String(b.slope || "").trim()){
   if (!slope.ok) slopeHint = "Enter the slope as a number, in mm per 500 g.";
   else if (points.length < 2) slopeHint = "Add at least two sag readings before the slope can be checked.";
   else {
-   slopeMatch = slopeCandidates(points).some(function(c){ return slopeClose(slope.n, c); });
-   if (!slopeMatch) slopeHint = "Slope is how many millimeters the sag grows for each 500 g. Use the change from your first sag to your last, divided by how many 500 g steps that covers.";
+   slopeFrom = matchSlopePair(slope.n, points);
+   slopeMatch = !!slopeFrom;
+   if (!slopeMatch) slopeHint = "Pick two points from the straight part of your table and divide the sag change by the number of 500 g steps between them.";
   }
  }
  const filled = stepModels.filter(function(s){ return !s.ignored; });
@@ -422,7 +423,7 @@ function analyzeBeam(b, unit){
   stepModels:stepModels, stepsReady:stepsReady, filledCount: filled.length,
   brk:brk, breakOk:breakOk, breakHint:breakHint,
   ratio:ratio, ratioMatch:ratioMatch, ratioHint:ratioHint,
-  slope:slope, slopeMatch:slopeMatch, slopeHint:slopeHint,
+  slope:slope, slopeMatch:slopeMatch, slopeHint:slopeHint, slopeFrom:slopeFrom,
   points:points, testReady:testReady,
   ready: name.length >= 1 && !!pred.ok && testReady
  };
@@ -928,6 +929,8 @@ function beamReportBlock(raw){
  lines.push("Break load: " + String(raw.breakLoad || "").trim());
  lines.push("Ratio (his words): " + String(raw.ratio || "").trim());
  lines.push("Slope mm per 500 g (his words): " + String(raw.slope || "").trim());
+ const pair = analyzeBeam(raw, state.unit === "kg" ? "kg" : "g").slopeFrom;
+ if (pair) lines.push("Slope from points: " + gramText(pair.low) + " and " + gramText(pair.high));
  lines.push("Notes: " + (String(raw.notes || "").trim() || "(none)"));
  return lines.join("\n");
 }
