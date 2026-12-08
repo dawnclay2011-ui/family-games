@@ -679,6 +679,59 @@
               "finishedMeans": "Your plane is tested, and your results are recorded on the Flight Lab card."
             }
           ]
+        },
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "algebra-food-truck-dec10",
+              "version": 1,
+              "title": "Algebra I: Food Truck shift",
+              "instruction": "Do one self-paced Food Truck shift this morning and work each problem carefully.",
+              "steps": [
+                "Open the Food Truck page.",
+                "Start today's shift and work each problem. Show your steps on paper.",
+                "Submit your answers.",
+                "If corrections come back, redo those problems and submit again."
+              ],
+              "finishedMeans": "Your shift answers are submitted and any corrections are finished.",
+              "materials": [
+                {
+                  "label": "Food Truck",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/food-truck/"
+                }
+              ]
+            },
+            {
+              "id": "c2-beam-test",
+              "version": 2,
+              "title": "C2 beam test: predict, test, data table, graph, slope, write-up",
+              "instruction": "This afternoon, test your printed C2 beams. Add load in 500 g steps and measure how far the beam sags in mm after each step. Write your prediction first.",
+              "steps": [
+                "Write your prediction before you test.",
+                "Set up safely: wear safety glasses, keep your face, hands and feet clear of the beam and the load, and have an adult nearby.",
+                "Weigh filled water bottles on a kitchen scale so each load step is 500 g.",
+                "Add load in 500 g steps. After each step, measure the sag in mm. Stop at the break or the maximum safe load, and record the break load in grams.",
+                "Fill in your data table: load (g) and sag (mm).",
+                "Graph: load (g) on the x-axis, sag (mm) on the y-axis. Label both axes.",
+                "Find the slope: mm of sag per 500 g of load. Show your work.",
+                "Write your short write-up in your own words."
+              ],
+              "finishedMeans": "Your prediction, data table with units, labeled graph, slope with work shown, and short write-up in your own words are submitted and any corrections are finished."
+            },
+            {
+              "id": "optional-stick-and-puck-dec10",
+              "version": 1,
+              "title": "Optional: stick and puck at the rink",
+              "instruction": "This task is optional. Only go if you bring all your gear: helmet, gloves, skates, stick and puck.",
+              "steps": [
+                "Pack all your gear and check it.",
+                "Skate the session.",
+                "Write down how long you skated."
+              ],
+              "finishedMeans": "You skated the session with all your gear and wrote down your ice time."
+            }
+          ]
         }
       }
     },
@@ -735,6 +788,41 @@
               ]
             }
           ]
+        },
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "pf-gingerbread-estimate",
+              "version": 1,
+              "title": "Personal Finance: Gingerbread festival cost estimate",
+              "instruction": "Before the outing, estimate what it will cost from posted prices.",
+              "steps": [
+                "Open the festival page and write down each posted price and where you found it.",
+                "Look up posted prices for parking and food. If a price is not posted, write not posted and make a labeled guess.",
+                "Fill in the quantity and your estimate for each item and add them up.",
+                "Turn in your written estimate before you go."
+              ],
+              "finishedMeans": "Your written estimate from posted prices is turned in.",
+              "materials": [
+                {
+                  "label": "Festival of Gingerbread page",
+                  "href": "https://fwhistorycenter.org/event-sched/festival-of-gingerbread/"
+                }
+              ]
+            },
+            {
+              "id": "pf-gingerbread-receipts",
+              "version": 1,
+              "title": "Keep your receipts from the festival outing",
+              "instruction": "At the outing, keep every receipt or take a photo of it.",
+              "steps": [
+                "Keep each receipt, or photograph it.",
+                "Put them where you can find them after the outing."
+              ],
+              "finishedMeans": "You have every receipt from the outing saved, on paper or as photos."
+            }
+          ]
         }
       }
     },
@@ -781,6 +869,60 @@
                 "Enjoy it for a little while."
               ],
               "finishedMeans": "You chose something and enjoyed it, or you chose to rest."
+            }
+          ]
+        },
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "pf-estimate-vs-actual",
+              "version": 1,
+              "title": "Personal Finance: compare your estimate with the real cost",
+              "instruction": "If you have not done this yet, compare your estimate with your receipts.",
+              "steps": [
+                "Open your estimate and your receipts.",
+                "Fill in the real cost for each item and find each difference.",
+                "Answer the comparison questions in your own words."
+              ],
+              "finishedMeans": "Your estimate-versus-real-cost write-up is submitted and any math corrections are finished."
+            },
+            {
+              "id": "optional-pokagon-hike",
+              "version": 1,
+              "title": "Optional: Pokagon Trail 3 look-and-learn hike",
+              "instruction": "This task is optional. Take an easy trail walk and look for plants from your hike list. Look only: taste nothing unless Mom confirms the ID in person, and take only photos of mushrooms. Do not dig, and stay on the trail.",
+              "steps": [
+                "Tell Mom your route. Dress warm, wear orange, carry water and a charged phone.",
+                "Walk the trail and look for the plants on your hike list.",
+                "Take photos or jot a quick note for each one you find.",
+                "Tell Mom what you found."
+              ],
+              "finishedMeans": "You told Mom what you found and showed your photos or notes."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "status": "preparing",
+      "message": "Your plan is being prepared.",
+      "children": {
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "optional-pe-personal-best",
+              "version": 1,
+              "title": "Optional: personal-best log",
+              "instruction": "This task is optional. Add one movement entry to your own personal-best log.",
+              "steps": [
+                "Open your personal-best log.",
+                "Do one movement you want to improve.",
+                "Write the new entry in your log."
+              ],
+              "finishedMeans": "You added a new movement entry to your own log."
             }
           ]
         }
@@ -836,6 +978,37 @@
                   "href": "https://dawnclay2011-ui.github.io/family-games/case-files/day15/"
                 }
               ]
+            }
+          ]
+        },
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "know-who-you-are-spoken",
+              "version": 1,
+              "title": "English 9 and Ethics: spoken Know who you are answer",
+              "instruction": "Answer one Know who you are question out loud, in your own words.",
+              "steps": [
+                "Get this week's question from Mom or the Bot.",
+                "Make short planning notes: how you start, two points, an example, how you finish.",
+                "Say your answer out loud to Mom, or record a voice memo.",
+                "Answer any follow-up question Mom asks."
+              ],
+              "finishedMeans": "You gave your spoken answer and Mom listened."
+            },
+            {
+              "id": "look-walk-species-record",
+              "version": 1,
+              "title": "Look-walk: Species Found Record",
+              "instruction": "Take a short walk near home and add what you spot to your Species Found Record.",
+              "steps": [
+                "Tell Mom your route and dress warm.",
+                "Walk about 20 to 30 minutes. For each living thing, jot a quick clue or snap a photo.",
+                "Add your finds to your Species Found Record.",
+                "Pick one find and fill in the ID outline."
+              ],
+              "finishedMeans": "The walk is taken, your record has new entries, and your ID outline is submitted."
             }
           ]
         }
@@ -941,6 +1114,65 @@
               "finishedMeans": "You measured the ingredients and cooked the recipe with Mom."
             }
           ]
+        },
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "algebra-food-truck-dec15",
+              "version": 1,
+              "title": "Algebra I: Food Truck shift",
+              "instruction": "Do one more Food Truck shift, or the review shift, and work each problem carefully.",
+              "steps": [
+                "Open the Food Truck page.",
+                "Start today's shift and work each problem. Show your steps on paper.",
+                "Submit your answers.",
+                "If corrections come back, redo those problems and submit again."
+              ],
+              "finishedMeans": "Your shift answers are submitted and any corrections are finished.",
+              "materials": [
+                {
+                  "label": "Food Truck",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/food-truck/"
+                }
+              ]
+            },
+            {
+              "id": "biology-yeast-balloon-lab",
+              "version": 2,
+              "title": "Biology: yeast balloon lab, Worksheet D (Dec 15)",
+              "instruction": "Open the live yeast lab page and use Worksheet D (Dec 15 edition). Set up bottles A–D with 0, 1, 2 and 3 tablespoons of sugar; bottle A has no sugar and is the control. Write your hypothesis before you start.",
+              "steps": [
+                "Open the yeast lab page and get Worksheet D (Dec 15).",
+                "Set out four bottles labeled A, B, C and D.",
+                "An adult checks the water: warm tap water, about 110 °F, not hot or boiling.",
+                "Put ½ cup of that warm water and 1 packet of yeast into every bottle.",
+                "Add sugar: A = 0 tbsp (control), B = 1 tbsp, C = 2 tbsp, D = 3 tbsp.",
+                "Write your hypothesis. Put a balloon on each bottle and start the timer.",
+                "At 10, 20 and 30 minutes, measure each balloon around the middle in cm.",
+                "Make your line graph, then write your conclusion in your own words, comparing with bottle A."
+              ],
+              "finishedMeans": "All 12 measurements are entered with units (cm), your line graph is correctly labeled, and your conclusion in your own words says whether more sugar made more gas and points to your data, compared with bottle A.",
+              "materials": [
+                {
+                  "label": "Yeast Balloon Lab",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/biology/yeast-lab/"
+                }
+              ]
+            },
+            {
+              "id": "optional-stick-and-puck-dec15",
+              "version": 1,
+              "title": "Optional: stick and puck, evening session",
+              "instruction": "This task is optional. Only go if you bring all your gear: helmet, gloves, skates, stick and puck.",
+              "steps": [
+                "Pack all your gear and check it.",
+                "Skate the session.",
+                "Write down how long you skated."
+              ],
+              "finishedMeans": "You skated the session with all your gear and wrote down your ice time."
+            }
+          ]
         }
       }
     },
@@ -1000,6 +1232,36 @@
                 "Think of one sentence to say about it."
               ],
               "finishedMeans": "You picked one thing from this week and got it ready to show."
+            }
+          ]
+        },
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "finish-open-work",
+              "version": 1,
+              "title": "Finish your open work",
+              "instruction": "Finish each lesson that is still open, then update your checklist.",
+              "steps": [
+                "Look at your open-work list.",
+                "Finish each open lesson until its finished line is true.",
+                "Update your checklist."
+              ],
+              "finishedMeans": "Each open lesson meets its own finished line."
+            },
+            {
+              "id": "show-and-tell",
+              "version": 1,
+              "title": "Show-and-tell: present one finished piece",
+              "instruction": "Pick one finished piece of your own work and present it out loud at 2:00.",
+              "steps": [
+                "Pick one finished piece of your own work.",
+                "Make short notes: why you chose it, three points, what you learned.",
+                "Practice once.",
+                "Present it to Mom and your family."
+              ],
+              "finishedMeans": "You presented your piece out loud."
             }
           ]
         }
