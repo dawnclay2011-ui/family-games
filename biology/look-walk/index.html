@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<title>Look-Walk — Biology</title>
+<style>
+ *{box-sizing:border-box}
+ :root{color-scheme:dark}
+ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1115;color:#e8e8e8;line-height:1.45}
+ header{padding:14px 18px;background:#151922;border-bottom:1px solid #2a2f3a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+ h1{margin:0;font-size:1.2rem;color:#f4a261;letter-spacing:.5px;line-height:1.3}
+ h2{margin:0 0 8px;font-size:1.15rem}
+ h3{color:#f4a261;margin:14px 0 6px;font-size:1rem}
+ main{max-width:900px;margin:16px auto;padding:0 12px 40px}
+ .panel{background:#171b24;border:1px solid #2a2f3a;border-radius:10px;padding:16px;margin-bottom:14px}
+ button{font:inherit;font-weight:600;background:#f4a261;color:#111;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 0 0;max-width:100%;white-space:normal}
+ button.sec{background:#2a2f3a;color:#e8e8e8}
+ button:disabled{cursor:default;opacity:.9}
+ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f4a261;outline-offset:2px}
+ .good{color:#7bd389}.bad{color:#ef6f6c}.warn{color:#f4a261}.muted{color:#9aa3b2;font-size:.9rem}
+ .report{margin:10px 0}.rstat{display:block;margin-top:4px;font-weight:600;font-size:.95rem}
+ button.rep{background:#7bd389}button.rep.small{font-size:.85rem;padding:7px 12px}button.rep.sent{background:#2a9d8f;color:#fff}
+ button.alt{background:#2a2f3a;color:#e8e8e8}
+ button.small{font-size:.85rem;padding:7px 12px}
+ .tag{display:inline-block;background:#2a2f3a;color:#f4a261;border-radius:6px;padding:3px 8px;font-size:.8rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+ .stake{border-left:3px solid #f4a261;padding:6px 10px;color:#c9cfd9;background:#1b202b;border-radius:0 6px 6px 0;margin:10px 0}
+ .goal{font-size:1.08rem;background:#1e2330;border:1px solid #f4a261;border-radius:8px;padding:12px 14px;margin:12px 0}
+ .note{background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin-top:10px}
+ .hint{color:#9aa3b2;font-size:.9rem;margin:4px 0 0}
+ .hint.bad{color:#ef6f6c;font-weight:600}
+ .hint.good{color:#7bd389;font-weight:600}
+ label.lbl{display:block;font-weight:700;margin:12px 0 4px}
+ input[type=text],textarea{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid #39404f;background:#0f1115;color:#e8e8e8;width:100%}
+ textarea{min-height:4.4rem;line-height:1.45;resize:vertical}
+ input.ok,textarea.ok{border-color:#2a9d8f}
+ input.bad,textarea.bad{border-color:#ef6f6c}
+ ol.steps{margin:8px 0 0;padding-left:1.2rem}
+ ol.steps li{margin:6px 0}
+ .check{list-style:none;padding:0;margin:8px 0 0}
+ .check li{display:flex;gap:10px;align-items:flex-start;background:#1e2330;border-radius:8px;padding:10px 12px;margin-top:8px;border-left:3px solid #39404f}
+ .check li.pass{border-left-color:#7bd389}
+ .mark{font-weight:800;width:1.2rem;color:#9aa3b2;flex:none}
+ .check li.pass .mark{color:#7bd389}
+ .status{color:#9aa3b2;font-size:.9rem}
+ .verbatim{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin:8px 0}
+ a{color:#f4a261}
+ .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .choice{display:flex;align-items:flex-start;gap:10px;background:#1e2330;border-radius:8px;padding:12px;margin-top:8px;cursor:pointer}
+ .choice input{margin-top:2px;width:1.25rem;height:1.25rem;flex:none;accent-color:#f4a261}
+ .find{background:#12151c;border:1px solid #2a2f3a;border-radius:10px;padding:12px;margin-top:12px}
+ .grid4{display:grid;grid-template-columns:1.1fr 1fr 1.1fr auto;gap:8px;align-items:start}
+ .head4{display:grid;grid-template-columns:1.1fr 1fr 1.1fr auto;gap:8px;color:#9aa3b2;font-size:.75rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-top:8px}
+ .mini{display:none}
+ .cellhint{font-size:.78rem;line-height:1.25;margin-top:4px}
+ .cellhint:empty{display:none}
+ .cellhint.bad{color:#ef6f6c;font-weight:600}
+ .rec{border-left:3px solid #f4a261;padding:8px 12px;margin-top:10px;background:#1e2330;border-radius:0 8px 8px 0}
+ .rec ul{margin:6px 0;padding-left:1.1rem}
+ .rec h3{margin:0}
+ @media (max-width:700px){
+  .head4{display:none}
+  .grid4{grid-template-columns:1fr}
+  .mini{display:block;font-size:.75rem;color:#9aa3b2;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin:0 0 4px}
+ }
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>Biology — Look-walk</h1>
+  <span class="muted">Mon Dec 14 · afternoon</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <section class="panel">
+  <span class="tag">Biology</span>
+  <h2 style="margin-top:8px">Look-walk</h2>
+  <p class="goal" id="goal"><b>Finish line:</b> minutes walked, at least one find, and the ID outline for one find.</p>
+  <p>Take a short walk near home, spot living things, and add what you find to your Species Found Record. Keep it light: spot it, jot a quick clue or snap a photo.</p>
+  <div class="stake" id="safety"><b>Safety.</b> Look only. Taste nothing. No digging. Stay on sidewalks or paths. Mushrooms are photo-only.</div>
+  <ol class="steps">
+   <li>Tell Mom your route and dress warm. Take your phone (charged) and a pencil.</li>
+   <li>Walk for about 20–30 minutes near home. Spot living things (trees, plants, birds, tracks, fungi).</li>
+   <li>For each one, jot a quick clue or tick Photo taken. A guess with a question mark is fine.</li>
+   <li>Back home, add your finds here. They join your Species Found Record.</li>
+   <li>Pick one find and fill in the ID outline.</li>
+  </ol>
+  <div class="note">
+   <b>Done when:</b> the walk is logged, at least one find is on your Species Found Record, and the ID outline for one find is filled in.
+   <span class="muted" style="display:block;margin-top:4px"><b>Evidence:</b> minutes walked, this walk's finds, the ID outline, and your Species Found Record.</span>
+  </div>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <p class="muted">The walk is logged only when every item is done. There is no skip.</p>
+  <ul class="check">
+   <li id="ckMin"><span class="mark" aria-hidden="true">○</span><div><b>Minutes walked</b><div class="status"></div></div></li>
+   <li id="ckFind"><span class="mark" aria-hidden="true">○</span><div><b>At least one find</b><div class="status"></div></div></li>
+   <li id="ckId"><span class="mark" aria-hidden="true">○</span><div><b>ID outline for one find</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status">
+   <b class="good">Walk logged.</b>
+   <span id="doneWhen"></span>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="walkHead">
+  <h2 id="walkHead">This walk</h2>
+  <label class="lbl" for="minutes">Minutes walked</label>
+  <input id="minutes" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="minHint">
+  <p class="hint" id="minHint">About 20–30 minutes.</p>
+  <div class="head4" aria-hidden="true"><div>What I spotted</div><div>Where</div><div>Quick clue or photo</div><div></div></div>
+  <div id="findHost"></div>
+  <button type="button" class="sec" id="addFind">Add a find</button>
+  <p class="hint" id="addHint"></p>
+ </section>
+
+ <section class="panel" aria-labelledby="idHead">
+  <h2 id="idHead">ID outline for one find</h2>
+  <label class="lbl" for="guess">My find and my best guess for its name</label>
+  <input id="guess" type="text" autocomplete="off" aria-describedby="h-guess">
+  <p class="hint" id="h-guess"></p>
+  <label class="lbl" for="c1">Clue 1</label>
+  <input id="c1" type="text" autocomplete="off" aria-describedby="h-c1">
+  <p class="hint" id="h-c1"></p>
+  <label class="lbl" for="c2">Clue 2</label>
+  <input id="c2" type="text" autocomplete="off" aria-describedby="h-c2">
+  <p class="hint" id="h-c2"></p>
+  <label class="lbl" for="c3">Clue 3</label>
+  <input id="c3" type="text" autocomplete="off" aria-describedby="h-c3">
+  <p class="hint" id="h-c3"></p>
+  <label class="lbl" for="how">How I could check my guess (field guide, app, ask someone)</label>
+  <textarea id="how" aria-describedby="h-how" autocomplete="off"></textarea>
+  <p class="hint" id="h-how"></p>
+ </section>
+
+ <section class="panel" aria-labelledby="recHead">
+  <h2 id="recHead">Species Found Record</h2>
+  <p class="hint">This list stays on this device. Each finished walk is dated.</p>
+  <div id="recordHost"></div>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically. Finished walks stay in the Species Found Record.</p>
+  <button type="button" id="newWalkBtn" hidden>Log a new walk</button>
+  <button type="button" class="sec" id="clearBtn">Start this walk over</button>
+  <p><a href="../../">Family Games</a></p>
+ </section>
+</main>
+<script>
+"use strict";
+const DRAFT_KEY = "biologyLookWalkDraft";
+const RECORD_KEY = "biologyLookWalkRecord";
+const PREVIEW = false;
+const MAX_FINDS = 40;
+let state = defaultState();
+let reportShown = false;
+
+function defaultState(){
+ return {v:1, walkId:newId(), minutes:"", entries:[blankEntry(), blankEntry()], guess:"", c1:"", c2:"", c3:"", how:"", finishedAt:null};
+}
+function blankEntry(){ return {what:"", where:"", clue:"", photo:false}; }
+function newId(){
+ if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+ return "w-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+}
+function byId(id){ return document.getElementById(id); }
+function el(tag, props){
+ const n = document.createElement(tag);
+ if (props) Object.keys(props).forEach(function(k){
+  if (k === "class") n.className = props[k];
+  else if (k === "text") n.textContent = props[k];
+  else if (props[k] != null && props[k] !== false) n.setAttribute(k, props[k] === true ? "" : String(props[k]));
+ });
+ for (let i = 2; i < arguments.length; i++){
+  const c = arguments[i];
+  if (c == null || c === false) continue;
+  n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+ }
+ return n;
+}
+function entryEmpty(e){
+ return !String(e.what || "").trim() && !String(e.where || "").trim() && !String(e.clue || "").trim() && !e.photo;
+}
+function spotOk(raw){
+ const t = String(raw || "").trim();
+ return t === "?" || t.length >= 2;
+}
+function noteOk(raw){ return String(raw || "").trim().length >= 2; }
+function parseMinutes(raw){
+ const s = String(raw || "").trim();
+ if (!s) return {ok:false, empty:true};
+ if (!/^\d+(?:\.\d+)?$/.test(s)) return {ok:false, bad:true};
+ const n = parseFloat(s);
+ if (!(n > 0) || n > 240) return {ok:false, bad:true, n:n};
+ return {ok:true, n:n};
+}
+function analyzeEntry(e){
+ if (entryEmpty(e)) return {empty:true, ok:false};
+ const whatOk = spotOk(e.what);
+ const whereOk = noteOk(e.where);
+ const clueOk = noteOk(e.clue);
+ const evidenceOk = clueOk || !!e.photo;
+ return {empty:false, ok: whatOk && whereOk && evidenceOk, whatOk:whatOk, whereOk:whereOk, clueOk:clueOk, evidenceOk:evidenceOk};
+}
+function model(){
+ let last = -1;
+ state.entries.forEach(function(e, i){ if (!entryEmpty(e)) last = i; });
+ const rows = state.entries.map(function(e, i){
+  const a = analyzeEntry(e);
+  if (a.empty && i > last) return {ignored:true, ok:true};
+  if (a.empty) return {gap:true, ok:false};
+  return a;
+ });
+ const used = rows.filter(function(r){ return !r.ignored && !r.gap && !r.empty; });
+ const findsOk = used.length >= 1 && rows.every(function(r){ return r.ok; });
+ const minutes = parseMinutes(state.minutes);
+ const idOk = spotOk(state.guess) && noteOk(state.c1) && noteOk(state.c2) && noteOk(state.c3) && noteOk(state.how);
+ const complete = !!(minutes.ok && findsOk && idOk);
+ return {rows:rows, used:used, findsOk:findsOk, minutes:minutes, idOk:idOk, complete:complete};
+}
+function renderFinds(){
+ const host = byId("findHost");
+ host.replaceChildren();
+ state.entries.forEach(function(e, i){
+  const card = el("div", {class:"find"});
+  const grid = el("div", {class:"grid4"});
+  grid.appendChild(cell("find-" + i + "-what", "What I spotted", "A name or ? is fine"));
+  grid.appendChild(cell("find-" + i + "-where", "Where", "Where you saw it"));
+  const clue = el("div");
+  clue.appendChild(el("label", {class:"mini", for:"find-" + i + "-clue", text:"Quick clue"}));
+  clue.appendChild(el("input", {id:"find-" + i + "-clue", type:"text", autocomplete:"off", "aria-label":"Find " + (i + 1) + " quick clue"}));
+  clue.appendChild(el("label", {class:"choice", for:"find-" + i + "-photo"}, el("input", {id:"find-" + i + "-photo", type:"checkbox"}), "Photo taken"));
+  clue.appendChild(el("div", {class:"cellhint", id:"find-" + i + "-ev-hint"}));
+  grid.appendChild(clue);
+  const rm = el("div");
+  if (state.entries.length > 1) rm.appendChild(el("button", {type:"button", class:"sec small", "data-remove-find": String(i), text:"Remove"}));
+  grid.appendChild(rm);
+  card.appendChild(grid);
+  host.appendChild(card);
+ });
+}
+function cell(id, label, aria){
+ const wrap = el("div");
+ wrap.appendChild(el("label", {class:"mini", for:id, text:label}));
+ wrap.appendChild(el("input", {id:id, type:"text", autocomplete:"off", "aria-label":aria}));
+ wrap.appendChild(el("div", {class:"cellhint", id:id + "-hint"}));
+ return wrap;
+}
+function fill(){
+ byId("minutes").value = state.minutes;
+ state.entries.forEach(function(e, i){
+  byId("find-" + i + "-what").value = e.what;
+  byId("find-" + i + "-where").value = e.where;
+  byId("find-" + i + "-clue").value = e.clue;
+  byId("find-" + i + "-photo").checked = !!e.photo;
+ });
+ byId("guess").value = state.guess;
+ byId("c1").value = state.c1;
+ byId("c2").value = state.c2;
+ byId("c3").value = state.c3;
+ byId("how").value = state.how;
+}
+function readDom(){
+ const minutes = byId("minutes"); if (minutes) state.minutes = minutes.value;
+ state.entries.forEach(function(e, i){
+  const what = byId("find-" + i + "-what"); if (what) e.what = what.value;
+  const where = byId("find-" + i + "-where"); if (where) e.where = where.value;
+  const clue = byId("find-" + i + "-clue"); if (clue) e.clue = clue.value;
+  const photo = byId("find-" + i + "-photo"); if (photo) e.photo = !!photo.checked;
+ });
+ ["guess","c1","c2","c3","how"].forEach(function(id){ const n = byId(id); if (n) state[id] = n.value; });
+}
+function setHint(id, text, kind){
+ const n = byId(id);
+ if (!n) return;
+ n.textContent = text || "";
+ n.className = (n.classList.contains("cellhint") ? "cellhint" : "hint") + (kind ? " " + kind : "");
+}
+function mark(node, mode){
+ if (!node) return;
+ node.classList.remove("ok", "bad");
+ if (mode) node.classList.add(mode);
+ if (mode === "bad") node.setAttribute("aria-invalid", "true");
+ else if (mode === "ok") node.setAttribute("aria-invalid", "false");
+ else node.removeAttribute("aria-invalid");
+}
+function setCheck(id, ok, text){
+ const li = byId(id);
+ li.classList.toggle("pass", !!ok);
+ li.querySelector(".mark").textContent = ok ? "✓" : "○";
+ li.querySelector(".status").textContent = text;
+}
+function paintFinds(m){
+ state.entries.forEach(function(e, i){
+  const row = m.rows[i];
+  const what = byId("find-" + i + "-what");
+  const where = byId("find-" + i + "-where");
+  const clue = byId("find-" + i + "-clue");
+  if (!row || row.ignored){
+   mark(what, ""); mark(where, ""); mark(clue, "");
+   setHint("find-" + i + "-what-hint", "", "");
+   setHint("find-" + i + "-where-hint", "", "");
+   setHint("find-" + i + "-ev-hint", "", "");
+   return;
+  }
+  if (row.gap){
+   mark(what, "bad");
+   setHint("find-" + i + "-what-hint", "Fill this find or remove it.", "bad");
+   setHint("find-" + i + "-where-hint", "", "");
+   setHint("find-" + i + "-ev-hint", "", "");
+   return;
+  }
+  mark(what, row.whatOk ? "ok" : (String(e.what || "").trim() ? "bad" : ""));
+  mark(where, row.whereOk ? "ok" : (String(e.where || "").trim() ? "bad" : ""));
+  mark(clue, row.clueOk ? "ok" : "");
+  setHint("find-" + i + "-what-hint", row.whatOk ? "" : "A name or ? is fine.", row.whatOk ? "" : "bad");
+  setHint("find-" + i + "-where-hint", row.whereOk ? "" : "Add where you saw it.", row.whereOk ? "" : "bad");
+  setHint("find-" + i + "-ev-hint", row.evidenceOk ? "" : "Add a quick clue, or tick Photo taken.", "bad");
+ });
+}
+function paintId(){
+ function one(id, ok, emptyText, badText, allowShort){
+  const node = byId(id);
+  const typed = String(node.value || "").trim();
+  if (ok){ setHint("h-" + id, "", ""); mark(node, "ok"); }
+  else if (!typed){ setHint("h-" + id, emptyText, ""); mark(node, ""); }
+  else { setHint("h-" + id, badText, "bad"); mark(node, "bad"); }
+ }
+ one("guess", spotOk(state.guess), "A name or ? is fine.", "Add a little more, or use ?.");
+ one("c1", noteOk(state.c1), "One clue you used.", "Write one clue you used.");
+ one("c2", noteOk(state.c2), "A second clue.", "Write a second clue.");
+ one("c3", noteOk(state.c3), "A third clue.", "Write a third clue.");
+ one("how", noteOk(state.how), "A field guide, an app, or ask someone.", "Add how you could check the guess.");
+}
+function walkSnapshot(){
+ return {
+  id: state.walkId,
+  finishedAt: state.finishedAt,
+  minutes: state.minutes,
+  entries: state.entries.filter(function(e){ return !entryEmpty(e); }).map(function(e){
+   return {what:e.what, where:e.where, clue:e.clue, photo:!!e.photo};
+  }),
+  guess: state.guess, c1: state.c1, c2: state.c2, c3: state.c3, how: state.how
+ };
+}
+function loadRecord(){
+ try {
+  const data = JSON.parse(localStorage.getItem(RECORD_KEY) || "null");
+  if (data && Array.isArray(data.walks)) return {v:1, walks: data.walks.filter(function(w){ return w && w.id && w.finishedAt; })};
+ } catch (e) {}
+ return {v:1, walks:[]};
+}
+function saveRecord(rec){
+ try { localStorage.setItem(RECORD_KEY, JSON.stringify(rec)); } catch (e) {}
+}
+function syncRecord(){
+ const rec = loadRecord();
+ rec.walks = rec.walks.filter(function(w){ return w.id !== state.walkId; });
+ if (state.finishedAt && model().complete) rec.walks.push(walkSnapshot());
+ saveRecord(rec);
+ return rec;
+}
+function findLine(e){
+ const bits = [String(e.what || "").trim(), String(e.where || "").trim()];
+ const tail = [String(e.clue || "").trim(), e.photo ? "Photo taken" : ""].filter(Boolean).join(" · ");
+ return bits.filter(Boolean).join(" — ") + (tail ? " — " + tail : "");
+}
+function idLine(w){
+ return "ID: " + String(w.guess || "").trim() + ". Clues: " + [w.c1, w.c2, w.c3].map(function(s){ return String(s || "").trim(); }).join("; ") + ". Check: " + String(w.how || "").trim();
+}
+function renderRecord(rec){
+ const host = byId("recordHost");
+ host.replaceChildren();
+ const walks = rec.walks.slice().sort(function(a, b){ return String(b.finishedAt).localeCompare(String(a.finishedAt)); });
+ if (!walks.length){
+  host.appendChild(el("p", {class:"hint", text:"No finished walks yet. This walk joins the list when the finish line is met."}));
+  return;
+ }
+ walks.forEach(function(w){
+  const box = el("div", {class:"rec"});
+  box.appendChild(el("h3", {text: fmtTime(w.finishedAt) + " · " + String(w.minutes || "").trim() + " min"}));
+  const ul = document.createElement("ul");
+  (w.entries || []).forEach(function(e){
+   const li = document.createElement("li");
+   li.textContent = findLine(e);
+   ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  box.appendChild(el("p", {text: idLine(w)}));
+  host.appendChild(box);
+ });
+}
+function paint(){
+ const m = model();
+ if (m.complete){ if (!state.finishedAt) state.finishedAt = new Date().toISOString(); }
+ else state.finishedAt = null;
+ const min = byId("minutes");
+ if (m.minutes.ok){ setHint("minHint", "Minutes are in.", "good"); mark(min, "ok"); }
+ else if (m.minutes.bad){ setHint("minHint", "Enter the minutes as a number, from 1 to 240.", "bad"); mark(min, "bad"); }
+ else { setHint("minHint", "About 20–30 minutes.", ""); mark(min, ""); }
+ paintFinds(m);
+ paintId();
+ const add = byId("addFind");
+ add.hidden = state.entries.length >= MAX_FINDS;
+ byId("addHint").textContent = state.entries.length >= MAX_FINDS ? "Forty finds is the maximum on this page." : "Add a row for each living thing. One is enough.";
+ setCheck("ckMin", m.minutes.ok, m.minutes.ok ? (String(state.minutes).trim() + " minutes.") : "Not yet.");
+ setCheck("ckFind", m.findsOk, m.findsOk ? (m.used.length + (m.used.length === 1 ? " find is in." : " finds are in.")) : "Each find needs a name or ?, where, and a clue or Photo taken.");
+ const idMissing = [];
+ if (!spotOk(state.guess)) idMissing.push("a best-guess name");
+ if (!noteOk(state.c1) || !noteOk(state.c2) || !noteOk(state.c3)) idMissing.push("three clues");
+ if (!noteOk(state.how)) idMissing.push("how you could check");
+ setCheck("ckId", m.idOk, m.idOk ? "Name, three clues, and a way to check are in." : ("Still needed: " + idMissing.join(", ") + "."));
+ byId("newWalkBtn").hidden = !m.complete;
+ const banner = byId("doneBanner");
+ if (m.complete){
+  banner.hidden = false;
+  byId("doneWhen").textContent = " Finished " + fmtTime(state.finishedAt) + ". Added to your Species Found Record. Your teacher reviews the work. This page does not award credit or a grade.";
+ } else banner.hidden = true;
+ byId("checkLive").textContent = (m.minutes.ok ? "Minutes ready." : "Minutes not yet.") + " " + (m.findsOk ? "Finds ready." : "Finds not yet.") + " " + (m.idOk ? "ID ready." : "ID not yet.");
+ const rec = syncRecord();
+ renderRecord(rec);
+ paintReport(m.complete, rec);
+}
+function thisWalkText(){
+ const lines = ["Minutes walked: " + String(state.minutes || "").trim()];
+ state.entries.forEach(function(e, i){
+  if (entryEmpty(e)) return;
+  lines.push("Find " + (i + 1) + ": " + findLine(e));
+ });
+ lines.push(idLine(state));
+ return lines.join("\n");
+}
+function recordText(rec){
+ const walks = rec.walks.slice().sort(function(a, b){ return String(a.finishedAt).localeCompare(String(b.finishedAt)); });
+ if (!walks.length) return "No finished walks yet.";
+ return walks.map(function(w){
+  const lines = [fmtTime(w.finishedAt) + " · " + String(w.minutes || "").trim() + " min"];
+  (w.entries || []).forEach(function(e, i){ lines.push("  " + (i + 1) + ". " + findLine(e)); });
+  lines.push("  " + idLine(w));
+  return lines.join("\n");
+ }).join("\n\n");
+}
+function paintPreview(rec){
+ const root = byId("reportPreview");
+ root.replaceChildren();
+ root.appendChild(el("p", {class:"muted", text:"Mom's report includes this walk and your Species Found Record word for word, plus the time you finished."}));
+ root.appendChild(el("p", {id:"previewWhen", text:"Finished: " + fmtTime(state.finishedAt)}));
+ root.appendChild(el("h3", {text:"This walk"}));
+ root.appendChild(el("div", {class:"verbatim", id:"previewWalk", text:thisWalkText()}));
+ root.appendChild(el("h3", {text:"Species Found Record"}));
+ root.appendChild(el("div", {class:"verbatim", id:"previewRecord", text:recordText(rec)}));
+ root.appendChild(el("p", {class:"note", id:"previewNote", text:"Christian's teacher reviews the work. This page does not award credit or a grade."}));
+}
+function paintReport(complete, rec){
+ const panel = byId("donePanel");
+ if (!complete){
+  panel.hidden = true;
+  byId("reportHost").innerHTML = "";
+  byId("reportPreview").replaceChildren();
+  reportShown = false;
+  return;
+ }
+ panel.hidden = false;
+ paintPreview(rec);
+ if (!reportShown){
+  byId("reportHost").innerHTML = reportBtn("walkReport", "📨 Send walk report to Mom");
+  reportShown = true;
+ }
+}
+function persist(){
+ try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function restore(){
+ let data = null;
+ try { data = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { data = null; }
+ if (!data || typeof data !== "object") return;
+ if (typeof data.walkId === "string" && data.walkId) state.walkId = data.walkId;
+ if (typeof data.minutes === "string") state.minutes = data.minutes;
+ if (Array.isArray(data.entries) && data.entries.length){
+  state.entries = data.entries.slice(0, MAX_FINDS).map(function(e){
+   return {what: typeof e.what === "string" ? e.what : "", where: typeof e.where === "string" ? e.where : "", clue: typeof e.clue === "string" ? e.clue : "", photo: !!e.photo};
+  });
+ }
+ ["guess","c1","c2","c3","how"].forEach(function(k){ if (typeof data[k] === "string") state[k] = data[k]; });
+ if (typeof data.finishedAt === "string") state.finishedAt = data.finishedAt;
+}
+function rebuild(focusId){
+ renderFinds();
+ fill();
+ paint();
+ persist();
+ if (focusId){ const n = byId(focusId); if (n) n.focus(); }
+}
+function onEdit(){ readDom(); paint(); persist(); }
+function wire(){
+ document.querySelector("main").addEventListener("input", onEdit);
+ document.querySelector("main").addEventListener("change", onEdit);
+ byId("addFind").addEventListener("click", function(){
+  if (state.entries.length >= MAX_FINDS) return;
+  readDom();
+  state.entries.push(blankEntry());
+  rebuild("find-" + (state.entries.length - 1) + "-what");
+ });
+ byId("findHost").addEventListener("click", function(e){
+  const rem = e.target.closest("[data-remove-find]");
+  if (!rem || state.entries.length <= 1) return;
+  readDom();
+  state.entries.splice(+rem.getAttribute("data-remove-find"), 1);
+  rebuild();
+ });
+ byId("newWalkBtn").addEventListener("click", function(){
+  readDom();
+  if (!model().complete) return;
+  if (!confirm("Start a blank walk? This one stays on your Species Found Record.")) return;
+  state = defaultState();
+  reportShown = false;
+  renderFinds();
+  fill();
+  paint();
+  persist();
+ });
+ byId("clearBtn").addEventListener("click", function(){
+  if (!confirm("Erase this walk? Other walks stay in the Species Found Record.")) return;
+  const rec = loadRecord();
+  rec.walks = rec.walks.filter(function(w){ return w.id !== state.walkId; });
+  saveRecord(rec);
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  state = defaultState();
+  reportShown = false;
+  renderFinds();
+  fill();
+  paint();
+  persist();
+ });
+}
+function walkReport(){
+ const m = model();
+ if (!m.complete) throw new Error("Walk is not finished");
+ if (!state.finishedAt) state.finishedAt = new Date().toISOString();
+ const rec = syncRecord();
+ return {
+  "Report type": "Biology look-walk",
+  "Planned day": "Mon Dec 14",
+  "Finished at": fmtTime(state.finishedAt),
+  "This walk (his words, verbatim)": thisWalkText(),
+  "Species Found Record": recordText(rec),
+  "Teacher note": "Christian's teacher reviews the work. This page does not award credit or a grade."
+ };
+}
+
+const REPORT_SUBJECT = "Lab Report: Christian – Look-Walk";
+const REPORT_PLAYER = "Christian (age 14)";
+const REPORT_GAME = "Biology: Look-Walk";
+const MOM_EMAIL="8caedc1e9653325b52b367e2e172d2a3";
+const REPORT_URL="https://formsubmit.co/ajax/"+MOM_EMAIL;
+function nowStr(){try{return new Date().toLocaleString("en-US",{timeZone:"America/New_York",weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return new Date().toString();}}
+function fmtTime(iso){ if(!iso) return "—"; try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return iso;} }
+function postReport(fields){
+ const ctl=typeof AbortController!=="undefined"?new AbortController():null;
+ const t=ctl?setTimeout(()=>ctl.abort(),15000):null;
+ return fetch(REPORT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(fields),signal:ctl?ctl.signal:undefined})
+  .then(r=>r.json().catch(()=>({success:r.ok?"true":"false",message:"HTTP "+r.status})).then(j=>{j._status=r.status;return j;}))
+  .finally(()=>{if(t)clearTimeout(t);});
+}
+function reportBtn(builder,label,small){
+ if(PREVIEW) return `<div class="report"><button type="button" class="rep${small?" small":""}" disabled>📨 Reports off (preview)</button><span class="rstat">Preview – reports off</span></div>`;
+ return `<div class="report"><button type="button" class="rep${small?" small":""}" onclick="reportToMom(this,${builder})">${label}</button><span class="rstat" role="status" aria-live="polite"></span></div>`;
+}
+/*BACKUP_SENDER_v1*/
+const MOM_MAILTO="dawnclay2011@gmail.com";
+function reportText(f){return Object.keys(f).filter(k=>k[0]!=="_").map(k=>k+": "+(typeof f[k]==="object"?JSON.stringify(f[k]):f[k])).join("\n");}
+function retryReport(fields){
+ const body=new URLSearchParams();Object.keys(fields).forEach(k=>body.append(k,typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k])));
+ return fetch(REPORT_URL,{method:"POST",headers:{"Accept":"application/json"},body:body}).then(r=>r.json()).then(j=>{if(String(j.success)!=="true")throw new Error(j.message||"retry failed");return j;});
+}
+function formPost(fields){try{
+ let fr=document.getElementById("bkFrame");if(!fr){fr=document.createElement("iframe");fr.name=fr.id="bkFrame";fr.style.display="none";document.body.appendChild(fr);}
+ const fm=document.createElement("form");fm.method="POST";fm.action="https://formsubmit.co/"+MOM_EMAIL;fm.target="bkFrame";fm.style.display="none";
+ Object.keys(fields).forEach(k=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k]);fm.appendChild(i);});
+ document.body.appendChild(fm);fm.submit();setTimeout(()=>fm.remove(),5000);}catch(e){}}
+function backupPanel(btn,fields){
+ const host=btn.parentNode;let p=host.querySelector(".bkp");if(p)return;
+ const txt=(fields._subject||"Game Report")+"\n\n"+reportText(fields);
+ p=document.createElement("div");p.className="bkp";p.style.cssText="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center";
+ const sub=encodeURIComponent(fields._subject||"Game Report");let b=txt;if(b.length>1800)b=b.slice(0,1800)+"\n…(cut short — tap Copy report and paste the rest)";
+ const mk=(l,fn)=>{const x=document.createElement("button");x.type="button";x.className="alt small";x.textContent=l;x.onclick=fn;p.appendChild(x);return x;};
+ mk("✉️ Send to Mom by email",()=>{location.href="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);});
+ const cp=mk("📋 Copy report",()=>{const ok=()=>{cp.textContent="Copied! ✅";};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt,ok));else fallbackCopy(txt,ok);});
+ if(navigator.share)mk("📤 Share report",()=>{navigator.share({title:fields._subject||"Game Report",text:txt}).catch(()=>{});});
+ const n=document.createElement("div");n.style.cssText="width:100%;font-size:.85em";n.textContent="Backup: email or copy your report to Mom, or tap Try again.";p.appendChild(n);
+ host.appendChild(p);p.dataset.mailto="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);
+}
+function fallbackCopy(t,ok){try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok();}catch(e){prompt("Copy this report:",t);}}
+function reportToMom(btn,build){
+ const st=btn.nextElementSibling;
+ if(PREVIEW){btn.disabled=true;st.textContent="Preview – reports off";return;}
+ if(btn.dataset.sent||btn.disabled)return;
+ if(navigator.onLine===false){st.className="rstat bad";st.textContent="No internet — try again later.";btn.textContent="🔁 Try again";return;}
+ let fields;
+ try{fields=Object.assign({_subject:REPORT_SUBJECT,_template:"box",_captcha:"false",Date:nowStr(),Player:REPORT_PLAYER,Game:REPORT_GAME},build());}
+ catch(e){st.className="rstat bad";st.textContent="Oops — couldn't build the report.";return;}
+ btn.disabled=true;btn.textContent="Sending… 📤";st.className="rstat";st.textContent="";
+ postReport(fields).then(j=>{
+  if(String(j.success)!=="true")throw new Error(j.message||"Send failed");
+  btn.dataset.sent="1";btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Report sent to Mom.";
+ }).catch(e=>{ if(navigator.onLine!==false&&!/activat/i.test(e&&e.message||"")&&!btn.dataset.retried){btn.dataset.retried="1";btn.textContent="Trying another way… 📤";return retryReport(fields).then(()=>{btn.dataset.sent="1";btn.disabled=true;btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Mom got your report!";}).catch(e2=>{formPost(fields);bkFail(btn,st,fields,e2);});}
+  bkFail(btn,st,fields,e);
+ });
+}
+function bkFail(btn,st,fields,e){ backupPanel(btn,fields);
+ btn.disabled=false;btn.textContent="🔁 Try again";st.className="rstat bad";
+ st.textContent=navigator.onLine===false?"No internet — try again later.":/activat/i.test(e&&e.message||"")?"Reports aren't switched on yet. Try again later.":"That didn't send. Tap to try again.";
+}
+
+renderFinds();
+restore();
+renderFinds();
+fill();
+wire();
+paint();
+persist();
+</script>
+</body>
+</html>

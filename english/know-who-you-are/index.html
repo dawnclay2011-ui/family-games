@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<title>Know Who You Are — English</title>
+<style>
+ *{box-sizing:border-box}
+ :root{color-scheme:dark}
+ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1115;color:#e8e8e8;line-height:1.45}
+ header{padding:14px 18px;background:#151922;border-bottom:1px solid #2a2f3a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+ h1{margin:0;font-size:1.2rem;color:#f4a261;letter-spacing:.5px;line-height:1.3}
+ h2{margin:0 0 8px;font-size:1.15rem}
+ h3{color:#f4a261;margin:14px 0 6px;font-size:1rem}
+ main{max-width:900px;margin:16px auto;padding:0 12px 40px}
+ .panel{background:#171b24;border:1px solid #2a2f3a;border-radius:10px;padding:16px;margin-bottom:14px}
+ button{font:inherit;font-weight:600;background:#f4a261;color:#111;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 0 0;max-width:100%;white-space:normal}
+ button.sec{background:#2a2f3a;color:#e8e8e8}
+ button.stack{display:block;width:100%;margin-right:0;text-align:left}
+ button:disabled{cursor:default;opacity:.9}
+ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f4a261;outline-offset:2px}
+ .good{color:#7bd389}.bad{color:#ef6f6c}.warn{color:#f4a261}.muted{color:#9aa3b2;font-size:.9rem}
+ .report{margin:10px 0}.rstat{display:block;margin-top:4px;font-weight:600;font-size:.95rem}
+ button.rep{background:#7bd389}button.rep.small{font-size:.85rem;padding:7px 12px}button.rep.sent{background:#2a9d8f;color:#fff}
+ button.alt{background:#2a2f3a;color:#e8e8e8}
+ button.small{font-size:.85rem;padding:7px 12px}
+ .tag{display:inline-block;background:#2a2f3a;color:#f4a261;border-radius:6px;padding:3px 8px;font-size:.8rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+ .goal{font-size:1.08rem;background:#1e2330;border:1px solid #f4a261;border-radius:8px;padding:12px 14px;margin:12px 0}
+ .note{background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin-top:10px}
+ .hint{color:#9aa3b2;font-size:.9rem;margin:4px 0 0}
+ .hint.bad{color:#ef6f6c;font-weight:600}
+ .hint.good{color:#7bd389;font-weight:600}
+ label.lbl{display:block;font-weight:700;margin:12px 0 4px}
+ input[type=text],textarea{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid #39404f;background:#0f1115;color:#e8e8e8;width:100%}
+ textarea{min-height:7rem;line-height:1.45;resize:vertical}
+ textarea.short{min-height:0;height:4.4rem}
+ input.ok,textarea.ok{border-color:#2a9d8f}
+ input.bad,textarea.bad{border-color:#ef6f6c}
+ ol.steps{margin:8px 0 0;padding-left:1.2rem}
+ ol.steps li{margin:6px 0}
+ .check{list-style:none;padding:0;margin:8px 0 0}
+ .check li{display:flex;gap:10px;align-items:flex-start;background:#1e2330;border-radius:8px;padding:10px 12px;margin-top:8px;border-left:3px solid #39404f}
+ .check li.pass{border-left-color:#7bd389}
+ .mark{font-weight:800;width:1.2rem;color:#9aa3b2;flex:none}
+ .check li.pass .mark{color:#7bd389}
+ .status{color:#9aa3b2;font-size:.9rem}
+ .verbatim{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin:8px 0}
+ a{color:#f4a261}
+ .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .choice{display:flex;align-items:flex-start;gap:10px;background:#1e2330;border-radius:8px;padding:12px;margin-top:8px;cursor:pointer}
+ .choice input{margin-top:2px;width:1.25rem;height:1.25rem;flex:none;accent-color:#f4a261}
+ .notes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .opt{display:inline-block;background:#2a2f3a;color:#f4a261;border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+ @media (max-width:700px){ .notes{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>English — Know who you are</h1>
+  <span class="muted">Mon Dec 14 · morning</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <section class="panel">
+  <span class="tag">Spoken answer</span>
+  <h2 style="margin-top:8px">Know who you are</h2>
+  <p class="goal" id="goal"><b>Finish line:</b> your question, every planning note, and your delivery choice (said aloud to Mom, or a voice memo).</p>
+  <p>Answer one question out loud, in your own words, with a clear beginning, a few points, and an example. This is a spoken answer, not a writing assignment.</p>
+  <ol class="steps">
+   <li>Get this week's question from Mom, or pick a starter below. Write it in the question box.</li>
+   <li>Think for a minute. Fill the planning boxes with short notes, not full sentences.</li>
+   <li>Add the Stoic angle: what is in your control, and what is not.</li>
+   <li>Say your answer out loud for about 2–4 minutes to Mom, or record a voice memo. You pick which. This page only records the choice. It does not take an audio file.</li>
+   <li>Answer any follow-up Mom asks.</li>
+   <li>Optional: if you want it to count for English writing too, write one paragraph in your own words.</li>
+  </ol>
+  <div class="note">
+   <b>Done when:</b> you have the question, the planning notes, and you have marked how you delivered the spoken answer. If you wrote the optional paragraph, it is included.
+   <span class="muted" style="display:block;margin-top:4px"><b>Evidence:</b> the planning notes and how you delivered the answer. Mom listens and does not score it. The paragraph only if you wrote one.</span>
+  </div>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work. Mom listens and does not score the spoken answer.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <p class="muted">This is finished only when every required item is done. There is no skip.</p>
+  <ul class="check">
+   <li id="ckQ"><span class="mark" aria-hidden="true">○</span><div><b>Question</b><div class="status"></div></div></li>
+   <li id="ckNotes"><span class="mark" aria-hidden="true">○</span><div><b>Planning notes</b><div class="status"></div></div></li>
+   <li id="ckSay"><span class="mark" aria-hidden="true">○</span><div><b>How you delivered it</b><div class="status"></div></div></li>
+   <li id="ckPara"><span class="mark" aria-hidden="true">○</span><div><b>Optional paragraph</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status">
+   <b class="good">Spoken answer ready.</b>
+   <span id="doneWhen"></span>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="qHead">
+  <h2 id="qHead">This week's question</h2>
+  <label class="lbl" for="question">Question</label>
+  <textarea id="question" class="short" aria-describedby="qHint" autocomplete="off"></textarea>
+  <p class="hint" id="qHint"></p>
+  <p class="hint">If you were not handed a question, pick a starter. You can still edit the box.</p>
+  <button type="button" class="sec stack" data-starter="0">What am I good at, and how do I know?</button>
+  <button type="button" class="sec stack" data-starter="1">What do I value even when nobody is watching?</button>
+  <button type="button" class="sec stack" data-starter="2">What is something I changed my mind about?</button>
+ </section>
+
+ <section class="panel" aria-labelledby="planHead">
+  <h2 id="planHead">Planning notes</h2>
+  <p class="hint">Short notes, not full sentences. A few words in each box is enough. You will say the full answer out loud.</p>
+  <div class="notes">
+   <div>
+    <label class="lbl" for="start">How I will start</label>
+    <textarea id="start" class="short" aria-describedby="h-start" autocomplete="off"></textarea>
+    <p class="hint" id="h-start"></p>
+   </div>
+   <div>
+    <label class="lbl" for="p1">Point 1</label>
+    <textarea id="p1" class="short" aria-describedby="h-p1" autocomplete="off"></textarea>
+    <p class="hint" id="h-p1"></p>
+   </div>
+   <div>
+    <label class="lbl" for="p2">Point 2</label>
+    <textarea id="p2" class="short" aria-describedby="h-p2" autocomplete="off"></textarea>
+    <p class="hint" id="h-p2"></p>
+   </div>
+   <div>
+    <label class="lbl" for="example">Example from my life</label>
+    <textarea id="example" class="short" aria-describedby="h-example" autocomplete="off"></textarea>
+    <p class="hint" id="h-example"></p>
+   </div>
+   <div>
+    <label class="lbl" for="finish">How I will finish</label>
+    <textarea id="finish" class="short" aria-describedby="h-finish" autocomplete="off"></textarea>
+    <p class="hint" id="h-finish"></p>
+   </div>
+  </div>
+  <h3>Stoic angle</h3>
+  <p class="hint">What part of this is in your control, and what is not? Short notes in both boxes.</p>
+  <div class="notes">
+   <div>
+    <label class="lbl" for="control">In my control</label>
+    <textarea id="control" class="short" aria-describedby="h-control" autocomplete="off"></textarea>
+    <p class="hint" id="h-control"></p>
+   </div>
+   <div>
+    <label class="lbl" for="notControl">Not in my control</label>
+    <textarea id="notControl" class="short" aria-describedby="h-notControl" autocomplete="off"></textarea>
+    <p class="hint" id="h-notControl"></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="sayHead">
+  <h2 id="sayHead">How you delivered it</h2>
+  <p class="hint">Mark one. The page does not upload audio.</p>
+  <label class="choice"><input type="radio" name="delivery" id="del-aloud" value="aloud"> I said it aloud to Mom</label>
+  <label class="choice"><input type="radio" name="delivery" id="del-memo" value="memo"> I recorded a voice memo</label>
+  <p class="hint" id="deliveryHint"></p>
+ </section>
+
+ <section class="panel" aria-labelledby="paraHead">
+  <h2 id="paraHead"><span class="opt">Optional</span> Paragraph</h2>
+  <p class="hint">Only if you want this to count for English writing too. Leave it blank if you are not writing one. If you write it, it needs at least 3 sentences of your own.</p>
+  <label class="lbl" for="paragraph">Paragraph</label>
+  <textarea id="paragraph" aria-describedby="pHint" autocomplete="off"></textarea>
+  <p class="hint" id="pHint"></p>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically.</p>
+  <button type="button" class="sec" id="clearBtn">Start this plan over</button>
+  <p><a href="../../">Family Games</a></p>
+ </section>
+</main>
+<script>
+"use strict";
+const KEY = "englishKnowWhoYouAre";
+const PREVIEW = false;
+const STARTERS = [
+ "What am I good at, and how do I know?",
+ "What do I value even when nobody is watching?",
+ "What is something I changed my mind about?"
+];
+const NOTES = [
+ {id:"start", label:"How I will start"},
+ {id:"p1", label:"Point 1"},
+ {id:"p2", label:"Point 2"},
+ {id:"example", label:"Example from my life"},
+ {id:"finish", label:"How I will finish"},
+ {id:"control", label:"In my control"},
+ {id:"notControl", label:"Not in my control"}
+];
+let state = defaultState();
+let reportShown = false;
+
+function defaultState(){
+ return {v:1, question:"", start:"", p1:"", p2:"", example:"", finish:"", control:"", notControl:"", delivery:"", paragraph:"", finishedAt:null};
+}
+function byId(id){ return document.getElementById(id); }
+function el(tag, props){
+ const n = document.createElement(tag);
+ if (props) Object.keys(props).forEach(function(k){
+  if (k === "class") n.className = props[k];
+  else if (k === "text") n.textContent = props[k];
+  else if (props[k] != null && props[k] !== false) n.setAttribute(k, props[k] === true ? "" : String(props[k]));
+ });
+ for (let i = 2; i < arguments.length; i++){
+  const c = arguments[i];
+  if (c == null || c === false) continue;
+  n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+ }
+ return n;
+}
+function whyReal(s){
+ const t = String(s || "").trim();
+ return t.split(/\s+/).filter(Boolean).length >= 3 && t.replace(/\s/g, "").length >= 10;
+}
+function noteState(raw){
+ const t = String(raw || "").trim();
+ if (!t) return {ok:false, empty:true};
+ if (t.length < 2) return {ok:false, short:true};
+ return {ok:true, text:t};
+}
+function sentenceCount(text){
+ const shielded = String(text).replace(/(\d)\.(\d)/g, "$1#$2");
+ return shielded.split(/[.!?]+/).map(function(s){ return s.trim(); }).filter(function(s){
+  const words = s.match(/[A-Za-z]+(?:'[A-Za-z]+)*/g) || [];
+  return words.length >= 2;
+ }).length;
+}
+function paragraphState(raw){
+ const t = String(raw || "").trim();
+ if (!t) return {ok:true, used:false, count:0, text:""};
+ const count = sentenceCount(t);
+ return {ok: count >= 3, used:true, count:count, text:t};
+}
+function model(){
+ const questionOk = whyReal(state.question);
+ const notes = {};
+ NOTES.forEach(function(n){ notes[n.id] = noteState(state[n.id]); });
+ const notesOk = NOTES.every(function(n){ return notes[n.id].ok; });
+ const deliveryOk = state.delivery === "aloud" || state.delivery === "memo";
+ const para = paragraphState(state.paragraph);
+ const complete = questionOk && notesOk && deliveryOk && para.ok;
+ return {questionOk:questionOk, notes:notes, notesOk:notesOk, deliveryOk:deliveryOk, para:para, complete:complete};
+}
+function readDom(){
+ const q = byId("question"); if (q) state.question = q.value;
+ NOTES.forEach(function(n){ const eln = byId(n.id); if (eln) state[n.id] = eln.value; });
+ const d = document.querySelector('input[name="delivery"]:checked');
+ state.delivery = d ? d.value : "";
+ const p = byId("paragraph"); if (p) state.paragraph = p.value;
+}
+function fill(){
+ byId("question").value = state.question;
+ NOTES.forEach(function(n){ byId(n.id).value = state[n.id]; });
+ byId("del-aloud").checked = state.delivery === "aloud";
+ byId("del-memo").checked = state.delivery === "memo";
+ byId("paragraph").value = state.paragraph;
+}
+function setHint(id, text, kind){
+ const n = byId(id);
+ n.textContent = text || "";
+ n.className = "hint" + (kind ? " " + kind : "");
+}
+function mark(node, mode){
+ node.classList.remove("ok", "bad");
+ if (mode) node.classList.add(mode);
+ if (mode === "bad") node.setAttribute("aria-invalid", "true");
+ else if (mode === "ok") node.setAttribute("aria-invalid", "false");
+ else node.removeAttribute("aria-invalid");
+}
+function setCheck(id, ok, text){
+ const li = byId(id);
+ li.classList.toggle("pass", !!ok);
+ li.querySelector(".mark").textContent = ok ? "✓" : "○";
+ li.querySelector(".status").textContent = text;
+}
+function deliveryLabel(){
+ if (state.delivery === "aloud") return "Said it aloud to Mom";
+ if (state.delivery === "memo") return "Recorded a voice memo";
+ return "";
+}
+function paint(){
+ const m = model();
+ if (m.complete){ if (!state.finishedAt) state.finishedAt = new Date().toISOString(); }
+ else state.finishedAt = null;
+ const qTyped = String(state.question || "").trim();
+ if (m.questionOk){ setHint("qHint", "This is the question you will answer out loud.", "good"); mark(byId("question"), "ok"); }
+ else if (!qTyped){ setHint("qHint", "Enter this week's question, or pick a starter.", ""); mark(byId("question"), ""); }
+ else { setHint("qHint", "Write the full question.", "bad"); mark(byId("question"), "bad"); }
+ const missing = [];
+ NOTES.forEach(function(n){
+  const st = m.notes[n.id];
+  const node = byId(n.id);
+  if (st.ok){ setHint("h-" + n.id, "", ""); mark(node, "ok"); }
+  else if (st.short){ setHint("h-" + n.id, "Add a little more.", "bad"); mark(node, "bad"); missing.push(n.label); }
+  else { setHint("h-" + n.id, "A few words is enough.", ""); mark(node, ""); missing.push(n.label); }
+ });
+ setCheck("ckQ", m.questionOk, m.questionOk ? "Question is in." : "Not yet.");
+ setCheck("ckNotes", m.notesOk, m.notesOk ? "All planning notes are in." : ("Still needed: " + missing.join(", ") + "."));
+ setCheck("ckSay", m.deliveryOk, m.deliveryOk ? deliveryLabel() + "." : "Choose aloud or a voice memo.");
+ if (!m.para.used) setCheck("ckPara", true, "Not used.");
+ else if (m.para.ok) setCheck("ckPara", true, "Three sentences are in. Your teacher reviews them.");
+ else setCheck("ckPara", false, "Needs at least 3 sentences, or clear the box.");
+ if (m.deliveryOk) setHint("deliveryHint", deliveryLabel() + ".", "good");
+ else if (m.questionOk && m.notesOk) setHint("deliveryHint", "Choose how you gave the answer. This stays unfinished until you do.", "bad");
+ else setHint("deliveryHint", "Choose one when you have said it or recorded it.", "");
+ if (!m.para.used){ setHint("pHint", "Optional. Leave this blank if you are not writing a paragraph.", ""); mark(byId("paragraph"), ""); }
+ else if (m.para.ok){ setHint("pHint", "Your teacher reviews this paragraph. This page does not score it.", "good"); mark(byId("paragraph"), "ok"); }
+ else { setHint("pHint", "This needs at least 3 sentences of your own, or clear the box. A sentence ends with a period. You have " + m.para.count + " so far.", "bad"); mark(byId("paragraph"), "bad"); }
+ const banner = byId("doneBanner");
+ if (m.complete){
+  banner.hidden = false;
+  byId("doneWhen").textContent = " Finished " + fmtTime(state.finishedAt) + ". Mom listens and does not score it. This page does not award credit or a grade.";
+ } else banner.hidden = true;
+ byId("checkLive").textContent = (m.questionOk ? "Question ready." : "Question not yet.") + " " + (m.notesOk ? "Notes ready." : "Notes not yet.") + " " + (m.deliveryOk ? "Delivery marked." : "Delivery not marked.");
+ paintReport(m.complete);
+}
+function labeledBlock(title, text){
+ const wrap = el("div");
+ wrap.appendChild(el("p", {}, el("b", {text:title})));
+ wrap.appendChild(el("div", {class:"verbatim", text:text}));
+ return wrap;
+}
+function paintPreview(){
+ const root = byId("reportPreview");
+ root.replaceChildren();
+ root.appendChild(el("p", {class:"muted", text:"Mom's report includes your question, planning notes, delivery choice, and paragraph word for word, plus the time you finished."}));
+ root.appendChild(el("p", {id:"previewWhen", text:"Finished: " + fmtTime(state.finishedAt)}));
+ root.appendChild(labeledBlock("Question", state.question));
+ NOTES.forEach(function(n){ root.appendChild(labeledBlock(n.label, state[n.id])); });
+ root.appendChild(el("p", {}, el("b", {text:"Delivery: "}), deliveryLabel()));
+ if (paragraphState(state.paragraph).used) root.appendChild(labeledBlock("Optional paragraph", state.paragraph));
+ else root.appendChild(el("p", {text:"Optional paragraph: not written."}));
+ root.appendChild(el("p", {class:"note", id:"previewNote", text:"Mom listens and does not score this. This page does not award credit or a grade. Your teacher reviews the work."}));
+}
+function paintReport(complete){
+ const panel = byId("donePanel");
+ if (!complete){
+  panel.hidden = true;
+  byId("reportHost").innerHTML = "";
+  byId("reportPreview").replaceChildren();
+  reportShown = false;
+  return;
+ }
+ panel.hidden = false;
+ paintPreview();
+ if (!reportShown){
+  byId("reportHost").innerHTML = reportBtn("speechReport", "📨 Send report to Mom");
+  reportShown = true;
+ }
+}
+function persist(){
+ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function restore(){
+ let data = null;
+ try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { data = null; }
+ if (!data || typeof data !== "object") return;
+ ["question","start","p1","p2","example","finish","control","notControl","paragraph"].forEach(function(k){
+  if (typeof data[k] === "string") state[k] = data[k];
+ });
+ if (data.delivery === "aloud" || data.delivery === "memo") state.delivery = data.delivery;
+ if (typeof data.finishedAt === "string") state.finishedAt = data.finishedAt;
+}
+function onEdit(){ readDom(); paint(); persist(); }
+function wire(){
+ document.querySelector("main").addEventListener("input", onEdit);
+ document.querySelector("main").addEventListener("change", onEdit);
+ document.querySelectorAll("[data-starter]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+   state.question = STARTERS[+btn.getAttribute("data-starter")] || "";
+   byId("question").value = state.question;
+   paint();
+   persist();
+   byId("question").focus();
+  });
+ });
+ byId("clearBtn").addEventListener("click", function(){
+  if (!confirm("Erase this spoken-answer plan on this device?")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  state = defaultState();
+  reportShown = false;
+  fill();
+  paint();
+ });
+}
+function speechReport(){
+ const m = model();
+ if (!m.complete) throw new Error("Spoken answer is not finished");
+ if (!state.finishedAt) state.finishedAt = new Date().toISOString();
+ const fields = {
+  "Report type": "English and ethics spoken answer",
+  "Planned day": "Mon Dec 14",
+  "Finished at": fmtTime(state.finishedAt),
+  "Question (his words, verbatim)": state.question,
+  "Delivery": deliveryLabel(),
+  "Optional paragraph (his words, verbatim)": m.para.used ? state.paragraph : "Not written.",
+  "Teacher note": "Mom listens and does not score this. This page does not award credit or a grade. Your teacher reviews the work."
+ };
+ NOTES.forEach(function(n){ fields[n.label + " (his words, verbatim)"] = state[n.id]; });
+ return fields;
+}
+
+const REPORT_SUBJECT = "Lab Report: Christian – Know Who You Are";
+const REPORT_PLAYER = "Christian (age 14)";
+const REPORT_GAME = "English: Know Who You Are";
+const MOM_EMAIL="8caedc1e9653325b52b367e2e172d2a3";
+const REPORT_URL="https://formsubmit.co/ajax/"+MOM_EMAIL;
+function nowStr(){try{return new Date().toLocaleString("en-US",{timeZone:"America/New_York",weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return new Date().toString();}}
+function fmtTime(iso){ if(!iso) return "—"; try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return iso;} }
+function postReport(fields){
+ const ctl=typeof AbortController!=="undefined"?new AbortController():null;
+ const t=ctl?setTimeout(()=>ctl.abort(),15000):null;
+ return fetch(REPORT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(fields),signal:ctl?ctl.signal:undefined})
+  .then(r=>r.json().catch(()=>({success:r.ok?"true":"false",message:"HTTP "+r.status})).then(j=>{j._status=r.status;return j;}))
+  .finally(()=>{if(t)clearTimeout(t);});
+}
+function reportBtn(builder,label,small){
+ if(PREVIEW) return `<div class="report"><button type="button" class="rep${small?" small":""}" disabled>📨 Reports off (preview)</button><span class="rstat">Preview – reports off</span></div>`;
+ return `<div class="report"><button type="button" class="rep${small?" small":""}" onclick="reportToMom(this,${builder})">${label}</button><span class="rstat" role="status" aria-live="polite"></span></div>`;
+}
+/*BACKUP_SENDER_v1*/
+const MOM_MAILTO="dawnclay2011@gmail.com";
+function reportText(f){return Object.keys(f).filter(k=>k[0]!=="_").map(k=>k+": "+(typeof f[k]==="object"?JSON.stringify(f[k]):f[k])).join("\n");}
+function retryReport(fields){
+ const body=new URLSearchParams();Object.keys(fields).forEach(k=>body.append(k,typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k])));
+ return fetch(REPORT_URL,{method:"POST",headers:{"Accept":"application/json"},body:body}).then(r=>r.json()).then(j=>{if(String(j.success)!=="true")throw new Error(j.message||"retry failed");return j;});
+}
+function formPost(fields){try{
+ let fr=document.getElementById("bkFrame");if(!fr){fr=document.createElement("iframe");fr.name=fr.id="bkFrame";fr.style.display="none";document.body.appendChild(fr);}
+ const fm=document.createElement("form");fm.method="POST";fm.action="https://formsubmit.co/"+MOM_EMAIL;fm.target="bkFrame";fm.style.display="none";
+ Object.keys(fields).forEach(k=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k]);fm.appendChild(i);});
+ document.body.appendChild(fm);fm.submit();setTimeout(()=>fm.remove(),5000);}catch(e){}}
+function backupPanel(btn,fields){
+ const host=btn.parentNode;let p=host.querySelector(".bkp");if(p)return;
+ const txt=(fields._subject||"Game Report")+"\n\n"+reportText(fields);
+ p=document.createElement("div");p.className="bkp";p.style.cssText="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center";
+ const sub=encodeURIComponent(fields._subject||"Game Report");let b=txt;if(b.length>1800)b=b.slice(0,1800)+"\n…(cut short — tap Copy report and paste the rest)";
+ const mk=(l,fn)=>{const x=document.createElement("button");x.type="button";x.className="alt small";x.textContent=l;x.onclick=fn;p.appendChild(x);return x;};
+ mk("✉️ Send to Mom by email",()=>{location.href="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);});
+ const cp=mk("📋 Copy report",()=>{const ok=()=>{cp.textContent="Copied! ✅";};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt,ok));else fallbackCopy(txt,ok);});
+ if(navigator.share)mk("📤 Share report",()=>{navigator.share({title:fields._subject||"Game Report",text:txt}).catch(()=>{});});
+ const n=document.createElement("div");n.style.cssText="width:100%;font-size:.85em";n.textContent="Backup: email or copy your report to Mom, or tap Try again.";p.appendChild(n);
+ host.appendChild(p);p.dataset.mailto="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);
+}
+function fallbackCopy(t,ok){try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok();}catch(e){prompt("Copy this report:",t);}}
+function reportToMom(btn,build){
+ const st=btn.nextElementSibling;
+ if(PREVIEW){btn.disabled=true;st.textContent="Preview – reports off";return;}
+ if(btn.dataset.sent||btn.disabled)return;
+ if(navigator.onLine===false){st.className="rstat bad";st.textContent="No internet — try again later.";btn.textContent="🔁 Try again";return;}
+ let fields;
+ try{fields=Object.assign({_subject:REPORT_SUBJECT,_template:"box",_captcha:"false",Date:nowStr(),Player:REPORT_PLAYER,Game:REPORT_GAME},build());}
+ catch(e){st.className="rstat bad";st.textContent="Oops — couldn't build the report.";return;}
+ btn.disabled=true;btn.textContent="Sending… 📤";st.className="rstat";st.textContent="";
+ postReport(fields).then(j=>{
+  if(String(j.success)!=="true")throw new Error(j.message||"Send failed");
+  btn.dataset.sent="1";btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Report sent to Mom.";
+ }).catch(e=>{ if(navigator.onLine!==false&&!/activat/i.test(e&&e.message||"")&&!btn.dataset.retried){btn.dataset.retried="1";btn.textContent="Trying another way… 📤";return retryReport(fields).then(()=>{btn.dataset.sent="1";btn.disabled=true;btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Mom got your report!";}).catch(e2=>{formPost(fields);bkFail(btn,st,fields,e2);});}
+  bkFail(btn,st,fields,e);
+ });
+}
+function bkFail(btn,st,fields,e){ backupPanel(btn,fields);
+ btn.disabled=false;btn.textContent="🔁 Try again";st.className="rstat bad";
+ st.textContent=navigator.onLine===false?"No internet — try again later.":/activat/i.test(e&&e.message||"")?"Reports aren't switched on yet. Try again later.":"That didn't send. Tap to try again.";
+}
+
+restore();
+fill();
+wire();
+paint();
+persist();
+</script>
+</body>
+</html>

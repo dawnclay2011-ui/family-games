@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<title>C2 Beam Test — Engineering</title>
+<style>
+ *{box-sizing:border-box}
+ :root{color-scheme:dark}
+ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1115;color:#e8e8e8;line-height:1.45}
+ header{padding:14px 18px;background:#151922;border-bottom:1px solid #2a2f3a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+ h1{margin:0;font-size:1.2rem;color:#f4a261;letter-spacing:.5px;line-height:1.3}
+ h2{margin:0 0 8px;font-size:1.15rem}
+ h3{color:#f4a261;margin:14px 0 6px;font-size:1rem}
+ main{max-width:900px;margin:16px auto;padding:0 12px 40px}
+ .panel{background:#171b24;border:1px solid #2a2f3a;border-radius:10px;padding:16px;margin-bottom:14px}
+ button{font:inherit;font-weight:600;background:#f4a261;color:#111;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 0 0;max-width:100%;white-space:normal}
+ button.sec{background:#2a2f3a;color:#e8e8e8}
+ button:disabled{cursor:default;opacity:.9}
+ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f4a261;outline-offset:2px}
+ .good{color:#7bd389}.bad{color:#ef6f6c}.warn{color:#f4a261}.muted{color:#9aa3b2;font-size:.9rem}
+ .report{margin:10px 0}.rstat{display:block;margin-top:4px;font-weight:600;font-size:.95rem}
+ button.rep{background:#7bd389}button.rep.small{font-size:.85rem;padding:7px 12px}button.rep.sent{background:#2a9d8f;color:#fff}
+ button.alt{background:#2a2f3a;color:#e8e8e8}
+ button.small{font-size:.85rem;padding:7px 12px}
+ .tag{display:inline-block;background:#2a2f3a;color:#f4a261;border-radius:6px;padding:3px 8px;font-size:.8rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+ .stake{border-left:3px solid #f4a261;padding:6px 10px;color:#c9cfd9;background:#1b202b;border-radius:0 6px 6px 0;margin:10px 0}
+ .goal{font-size:1.08rem;background:#1e2330;border:1px solid #f4a261;border-radius:8px;padding:12px 14px;margin:12px 0}
+ .note{background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin-top:10px}
+ .hint{color:#9aa3b2;font-size:.9rem;margin:4px 0 0}
+ .hint.bad{color:#ef6f6c;font-weight:600}
+ .hint.good{color:#7bd389;font-weight:600}
+ label.lbl{display:block;font-weight:700;margin:12px 0 4px}
+ input[type=text],textarea{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid #39404f;background:#0f1115;color:#e8e8e8;width:100%}
+ textarea{min-height:7rem;line-height:1.45;resize:vertical}
+ textarea.short{min-height:0;height:4.4rem}
+ input.ok,textarea.ok{border-color:#2a9d8f}
+ input.bad,textarea.bad{border-color:#ef6f6c}
+ ol.steps{margin:8px 0 0;padding-left:1.2rem}
+ ol.steps li{margin:6px 0}
+ .check{list-style:none;padding:0;margin:8px 0 0}
+ .check li{display:flex;gap:10px;align-items:flex-start;background:#1e2330;border-radius:8px;padding:10px 12px;margin-top:8px;border-left:3px solid #39404f}
+ .check li.pass{border-left-color:#7bd389}
+ .mark{font-weight:800;width:1.2rem;color:#9aa3b2;flex:none}
+ .check li.pass .mark{color:#7bd389}
+ .status{color:#9aa3b2;font-size:.9rem}
+ svg.graph{width:100%;height:auto;display:block;background:#12151c;border-radius:8px;border:1px solid #2a2f3a;margin-top:12px}
+ svg.graph text{font-family:system-ui,Segoe UI,Arial,sans-serif}
+ .legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:10px 0 0;margin:0}
+ .legend li{display:flex;align-items:center;gap:8px;font-weight:600}
+ .verbatim{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;background:#1e2330;border:1px solid #39404f;border-radius:8px;padding:10px 12px;margin:8px 0}
+ a{color:#f4a261}
+ .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ fieldset{border:1px solid #2a2f3a;border-radius:10px;margin:0;padding:12px;min-inline-size:0}
+ fieldset:disabled{opacity:.72}
+ legend{font-weight:700;padding:0 6px}
+ .choice{display:flex;align-items:flex-start;gap:10px;background:#1e2330;border-radius:8px;padding:12px;margin-top:8px;cursor:pointer}
+ .choice input{margin-top:2px;width:1.25rem;height:1.25rem;flex:none;accent-color:#f4a261}
+ .beam{background:#12151c;border:1px solid #2a2f3a;border-radius:10px;padding:12px;margin-top:12px}
+ .beam h3{margin:0 0 8px}
+ .stephead,.step{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:start}
+ .stephead{color:#9aa3b2;font-size:.75rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-top:8px}
+ .step{margin-top:8px}
+.step button{margin-right:0}
+ .mini{display:none;font-size:.75rem;color:#9aa3b2;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin:0 0 4px}
+ .cellhint{font-size:.78rem;line-height:1.25;margin-top:4px}
+ .cellhint:empty{display:none}
+ .cellhint.bad{color:#ef6f6c;font-weight:600}
+ .cellhint.good{color:#7bd389;font-weight:600}
+ .gate{border-left:3px solid #f4a261;padding:6px 10px;background:#1b202b;border-radius:0 6px 6px 0;margin:0 0 10px}
+ @media (max-width:700px){
+  .stephead{display:none}
+  .step{grid-template-columns:1fr}
+  .mini{display:block}
+ }
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>Engineering — C2 beam test</h1>
+  <span class="muted">Thu Dec 10 · afternoon</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <section class="panel">
+  <span class="tag">Engineering</span>
+  <h2 style="margin-top:8px">C2 beam test</h2>
+  <p class="goal" id="goal"><b>Finish line:</b> locked predictions, safety glasses, a load-and-sag table for every beam, the break load, the ratio, the slope, axis labels you type, and the five-part write-up.</p>
+  <p>Predict the load that breaks each printed C2 beam, test it, record the sag, and explain the numbers in your own words.</p>
+  <div class="stake" id="safety"><b>Safety.</b> Wear safety glasses. Keep your face and hands clear of the beam. Test on a table or the floor. The loads are filled water bottles, weighed on a kitchen scale. Add weight in 500 g steps.</div>
+  <ol class="steps">
+   <li>Choose grams or kilograms. Use that unit in every load you write.</li>
+   <li>Name each beam and predict the break load. Lock the predictions before you test. They stay locked.</li>
+   <li>Put on safety glasses before you add any load.</li>
+   <li>Add filled water bottles in 500 g steps. At each step, write the sag in millimeters. Add steps until the beam breaks.</li>
+   <li>Write the load where it broke. Work out the ratio (break load ÷ predicted break load) and the slope (mm per 500 g).</li>
+   <li>Label both axes yourself, then answer the five write-up prompts in your own words.</li>
+  </ol>
+  <div class="note">
+   <b>Done when:</b> predictions are locked before the test, each beam has its steps, break load, ratio, and slope, the graph axes are labeled, and the write-up is in your own words.
+   <span class="muted" style="display:block;margin-top:4px"><b>Evidence:</b> the locked time, the table, the graph, and the write-up. If Mom asks, also send a photo of the tested beams.</span>
+  </div>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <p class="muted">The test is finished only when every item is done. There is no skip.</p>
+  <ul class="check" id="checklist">
+   <li id="ckPred"><span class="mark" aria-hidden="true">○</span><div><b>Unit and predictions</b><div class="status"></div></div></li>
+   <li id="ckLock"><span class="mark" aria-hidden="true">○</span><div><b>Predictions locked</b><div class="status"></div></div></li>
+   <li id="ckGlasses"><span class="mark" aria-hidden="true">○</span><div><b>Safety glasses</b><div class="status"></div></div></li>
+   <li id="ckData"><span class="mark" aria-hidden="true">○</span><div><b>Steps, break load, ratio, and slope</b><div class="status"></div></div></li>
+   <li id="ckAxes"><span class="mark" aria-hidden="true">○</span><div><b>Both axis labels</b><div class="status"></div></div></li>
+   <li id="ckWrite"><span class="mark" aria-hidden="true">○</span><div><b>Write-up</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status">
+   <b class="good">Test finished.</b>
+   <span id="doneWhen"></span>
+  </div>
+ </section>
+
+ <section class="panel" aria-labelledby="predHead">
+  <h2 id="predHead">Predictions</h2>
+  <p class="hint">Lock these before you test. After the lock, they cannot be edited. The time of the lock is saved.</p>
+  <fieldset id="unitField">
+   <legend>Load unit</legend>
+   <label class="choice"><input type="radio" name="unit" id="unit-g" value="g"> Grams (g)</label>
+   <label class="choice"><input type="radio" name="unit" id="unit-kg" value="kg"> Kilograms (kg)</label>
+  </fieldset>
+  <p class="hint" id="unitHint">Pick one. It is used in every load.</p>
+  <div id="predHost"></div>
+  <button type="button" class="sec" id="addBeam">Add a beam</button>
+  <p class="hint" id="addBeamHint"></p>
+  <p style="margin-top:12px"><button type="button" id="lockBtn">Lock predictions</button></p>
+  <p class="hint" id="lockMsg"></p>
+  <p id="lockTime" class="muted"></p>
+ </section>
+
+ <section class="panel" aria-labelledby="glassHead">
+  <h2 id="glassHead">Safety glasses</h2>
+  <label class="choice"><input type="checkbox" id="glasses"> I am wearing safety glasses.</label>
+  <p class="hint">Testing stays closed until this is checked and the predictions are locked.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="testHead">
+  <h2 id="testHead">Load and sag</h2>
+  <p class="gate" id="testGate" role="status"></p>
+  <fieldset id="testField">
+   <legend class="visually-hidden">Test measurements</legend>
+   <p class="hint" id="stepHelp"></p>
+   <div id="testHost"></div>
+  </fieldset>
+ </section>
+
+ <section class="panel" aria-labelledby="graphHead">
+  <h2 id="graphHead">Graph</h2>
+  <p class="hint">Type both axis labels yourself. X-axis: mention load, and include g or kg — the unit you picked. Y-axis: mention sag, and include mm.</p>
+  <label class="lbl" for="xLabel">X-axis label</label>
+  <input id="xLabel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="xHint">
+  <p class="hint" id="xHint"></p>
+  <label class="lbl" for="yLabel">Y-axis label</label>
+  <input id="yLabel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="yHint">
+  <p class="hint" id="yHint"></p>
+  <svg id="graph" class="graph" role="img" aria-labelledby="graphTitle graphDesc" viewBox="0 0 640 420"></svg>
+  <ul class="legend" id="legend" aria-label="Beams"></ul>
+  <p class="hint">One line for each beam. Load is on the x-axis and sag is on the y-axis. A gap in the line means that step is not valid yet.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="writeHead">
+  <h2 id="writeHead">Write-up</h2>
+  <p class="hint">Your words only. The boxes start empty. Each prompt needs at least one real sentence (3 or more words). Prompt 3 needs at least two numbers from your table, written as digits.</p>
+  <label class="lbl" for="w0">1. What I predicted and why</label>
+  <textarea id="w0" class="short" aria-describedby="wh0" autocomplete="off"></textarea>
+  <p class="hint" id="wh0"></p>
+  <label class="lbl" for="w1">2. What I tested and how</label>
+  <textarea id="w1" class="short" aria-describedby="wh1" autocomplete="off"></textarea>
+  <p class="hint" id="wh1"></p>
+  <label class="lbl" for="w2">3. What the numbers show (use at least two of your numbers)</label>
+  <textarea id="w2" class="short" aria-describedby="wh2" autocomplete="off"></textarea>
+  <p class="hint" id="wh2"></p>
+  <label class="lbl" for="w3">4. Why I think it happened</label>
+  <textarea id="w3" class="short" aria-describedby="wh3" autocomplete="off"></textarea>
+  <p class="hint" id="wh3"></p>
+  <label class="lbl" for="w4">5. What I would change next time</label>
+  <textarea id="w4" class="short" aria-describedby="wh4" autocomplete="off"></textarea>
+  <p class="hint" id="wh4"></p>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically.</p>
+  <button type="button" class="sec" id="clearBtn">Start this test over</button>
+  <p><a href="../../">Family Games</a></p>
+ </section>
+</main>
+<script>
+"use strict";
+const KEY = "engineeringC2BeamTest";
+const PREVIEW = false;
+const MAX_BEAMS = 8;
+const MAX_STEPS = 16;
+const PROMPTS = [
+ "What I predicted and why",
+ "What I tested and how",
+ "What the numbers show (use at least two of your numbers)",
+ "Why I think it happened",
+ "What I would change next time"
+];
+const COLORS = ["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#EEEEEE"];
+const DASH = ["", "7 4", "2 3", "10 3 2 3", "14 4", "4 2", "12 3 2 3 2 3", "1 3"];
+let state = defaultState();
+let reportShown = false;
+
+function defaultState(){
+ return {v:1, unit:"", lockedAt:null, glasses:false, beams:[blankBeam(), blankBeam()], xLabel:"", yLabel:"", write:["","","","",""], finishedAt:null};
+}
+function blankBeam(){
+ return {name:"", prediction:"", steps:[{load:"",sag:""},{load:"",sag:""}], breakLoad:"", ratio:"", slope:"", notes:""};
+}
+function str(v){ return typeof v === "string" ? v : ""; }
+function byId(id){ return document.getElementById(id); }
+function el(tag, props){
+ const n = document.createElement(tag);
+ if (props) Object.keys(props).forEach(function(k){
+  if (k === "class") n.className = props[k];
+  else if (k === "text") n.textContent = props[k];
+  else if (props[k] != null && props[k] !== false) n.setAttribute(k, props[k] === true ? "" : String(props[k]));
+ });
+ for (let i = 2; i < arguments.length; i++){
+  const c = arguments[i];
+  if (c == null || c === false) continue;
+  n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+ }
+ return n;
+}
+function whyReal(s){
+ const t = String(s || "").trim();
+ return t.split(/\s+/).filter(Boolean).length >= 3 && t.replace(/\s/g, "").length >= 10;
+}
+function parseLoad(raw, unit, positive){
+ const s = String(raw == null ? "" : raw).trim();
+ if (!s) return {ok:false, empty:true};
+ if (unit !== "g" && unit !== "kg") return {ok:false, needUnit:true};
+ const m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*(kg|kilograms?|g|grams?)\.?$/i);
+ if (!m) return {ok:false, unit:true};
+ const n = parseFloat(m[1]);
+ if (!isFinite(n)) return {ok:false, unit:true};
+ const u = m[2].toLowerCase();
+ const isKg = u === "kg" || u.indexOf("kilo") === 0;
+ if ((unit === "kg") !== isKg) return {ok:false, unit:true};
+ if (n < 0 || (positive && !(n > 0))) return {ok:false, range:true, n:n};
+ return {ok:true, n:n, grams: isKg ? n * 1000 : n};
+}
+function parseSag(raw){
+ const s = String(raw == null ? "" : raw).trim();
+ if (!s) return {ok:false, empty:true};
+ const m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*mm\.?$/i);
+ if (!m) return {ok:false, unit:true};
+ const n = parseFloat(m[1]);
+ if (!isFinite(n) || n < 0 || n > 500) return {ok:false, range:true, n:n};
+ return {ok:true, n:n};
+}
+function parseUserNumber(raw){
+ const s = String(raw == null ? "" : raw).trim().replace(/,/g, "");
+ if (!s) return {ok:false, empty:true};
+ let m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)([\s\S]*)$/);
+ if (m){
+  const den = parseFloat(m[2]);
+  if (!isFinite(den) || den === 0) return {ok:false, bad:true};
+  return {ok:true, n: parseFloat(m[1]) / den, rest: m[3].trim()};
+ }
+ m = s.match(/^([+-]?\d+(?:\.\d+)?)([\s\S]*)$/);
+ if (!m || !isFinite(parseFloat(m[1]))) return {ok:false, bad:true};
+ return {ok:true, n: parseFloat(m[1]), rest: m[2].trim()};
+}
+function parseRatio(raw){
+ const p = parseUserNumber(raw);
+ if (!p.ok) return p;
+ if (p.rest && !/^to\s*1$/i.test(p.rest)) return {ok:false, bad:true};
+ return p;
+}
+function parseSlope(raw){
+ const p = parseUserNumber(raw);
+ if (!p.ok) return p;
+ if (p.rest && !/^(?:mm|millimet(?:er|re)s?)(?:\s*(?:per|\/)\s*500\s*g)?$/i.test(p.rest)) return {ok:false, bad:true};
+ return p;
+}
+function nominalG(grams){
+ if (!isFinite(grams) || grams < 0) return null;
+ if (grams <= 5) return 0;
+ const n = Math.round(grams / 500) * 500;
+ if (n < 500) return null;
+ if (Math.abs(grams - n) <= 25) return n;
+ return null;
+}
+function formatLoad(grams, unit){
+ if (unit === "kg"){
+  const kg = Math.round((grams / 1000) * 1000) / 1000;
+  return String(kg) + " kg";
+ }
+ return String(Math.round(grams)) + " g";
+}
+function slopeClose(typed, candidate){
+ return Math.abs(typed - candidate) <= Math.max(0.15, 0.02 * Math.abs(candidate)) + 1e-6;
+}
+function gramText(g){
+ const r = Math.round(g * 1000) / 1000;
+ return (Math.abs(r - Math.round(r)) < 1e-6 ? String(Math.round(r)) : String(r)) + " g";
+}
+function matchSlopePair(typed, points){
+ let best = null;
+ for (let i = 0; i < points.length; i++){
+  for (let j = i + 1; j < points.length; j++){
+   const low = points[i].grams <= points[j].grams ? points[i] : points[j];
+   const high = points[i].grams <= points[j].grams ? points[j] : points[i];
+   const nLow = nominalG(low.grams);
+   const nHigh = nominalG(high.grams);
+   if (nLow == null || nHigh == null) continue;
+   const steps = (nHigh - nLow) / 500;
+   if (!(steps > 0)) continue;
+   const value = (high.sag - low.sag) / steps;
+   if (!isFinite(value) || !slopeClose(typed, value)) continue;
+   const cand = {diff: Math.abs(typed - value), low: low.grams, high: high.grams};
+   if (!best || cand.diff < best.diff - 1e-9 || (Math.abs(cand.diff - best.diff) <= 1e-9 && (cand.low < best.low - 1e-9 || (Math.abs(cand.low - best.low) <= 1e-9 && cand.high < best.high)))) best = cand;
+  }
+ }
+ return best;
+}
+function loadHint(parsed, unit){
+ if (parsed.needUnit) return "Choose grams or kilograms first.";
+ if (parsed.unit) return unit === "kg" ? "Add the unit kg, like 0.5 kg." : "Add the unit g, like 500 g.";
+ if (parsed.range) return "Enter a load above 0, with your unit.";
+ return "";
+}
+function analyzeBeam(b, unit){
+ const name = String(b.name || "").trim();
+ const pred = parseLoad(b.prediction, unit, true);
+ let lastContent = -1;
+ b.steps.forEach(function(s, i){
+  if (String(s.load || "").trim() || String(s.sag || "").trim()) lastContent = i;
+ });
+ const stepModels = b.steps.map(function(s, i){
+  const loadRaw = String(s.load || "");
+  const sagRaw = String(s.sag || "");
+  const empty = !loadRaw.trim() && !sagRaw.trim();
+  if (empty && i > lastContent) return {ignored:true, loadRaw:loadRaw, sagRaw:sagRaw};
+  if (empty) return {gap:true, loadRaw:loadRaw, sagRaw:sagRaw};
+  return {
+   loadRaw:loadRaw, sagRaw:sagRaw,
+   load: loadRaw.trim() ? parseLoad(loadRaw, unit, false) : {ok:false, empty:true},
+   sag: sagRaw.trim() ? parseSag(sagRaw) : {ok:false, empty:true},
+   partial: !loadRaw.trim() || !sagRaw.trim()
+  };
+ });
+ let started = false, expected = null;
+ stepModels.forEach(function(s){
+  s.seqHint = "";
+  if (s.ignored || s.gap || s.partial || !s.load || !s.load.ok) return;
+  const nom = nominalG(s.load.grams);
+  if (!started){
+   started = true;
+   if (nom === 0 || nom === 500) expected = nom + 500;
+   else {
+    s.seqHint = unit === "kg" ? "Start at 0 kg or 0.5 kg, then add 0.5 kg each step." : "Start at 0 g or 500 g, then add 500 g each step.";
+    expected = null;
+   }
+   return;
+  }
+  if (expected == null || nom == null || nom !== expected){
+   s.seqHint = expected == null ? "Loads need to go up in 500 g steps." : "This step should be about " + formatLoad(expected, unit) + " (500 g more than the row above).";
+   if (nom != null) expected = nom + 500;
+  } else expected = nom + 500;
+ });
+ const brk = parseLoad(b.breakLoad, unit, true);
+ const good = stepModels.filter(function(s){ return s.load && s.load.ok && s.sag && s.sag.ok && !s.seqHint && !s.partial && !s.gap && !s.ignored; });
+ let breakHint = "";
+ if (brk.ok && good.length){
+  const maxG = good.reduce(function(m, s){ return Math.max(m, s.load.grams); }, 0);
+  if (brk.grams < maxG - 25) breakHint = "This is below a load the beam already held. Check the break load.";
+  else if (brk.grams > maxG + 525) breakHint = "This is more than one 500 g step past your last sag. Add the missing step, or check the number.";
+ }
+ const ratio = parseRatio(b.ratio);
+ let ratioHint = "", ratioMatch = false;
+ if (String(b.ratio || "").trim()){
+  if (!ratio.ok) ratioHint = "Enter the ratio as a decimal, such as 0.75, not a percent.";
+  else if (!(pred.ok && brk.ok) || breakHint) ratioHint = "The ratio is checked after the prediction and the break load are both valid.";
+  else {
+   ratioMatch = Math.abs(ratio.n - (brk.grams / pred.grams)) <= 0.02 + 1e-9;
+   if (!ratioMatch) ratioHint = "Check the division: break load ÷ predicted break load. Stay within 0.02 of that ratio.";
+  }
+ }
+ const slope = parseSlope(b.slope);
+ let slopeHint = "", slopeMatch = false, slopeFrom = null;
+ const points = good.map(function(s){ return {grams:s.load.grams, sag:s.sag.n}; });
+ if (String(b.slope || "").trim()){
+  if (!slope.ok) slopeHint = "Enter the slope as a number, in mm per 500 g.";
+  else if (points.length < 2) slopeHint = "Add at least two sag readings before the slope can be checked.";
+  else {
+   slopeFrom = matchSlopePair(slope.n, points);
+   slopeMatch = !!slopeFrom;
+   if (!slopeMatch) slopeHint = "Pick two points from the straight part of your table and divide the sag change by the number of 500 g steps between them.";
+  }
+ }
+ const filled = stepModels.filter(function(s){ return !s.ignored; });
+ const rowsOk = filled.every(function(s){ return s.load && s.load.ok && s.sag && s.sag.ok && !s.seqHint && !s.partial && !s.gap; });
+ const stepsReady = rowsOk && filled.length >= 2;
+ const breakOk = !!(brk.ok && !breakHint);
+ const testReady = stepsReady && breakOk && ratioMatch && slopeMatch;
+ return {
+  name:name, nameOk: name.length >= 1, pred:pred, predOk: !!pred.ok,
+  stepModels:stepModels, stepsReady:stepsReady, filledCount: filled.length,
+  brk:brk, breakOk:breakOk, breakHint:breakHint,
+  ratio:ratio, ratioMatch:ratioMatch, ratioHint:ratioHint,
+  slope:slope, slopeMatch:slopeMatch, slopeHint:slopeHint, slopeFrom:slopeFrom,
+  points:points, testReady:testReady,
+  ready: name.length >= 1 && !!pred.ok && testReady
+ };
+}
+function xCheck(raw, unit){
+ const t = String(raw || "").trim().toLowerCase();
+ const unitWord = unit === "kg" ? "kg" : "g";
+ if (!unit) return {ok:false, hint:"Choose grams or kilograms first, then mention load and that unit."};
+ if (!t) return {ok:false, hint:"Type the x-axis label yourself. Mention load, and include " + unitWord + "."};
+ const hasLoad = /\bloads?\b/.test(t);
+ const hasUnit = unit === "kg" ? /\bkg\b|\bkilograms?\b/.test(t) : /\bgrams?\b|\bg\b/.test(t);
+ if (hasLoad && hasUnit) return {ok:true, hint:""};
+ if (hasLoad) return {ok:false, hint:"Add the unit " + unitWord + " to the x-axis label."};
+ if (hasUnit) return {ok:false, hint:"The x-axis should mention load."};
+ return {ok:false, hint:"The x-axis should mention load, and include " + unitWord + "."};
+}
+function yCheck(raw){
+ const t = String(raw || "").trim().toLowerCase();
+ if (!t) return {ok:false, hint:"Type the y-axis label yourself. Mention sag, and include mm."};
+ const hasSag = /\bsag(?:s|ging)?\b/.test(t);
+ const hasMm = /\bmm\b|\bmillimet(?:er|re)s?\b/.test(t);
+ if (hasSag && hasMm) return {ok:true, hint:""};
+ if (hasSag) return {ok:false, hint:"Add the unit mm to the y-axis label."};
+ if (hasMm) return {ok:false, hint:"The y-axis should mention sag."};
+ return {ok:false, hint:"The y-axis should mention sag, and include mm."};
+}
+function numbersIn(text){
+ const out = [];
+ const re = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+ const s = String(text || "");
+ let m;
+ while ((m = re.exec(s))) out.push(parseFloat(m[0].replace(/,/g, "")));
+ return out;
+}
+function citedCount(text, nums){
+ const found = new Set();
+ numbersIn(text).forEach(function(n){
+  if (nums.some(function(v){ return Math.abs(v - n) <= 1e-6 * Math.max(1, Math.abs(v)); })) found.add(String(Math.round(n * 1e6) / 1e6));
+ });
+ return found.size;
+}
+function tableNumbers(beams){
+ const nums = [];
+ function add(p){ if (p && p.ok && isFinite(p.n)) nums.push(p.n); }
+ beams.forEach(function(b){
+  add(b.pred); add(b.brk); add(b.ratio); add(b.slope);
+  b.stepModels.forEach(function(s){ add(s.load); add(s.sag); });
+ });
+ return nums;
+}
+function model(){
+ const unit = state.unit === "kg" ? "kg" : state.unit === "g" ? "g" : "";
+ const beams = state.beams.map(function(b){ return analyzeBeam(b, unit); });
+ const x = xCheck(state.xLabel, unit);
+ const y = yCheck(state.yLabel, unit);
+ const nums = tableNumbers(beams);
+ const write = state.write.map(function(text, i){
+  const real = whyReal(text);
+  const cited = i === 2 ? citedCount(text, nums) : 0;
+  const ok = i === 2 ? real && cited >= 2 : real;
+  return {ok:ok, real:real, cited:cited, text:text};
+ });
+ const predReady = !!unit && beams.length >= 1 && beams.every(function(b){ return b.nameOk && b.predOk; });
+ const testingOpen = !!(state.lockedAt && state.glasses);
+ const dataReady = testingOpen && beams.every(function(b){ return b.testReady; });
+ const writeOk = write.every(function(w){ return w.ok; });
+ const complete = predReady && !!state.lockedAt && state.glasses && dataReady && x.ok && y.ok && writeOk;
+ return {unit:unit, beams:beams, x:x, y:y, write:write, nums:nums, predReady:predReady, testingOpen:testingOpen, dataReady:dataReady, writeOk:writeOk, complete:complete};
+}
+
+function renderBeams(){
+ const pred = byId("predHost");
+ const test = byId("testHost");
+ pred.replaceChildren();
+ test.replaceChildren();
+ const unit = state.unit === "kg" ? "kg" : state.unit === "g" ? "g" : "";
+ const loadHead = unit ? "Load (" + unit + ")" : "Load";
+ state.beams.forEach(function(b, i){
+  const nameLabel = b.name.trim() || ("Beam " + (i + 1));
+  const card = el("div", {class:"beam"});
+  card.appendChild(el("h3", {text: "Beam " + (i + 1)}));
+  card.appendChild(el("label", {class:"lbl", for:"beam-" + i + "-name", text:"Beam name or number"}));
+  card.appendChild(el("input", {id:"beam-" + i + "-name", type:"text", autocomplete:"off", maxlength:"60", "aria-label":"Beam " + (i + 1) + " name"}));
+  card.appendChild(el("p", {class:"hint", id:"beam-" + i + "-name-hint"}));
+  card.appendChild(el("label", {class:"lbl", for:"beam-" + i + "-pred", text:"Predicted break load"}));
+  card.appendChild(el("input", {id:"beam-" + i + "-pred", type:"text", class:"meas", inputmode:"decimal", autocomplete:"off", autocorrect:"off", autocapitalize:"off", spellcheck:"false", "aria-describedby":"beam-" + i + "-pred-hint"}));
+  card.appendChild(el("p", {class:"hint", id:"beam-" + i + "-pred-hint"}));
+  if (!state.lockedAt && state.beams.length > 1){
+   card.appendChild(el("button", {type:"button", class:"sec small", "data-remove-beam": String(i), text:"Remove this beam"}));
+  }
+  pred.appendChild(card);
+
+  const tcard = el("div", {class:"beam"});
+  tcard.appendChild(el("h3", {text: nameLabel}));
+  const head = el("div", {class:"stephead"});
+  head.appendChild(el("div", {text:loadHead}));
+  head.appendChild(el("div", {text:"Sag (mm)"}));
+  head.appendChild(el("div", {text:""}));
+  tcard.appendChild(head);
+  b.steps.forEach(function(s, j){
+   const row = el("div", {class:"step"});
+   const loadCell = el("div");
+   loadCell.appendChild(el("label", {class:"mini", for:"beam-" + i + "-load-" + j, text:loadHead}));
+   loadCell.appendChild(el("input", {id:"beam-" + i + "-load-" + j, type:"text", class:"meas", inputmode:"decimal", autocomplete:"off", autocorrect:"off", autocapitalize:"off", spellcheck:"false", "aria-label": nameLabel + " step " + (j + 1) + " load"}));
+   loadCell.appendChild(el("div", {class:"cellhint", id:"beam-" + i + "-load-" + j + "-hint"}));
+   const sagCell = el("div");
+   sagCell.appendChild(el("label", {class:"mini", for:"beam-" + i + "-sag-" + j, text:"Sag (mm)"}));
+   sagCell.appendChild(el("input", {id:"beam-" + i + "-sag-" + j, type:"text", class:"meas", inputmode:"decimal", autocomplete:"off", autocorrect:"off", autocapitalize:"off", spellcheck:"false", "aria-label": nameLabel + " step " + (j + 1) + " sag"}));
+   sagCell.appendChild(el("div", {class:"cellhint", id:"beam-" + i + "-sag-" + j + "-hint"}));
+   const btnCell = el("div");
+   if (b.steps.length > 1) btnCell.appendChild(el("button", {type:"button", class:"sec small", "data-remove-step": String(j), "data-beam": String(i), text:"Remove step"}));
+   row.appendChild(loadCell); row.appendChild(sagCell); row.appendChild(btnCell);
+   tcard.appendChild(row);
+  });
+  if (b.steps.length < MAX_STEPS) tcard.appendChild(el("button", {type:"button", class:"sec small", "data-add-step":"1", "data-beam": String(i), text:"Add a 500 g step"}));
+  tcard.appendChild(el("p", {class:"hint", id:"beam-" + i + "-steps-hint"}));
+  tcard.appendChild(fieldBlock(i, "break", "Break load", "The load where it broke"));
+  tcard.appendChild(fieldBlock(i, "ratio", "Ratio (break load ÷ predicted break load)", "Work this out yourself"));
+  tcard.appendChild(fieldBlock(i, "slope", "Slope (mm per 500 g)", "How many mm the sag grows for each 500 g"));
+  const notes = el("div");
+  notes.appendChild(el("label", {class:"lbl", for:"beam-" + i + "-notes", text:"Notes (what I saw) — optional"}));
+  notes.appendChild(el("textarea", {id:"beam-" + i + "-notes", class:"short"}));
+  tcard.appendChild(notes);
+  tcard.appendChild(el("p", {class:"hint", id:"beam-" + i + "-status"}));
+  test.appendChild(tcard);
+ });
+}
+function fieldBlock(i, key, label, aria){
+ const wrap = el("div");
+ wrap.appendChild(el("label", {class:"lbl", for:"beam-" + i + "-" + key, text:label}));
+ wrap.appendChild(el("input", {id:"beam-" + i + "-" + key, type:"text", class:"meas", inputmode: key === "notes" ? "text" : "decimal", autocomplete:"off", autocorrect:"off", autocapitalize:"off", spellcheck:"false", "aria-label": aria, "aria-describedby":"beam-" + i + "-" + key + "-hint"}));
+ wrap.appendChild(el("p", {class:"hint", id:"beam-" + i + "-" + key + "-hint"}));
+ return wrap;
+}
+function fill(){
+ byId("unit-g").checked = state.unit === "g";
+ byId("unit-kg").checked = state.unit === "kg";
+ byId("glasses").checked = !!state.glasses;
+ state.beams.forEach(function(b, i){
+  setVal("beam-" + i + "-name", b.name);
+  setVal("beam-" + i + "-pred", b.prediction);
+  b.steps.forEach(function(s, j){
+   setVal("beam-" + i + "-load-" + j, s.load);
+   setVal("beam-" + i + "-sag-" + j, s.sag);
+  });
+  setVal("beam-" + i + "-break", b.breakLoad);
+  setVal("beam-" + i + "-ratio", b.ratio);
+  setVal("beam-" + i + "-slope", b.slope);
+  setVal("beam-" + i + "-notes", b.notes);
+ });
+ setVal("xLabel", state.xLabel);
+ setVal("yLabel", state.yLabel);
+ state.write.forEach(function(w, i){ setVal("w" + i, w); });
+}
+function setVal(id, v){
+ const n = byId(id);
+ if (n && n.value !== v) n.value = v;
+}
+function readDom(){
+ const kg = byId("unit-kg"), g = byId("unit-g");
+ if (kg && g) state.unit = kg.checked ? "kg" : g.checked ? "g" : "";
+ const glasses = byId("glasses");
+ if (glasses) state.glasses = !!glasses.checked;
+ state.beams.forEach(function(b, i){
+  const name = byId("beam-" + i + "-name"); if (name) b.name = name.value;
+  const pred = byId("beam-" + i + "-pred"); if (pred) b.prediction = pred.value;
+  b.steps.forEach(function(s, j){
+   const load = byId("beam-" + i + "-load-" + j); if (load) s.load = load.value;
+   const sag = byId("beam-" + i + "-sag-" + j); if (sag) s.sag = sag.value;
+  });
+  const br = byId("beam-" + i + "-break"); if (br) b.breakLoad = br.value;
+  const ratio = byId("beam-" + i + "-ratio"); if (ratio) b.ratio = ratio.value;
+  const slope = byId("beam-" + i + "-slope"); if (slope) b.slope = slope.value;
+  const notes = byId("beam-" + i + "-notes"); if (notes) b.notes = notes.value;
+ });
+ const x = byId("xLabel"); if (x) state.xLabel = x.value;
+ const y = byId("yLabel"); if (y) state.yLabel = y.value;
+ state.write = state.write.map(function(w, i){
+  const n = byId("w" + i);
+  return n ? n.value : w;
+ });
+}
+function markInput(node, mode){
+ if (!node) return;
+ node.classList.remove("ok", "bad");
+ if (mode) node.classList.add(mode);
+ if (mode === "bad") node.setAttribute("aria-invalid", "true");
+ else if (mode === "ok") node.setAttribute("aria-invalid", "false");
+ else node.removeAttribute("aria-invalid");
+}
+function setHint(id, text, kind){
+ const n = byId(id);
+ if (!n) return;
+ n.textContent = text || "";
+ n.className = "hint" + (kind ? " " + kind : "");
+}
+function setCell(id, text, kind){
+ const n = byId(id);
+ if (!n) return;
+ n.textContent = text || "";
+ n.className = "cellhint" + (kind ? " " + kind : "");
+}
+function paintBeam(m){
+ const unit = m.unit;
+ state.beams.forEach(function(raw, i){
+  const b = m.beams[i];
+  const nameEl = byId("beam-" + i + "-name");
+  const predEl = byId("beam-" + i + "-pred");
+  if (nameEl) nameEl.disabled = !!state.lockedAt;
+  if (predEl) predEl.disabled = !!state.lockedAt;
+  markInput(nameEl, b.nameOk ? "ok" : (String(raw.name || "").trim() ? "bad" : ""));
+  setHint("beam-" + i + "-name-hint", b.nameOk || !String(raw.name || "").trim() ? "" : "Give this beam a name or a number.", b.nameOk ? "" : "bad");
+  let predHint = "", predKind = "", predMode = "";
+  if (!unit && String(raw.prediction || "").trim()){ predHint = "Choose grams or kilograms first."; predKind = "bad"; predMode = "bad"; }
+  else if (b.predOk){ predMode = "ok"; predHint = state.lockedAt ? "Locked. This stays as you wrote it." : ""; predKind = state.lockedAt ? "good" : ""; }
+  else if (!b.pred.empty && b.pred.unit){ predHint = loadHint(b.pred, unit || "g"); predKind = "bad"; predMode = "bad"; }
+  else if (b.pred.range){ predHint = "Enter a predicted break load above 0."; predKind = "bad"; predMode = "bad"; }
+  else if (!b.pred.empty && b.pred.needUnit){ predHint = "Choose grams or kilograms first."; predKind = "bad"; predMode = "bad"; }
+  markInput(predEl, predMode);
+  setHint("beam-" + i + "-pred-hint", predHint, predKind);
+
+  b.stepModels.forEach(function(s, j){
+   const loadEl = byId("beam-" + i + "-load-" + j);
+   const sagEl = byId("beam-" + i + "-sag-" + j);
+   if (s.ignored){
+    markInput(loadEl, ""); markInput(sagEl, "");
+    setCell("beam-" + i + "-load-" + j + "-hint", "", "");
+    setCell("beam-" + i + "-sag-" + j + "-hint", "", "");
+    return;
+   }
+   if (s.gap){
+    markInput(loadEl, "bad"); markInput(sagEl, "");
+    setCell("beam-" + i + "-load-" + j + "-hint", "Fill this step or remove it.", "bad");
+    setCell("beam-" + i + "-sag-" + j + "-hint", "", "");
+    return;
+   }
+   let loadMsg = "", sagMsg = "";
+   if (s.partial && s.load.empty) loadMsg = unit === "kg" ? "Add the load with the unit, like 0.5 kg." : "Add the load with the unit, like 500 g.";
+   else if (!s.load.ok) loadMsg = s.seqHint || loadHint(s.load, unit || "g") || "Check this load.";
+   else if (s.seqHint) loadMsg = s.seqHint;
+   if (s.partial && s.sag.empty) sagMsg = "Add the sag in mm, like 4 mm.";
+   else if (!s.sag.ok && s.sag.unit) sagMsg = "Add the unit mm, like 4 mm.";
+   else if (!s.sag.ok && s.sag.range) sagMsg = "Double-check that sag. Use millimeters, from 0 to 500.";
+   markInput(loadEl, loadMsg ? "bad" : "ok");
+   markInput(sagEl, sagMsg ? "bad" : (s.sag && s.sag.ok ? "ok" : ""));
+   setCell("beam-" + i + "-load-" + j + "-hint", loadMsg, loadMsg ? "bad" : "");
+   setCell("beam-" + i + "-sag-" + j + "-hint", sagMsg, sagMsg ? "bad" : "");
+  });
+  const started = b.stepModels.some(function(s){ return !s.ignored; });
+  let stepHint = "Write the unit in each box. 500 g is 0.5 kg if you are using kilograms.";
+  let stepKind = "";
+  if (m.testingOpen && started && !b.stepsReady){
+   stepHint = b.filledCount < 2 ? "Add at least two sag readings so you can work out the slope." : "Check the steps above. Each load goes up by 500 g, and every sag needs mm.";
+   stepKind = "bad";
+  } else if (b.stepsReady){ stepHint = "Steps are ready."; stepKind = "good"; }
+  setHint("beam-" + i + "-steps-hint", stepHint, stepKind);
+
+  paintMeasured("beam-" + i + "-break", b.brk, b.breakHint, raw.breakLoad, "Enter the break load with your unit.", unit);
+  paintWorked("beam-" + i + "-ratio", raw.ratio, b.ratioMatch, b.ratioHint, started, "Enter the ratio you worked out.", "Matches your table.");
+  paintWorked("beam-" + i + "-slope", raw.slope, b.slopeMatch, b.slopeHint, started, "Enter the slope you worked out, in mm per 500 g.", "Matches your table.");
+  const status = byId("beam-" + i + "-status");
+  if (status){
+   if (!m.testingOpen){ status.textContent = ""; status.className = "hint"; }
+   else if (b.testReady){ status.textContent = "This beam has its steps, break load, ratio, and slope."; status.className = "hint good"; }
+   else { status.textContent = beamGap(b); status.className = "hint bad"; }
+  }
+ });
+}
+function paintMeasured(id, parsed, extra, raw, emptyHint, unit){
+ const node = byId(id);
+ const typed = String(raw || "").trim();
+ let msg = "", kind = "", mode = "";
+ if (extra){ msg = extra; kind = "bad"; mode = "bad"; }
+ else if (parsed && parsed.ok){ mode = "ok"; }
+ else if (typed){ msg = loadHint(parsed || {unit:true}, unit || "g"); kind = "bad"; mode = "bad"; }
+ markInput(node, mode);
+ setHint(id + "-hint", msg, kind);
+}
+function paintWorked(id, raw, match, hint, started, emptyBad, goodText){
+ const node = byId(id);
+ const typed = String(raw || "").trim();
+ let msg = "", kind = "", mode = "";
+ if (match){ msg = goodText; kind = "good"; mode = "ok"; }
+ else if (hint){ msg = hint; kind = "bad"; mode = typed ? "bad" : ""; }
+ else if (!typed && started){ msg = emptyBad; kind = "bad"; }
+ markInput(node, mode);
+ setHint(id + "-hint", msg, kind);
+}
+function beamGap(b){
+ if (!b.stepsReady) return "Steps are not ready yet.";
+ if (!b.breakOk) return "Check the break load.";
+ if (!b.ratioMatch) return "Check the ratio.";
+ if (!b.slopeMatch) return "Check the slope.";
+ return "This beam still needs work.";
+}
+function paintChecklist(m){
+ const predText = !m.unit ? "Choose grams or kilograms."
+  : m.predReady ? ("Unit: " + (m.unit === "kg" ? "kilograms." : "grams.") + " Predictions are filled in.")
+  : "Each beam needs a name and a predicted break load.";
+ setCheck("ckPred", m.predReady, predText);
+ setCheck("ckLock", !!state.lockedAt, state.lockedAt ? ("Locked " + fmtTime(state.lockedAt) + ".") : "Not locked yet.");
+ setCheck("ckGlasses", !!state.glasses, state.glasses ? "Confirmed." : "Not yet. Testing stays closed.");
+ let dataText = "Opens after the lock and safety glasses.";
+ if (m.testingOpen){
+  dataText = m.dataReady ? "Every beam has steps, a break load, a ratio, and a slope." : m.beams.map(function(b, i){
+   return b.testReady ? "" : ((b.name || ("Beam " + (i + 1))) + ": " + beamGap(b));
+  }).filter(Boolean).join(" ");
+ }
+ setCheck("ckData", m.dataReady, dataText);
+ const xWord = m.x.ok ? "X-axis is ready." : "X-axis is not ready yet.";
+ const yWord = m.y.ok ? "Y-axis is ready." : "Y-axis is not ready yet.";
+ setCheck("ckAxes", m.x.ok && m.y.ok, xWord + " " + yWord);
+ let writeText = "All five prompts are in.";
+ if (!m.writeOk){
+  const idx = m.write.findIndex(function(w){ return !w.ok; });
+  writeText = idx === 2 && m.write[2].real ? "Prompt 3 needs two numbers from your table." : ("Prompt " + (idx + 1) + " still needs a real sentence.");
+ }
+ setCheck("ckWrite", m.writeOk, writeText);
+ const banner = byId("doneBanner");
+ if (m.complete){
+  banner.hidden = false;
+  byId("doneWhen").textContent = " Finished " + fmtTime(state.finishedAt) + ". Your teacher reviews the write-up. This page does not award credit or a grade.";
+ } else banner.hidden = true;
+ byId("checkLive").textContent = predText + " " + (state.lockedAt ? "Locked." : "Not locked.") + " " + dataText + " " + writeText;
+}
+function setCheck(id, ok, text){
+ const li = byId(id);
+ li.classList.toggle("pass", !!ok);
+ li.querySelector(".mark").textContent = ok ? "✓" : "○";
+ li.querySelector(".status").textContent = text;
+}
+function paintAxis(inputId, hintId, check){
+ const input = byId(inputId);
+ const typed = String(input.value || "").trim();
+ if (check.ok){ setHint(hintId, "This label is ready.", "good"); markInput(input, "ok"); }
+ else { setHint(hintId, check.hint, typed ? "bad" : ""); markInput(input, typed ? "bad" : ""); }
+}
+function paintWrite(m){
+ m.write.forEach(function(w, i){
+  const box = byId("w" + i);
+  const typed = String(w.text || "").trim();
+  let msg = "", kind = "";
+  if (w.ok){ msg = i === 2 ? "This sentence uses at least two numbers from your table." : "This sentence is in."; kind = "good"; }
+  else if (!typed){ msg = i === 2 ? "One real sentence, using at least two numbers from your table." : "One real sentence, in your words."; }
+  else if (!w.real){ msg = "Write at least one real sentence (3 or more words)."; kind = "bad"; }
+  else { msg = "Use at least two numbers from your table, written as digits. Found " + w.cited + "."; kind = "bad"; }
+  setHint("wh" + i, msg, kind);
+  markInput(box, w.ok ? "ok" : (typed ? "bad" : ""));
+ });
+}
+function paintChrome(m){
+ byId("unitField").disabled = !!state.lockedAt;
+ const add = byId("addBeam");
+ add.hidden = !!state.lockedAt || state.beams.length >= MAX_BEAMS;
+ const addHint = byId("addBeamHint");
+ if (state.lockedAt){ addHint.textContent = ""; }
+ else if (state.beams.length >= MAX_BEAMS) addHint.textContent = "Eight beams is the maximum on this page.";
+ else addHint.textContent = state.beams.length === 1 ? "One beam is enough. You can add more, up to eight." : "You can add beams, up to eight.";
+ const lockBtn = byId("lockBtn");
+ if (state.lockedAt){
+  lockBtn.disabled = true;
+  lockBtn.textContent = "Predictions locked";
+  byId("lockTime").textContent = "Locked " + fmtTime(state.lockedAt) + ".";
+  setHint("lockMsg", "Predictions stay as you wrote them.", "good");
+ } else {
+  lockBtn.disabled = false;
+  lockBtn.textContent = "Lock predictions";
+  byId("lockTime").textContent = "Not locked yet.";
+  setHint("lockMsg", m.predReady ? "Ready to lock. After this, the predictions do not change." : "Each beam needs a name and a predicted break load, and the unit has to be chosen, before you lock.", "");
+ }
+ setHint("unitHint", m.unit ? ("Using " + (m.unit === "kg" ? "kilograms" : "grams") + " in every load.") : "Pick one. It is used in every load.", m.unit ? "good" : "");
+ const gate = byId("testGate");
+ byId("testField").disabled = !m.testingOpen;
+ gate.dataset.open = m.testingOpen ? "yes" : "no";
+ if (m.testingOpen) gate.textContent = "Testing is open. Add load in 500 g steps and write the sag in mm at each step.";
+ else if (state.lockedAt) gate.textContent = "Predictions are locked. Confirm safety glasses to open testing.";
+ else gate.textContent = "Testing is closed until you lock your predictions and confirm safety glasses.";
+ byId("stepHelp").textContent = m.unit === "kg"
+  ? "Each step is 0.5 kg (500 g). Write units, like 0.5 kg and 4 mm."
+  : "Each step is 500 g. Write units, like 500 g and 4 mm.";
+}
+
+function svgEl(name, attrs, text){
+ const n = document.createElementNS("http://www.w3.org/2000/svg", name);
+ if (attrs) Object.keys(attrs).forEach(function(k){
+  if (attrs[k] != null && attrs[k] !== "") n.setAttribute(k, String(attrs[k]));
+ });
+ if (text != null) n.textContent = text;
+ return n;
+}
+function niceMax(v){
+ if (!(v > 0)) return 10;
+ const padded = v * 1.05;
+ const pow = Math.pow(10, Math.floor(Math.log10(padded)));
+ const n = padded / pow;
+ const marks = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+ let nice = 10;
+ for (let i = 0; i < marks.length; i++){ if (marks[i] >= n - 1e-9){ nice = marks[i]; break; } }
+ return nice * pow;
+}
+function tickStep(max){
+ const target = max / 5;
+ if (!(target > 0)) return 1;
+ const pow = Math.pow(10, Math.floor(Math.log10(target)));
+ const n = target / pow;
+ const nice = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+ return nice * pow;
+}
+function tickText(v){
+ const r = Math.round(v * 1000) / 1000;
+ return String(r);
+}
+function drawGraph(m){
+ const svg = byId("graph");
+ while (svg.firstChild) svg.removeChild(svg.firstChild);
+ const W = 640, H = 420, left = 72, right = 18, top = 18, bottom = 78;
+ const plotR = W - right, plotB = H - bottom;
+ let maxX = 0, maxY = 0, count = 0;
+ const series = m.beams.map(function(b){
+  const pts = [];
+  b.stepModels.forEach(function(s){
+   const good = s.load && s.load.ok && s.sag && s.sag.ok && !s.seqHint && !s.partial && !s.gap && !s.ignored;
+   if (!good){ pts.push(null); return; }
+   pts.push({x:s.load.n, y:s.sag.n, load:s.loadRaw.trim(), sag:s.sagRaw.trim()});
+   if (s.load.n > maxX) maxX = s.load.n;
+   if (s.sag.n > maxY) maxY = s.sag.n;
+   count++;
+  });
+  return pts;
+ });
+ const xMax = niceMax(maxX), yMax = niceMax(maxY);
+ function xOf(v){ return (left + 12) + (v / xMax) * (plotR - 12 - (left + 12)); }
+ function yOf(v){ return plotB - (v / yMax) * (plotB - top); }
+ svg.appendChild(svgEl("rect", {width:W, height:H, rx:8, fill:"#12151c"}));
+ svg.appendChild(svgEl("title", {id:"graphTitle"}, "Sag versus load for each beam"));
+ svg.appendChild(svgEl("desc", {id:"graphDesc"}, count ? (count + " sag readings plotted.") : "No valid sag readings yet."));
+ const yStep = tickStep(yMax);
+ for (let v = 0; v < yMax - 1e-6; v += yStep){
+  const y = yOf(v);
+  svg.appendChild(svgEl("line", {x1:left, y1:y, x2:plotR, y2:y, stroke:"#2a2f3a"}));
+  svg.appendChild(svgEl("text", {x:left - 8, y:y + 4, "text-anchor":"end", fill:"#9aa3b2", "font-size":12}, tickText(v)));
+ }
+ svg.appendChild(svgEl("text", {x:left - 8, y:yOf(yMax) + 4, "text-anchor":"end", fill:"#9aa3b2", "font-size":12}, tickText(yMax)));
+ svg.appendChild(svgEl("line", {x1:left, y1:top, x2:left, y2:plotB, stroke:"#9aa3b2", "stroke-width":1.5}));
+ svg.appendChild(svgEl("line", {x1:left, y1:plotB, x2:plotR, y2:plotB, stroke:"#9aa3b2", "stroke-width":1.5}));
+ const xStep = tickStep(xMax);
+ for (let v = 0; v <= xMax + 1e-9; v += xStep){
+  const x = xOf(Math.min(v, xMax));
+  svg.appendChild(svgEl("line", {x1:x, y1:plotB, x2:x, y2:plotB + 6, stroke:"#9aa3b2"}));
+  svg.appendChild(svgEl("text", {x:x, y:plotB + 22, "text-anchor":"middle", fill:"#9aa3b2", "font-size":12}, tickText(Math.min(v, xMax))));
+  if (xStep > xMax) break;
+ }
+ const xText = String(state.xLabel || "").trim();
+ if (xText) svg.appendChild(svgEl("text", {x:(left + plotR) / 2, y:H - 16, "text-anchor":"middle", fill:"#e8e8e8", "font-size": xText.length > 48 ? 12 : 15, "font-weight":700}, xText));
+ const yText = String(state.yLabel || "").trim();
+ if (yText){
+  const t = svgEl("text", {fill:"#e8e8e8", "font-size": yText.length > 42 ? 12 : 15, "font-weight":700, "text-anchor":"middle"}, yText);
+  t.setAttribute("transform", "translate(16 " + ((top + plotB) / 2) + ") rotate(-90)");
+  svg.appendChild(t);
+ }
+ if (!count) svg.appendChild(svgEl("text", {x:(left + plotR) / 2, y:(top + plotB) / 2, "text-anchor":"middle", fill:"#9aa3b2", "font-size":15}, "Lines show up after a load and a sag are valid."));
+ series.forEach(function(pts, i){
+  const color = COLORS[i % COLORS.length], dash = DASH[i % DASH.length];
+  let run = [];
+  function flush(){
+   if (run.length >= 2){
+    const d = run.map(function(p, k){ return (k ? "L" : "M") + xOf(p.x).toFixed(1) + " " + yOf(p.y).toFixed(1); }).join(" ");
+    svg.appendChild(svgEl("path", {d:d, fill:"none", stroke:color, "stroke-width":2.5, "stroke-linecap":"round", "stroke-linejoin":"round", "stroke-dasharray": dash || null}));
+   }
+   run = [];
+  }
+  pts.forEach(function(p){ if (!p) flush(); else run.push(p); });
+  flush();
+  pts.forEach(function(p){
+   if (!p) return;
+   const c = svgEl("circle", {cx:xOf(p.x).toFixed(1), cy:yOf(p.y).toFixed(1), r:5, fill:color, stroke:"#12151c", "stroke-width":1.5});
+   c.appendChild(svgEl("title", {}, (m.beams[i].name || ("Beam " + (i + 1))) + ": " + p.load + ", sag " + p.sag));
+   svg.appendChild(c);
+  });
+ });
+}
+function paintLegend(m){
+ const ul = byId("legend");
+ ul.replaceChildren();
+ m.beams.forEach(function(b, i){
+  const li = document.createElement("li");
+  const icon = svgEl("svg", {width:44, height:12, "aria-hidden":"true", viewBox:"0 0 44 12"});
+  icon.appendChild(svgEl("line", {x1:1, y1:6, x2:42, y2:6, stroke:COLORS[i % COLORS.length], "stroke-width":3, "stroke-linecap":"round", "stroke-dasharray": DASH[i % DASH.length] || null}));
+  li.appendChild(icon);
+  li.appendChild(el("span", {text: b.name || ("Beam " + (i + 1))}));
+  ul.appendChild(li);
+ });
+}
+function beamReportBlock(raw){
+ const lines = [];
+ lines.push((raw.name || "").trim() || "Beam");
+ lines.push("Predicted break load: " + String(raw.prediction || "").trim());
+ lines.push("Steps:");
+ raw.steps.forEach(function(s){
+  if (!String(s.load || "").trim() && !String(s.sag || "").trim()) return;
+  lines.push("  " + String(s.load || "").trim() + " → sag " + String(s.sag || "").trim());
+ });
+ lines.push("Break load: " + String(raw.breakLoad || "").trim());
+ lines.push("Ratio (his words): " + String(raw.ratio || "").trim());
+ lines.push("Slope mm per 500 g (his words): " + String(raw.slope || "").trim());
+ const pair = analyzeBeam(raw, state.unit === "kg" ? "kg" : "g").slopeFrom;
+ if (pair) lines.push("Slope from points: " + gramText(pair.low) + " and " + gramText(pair.high));
+ lines.push("Notes: " + (String(raw.notes || "").trim() || "(none)"));
+ return lines.join("\n");
+}
+function paintPreview(){
+ const root = byId("reportPreview");
+ root.replaceChildren();
+ const intro = el("p", {class:"muted", text:"Mom's report includes your table, slope, break load, ratio, axis labels, and write-up word for word, plus the lock time and the finish time."});
+ root.appendChild(intro);
+ root.appendChild(el("p", {id:"previewWhen", text:"Finished: " + fmtTime(state.finishedAt)}));
+ root.appendChild(el("p", {id:"previewLock", text:"Predictions locked: " + fmtTime(state.lockedAt)}));
+ root.appendChild(el("p", {text:"Load unit: " + (state.unit === "kg" ? "kilograms" : "grams")}));
+ root.appendChild(el("p", {text:"Safety glasses: confirmed"}));
+ state.beams.forEach(function(raw){
+  const h = el("h3", {text: (raw.name || "").trim() || "Beam"});
+  const box = el("div", {class:"verbatim", text: beamReportBlock(raw)});
+  root.appendChild(h); root.appendChild(box);
+ });
+ root.appendChild(el("p", {}, el("b", {text:"X-axis label: "}), state.xLabel));
+ root.appendChild(el("p", {}, el("b", {text:"Y-axis label: "}), state.yLabel));
+ const wh = el("h3", {text:"Write-up"});
+ root.appendChild(wh);
+ state.write.forEach(function(text, i){
+  root.appendChild(el("p", {}, el("b", {text: (i + 1) + ". " + PROMPTS[i]})));
+  root.appendChild(el("div", {class:"verbatim", text:text}));
+ });
+ const photo = el("p", {class:"note", id:"previewPhoto", text:"If Mom asks, also send a photo of the tested beams."});
+ const note = el("p", {class:"note", id:"previewNote", text:"Christian's teacher reviews the work. This page does not award credit or a grade."});
+ root.appendChild(photo); root.appendChild(note);
+}
+function paintReport(complete){
+ const panel = byId("donePanel");
+ if (!complete){
+  panel.hidden = true;
+  byId("reportHost").innerHTML = "";
+  byId("reportPreview").replaceChildren();
+  reportShown = false;
+  return;
+ }
+ panel.hidden = false;
+ paintPreview();
+ if (!reportShown){
+  byId("reportHost").innerHTML = reportBtn("beamReport", "📨 Send lab report to Mom");
+  reportShown = true;
+ }
+}
+function paint(){
+ const m = model();
+ if (m.complete){ if (!state.finishedAt) state.finishedAt = new Date().toISOString(); }
+ else state.finishedAt = null;
+ paintChrome(m);
+ paintBeam(m);
+ paintAxis("xLabel", "xHint", m.x);
+ paintAxis("yLabel", "yHint", m.y);
+ paintWrite(m);
+ paintChecklist(m);
+ drawGraph(m);
+ paintLegend(m);
+ paintReport(m.complete);
+}
+function persist(){
+ const data = {v:1, unit:state.unit, lockedAt:state.lockedAt, glasses:!!state.glasses, beams:state.beams, xLabel:state.xLabel, yLabel:state.yLabel, write:state.write, finishedAt:state.finishedAt};
+ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+function restore(){
+ let data = null;
+ try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { data = null; }
+ if (!data || typeof data !== "object") return;
+ if (data.unit === "g" || data.unit === "kg") state.unit = data.unit;
+ if (typeof data.lockedAt === "string" && data.lockedAt) state.lockedAt = data.lockedAt;
+ state.glasses = !!data.glasses;
+ if (Array.isArray(data.beams) && data.beams.length){
+  const beams = data.beams.slice(0, MAX_BEAMS).map(function(b){
+   const steps = Array.isArray(b.steps) && b.steps.length ? b.steps.slice(0, MAX_STEPS).map(function(s){ return {load:str(s && s.load), sag:str(s && s.sag)}; }) : [{load:"",sag:""},{load:"",sag:""}];
+   return {name:str(b && b.name), prediction:str(b && b.prediction), steps:steps, breakLoad:str(b && b.breakLoad), ratio:str(b && b.ratio), slope:str(b && b.slope), notes:str(b && b.notes)};
+  });
+  if (beams.length) state.beams = beams;
+ }
+ if (typeof data.xLabel === "string") state.xLabel = data.xLabel;
+ if (typeof data.yLabel === "string") state.yLabel = data.yLabel;
+ if (Array.isArray(data.write)) state.write = [0,1,2,3,4].map(function(i){ return typeof data.write[i] === "string" ? data.write[i] : ""; });
+ if (typeof data.finishedAt === "string") state.finishedAt = data.finishedAt;
+}
+function onEdit(){
+ const prev = state.unit;
+ readDom();
+ if (state.unit !== prev){ renderBeams(); fill(); }
+ paint();
+ persist();
+}
+function rebuild(focusId){
+ renderBeams();
+ fill();
+ paint();
+ persist();
+ if (focusId){ const n = byId(focusId); if (n) n.focus(); }
+}
+function wire(){
+ const main = document.querySelector("main");
+ main.addEventListener("input", onEdit);
+ main.addEventListener("change", onEdit);
+ byId("addBeam").addEventListener("click", function(){
+  if (state.lockedAt || state.beams.length >= MAX_BEAMS) return;
+  readDom();
+  state.beams.push(blankBeam());
+  rebuild("beam-" + (state.beams.length - 1) + "-name");
+ });
+ byId("predHost").addEventListener("click", function(e){
+  const rem = e.target.closest("[data-remove-beam]");
+  if (!rem || state.lockedAt || state.beams.length <= 1) return;
+  readDom();
+  state.beams.splice(+rem.getAttribute("data-remove-beam"), 1);
+  rebuild();
+ });
+ byId("testHost").addEventListener("click", function(e){
+  const add = e.target.closest("[data-add-step]");
+  const rem = e.target.closest("[data-remove-step]");
+  if (!add && !rem) return;
+  if (!(state.lockedAt && state.glasses)) return;
+  readDom();
+  const i = +((add || rem).getAttribute("data-beam"));
+  const beam = state.beams[i];
+  if (!beam) return;
+  if (add){
+   if (beam.steps.length >= MAX_STEPS) return;
+   beam.steps.push({load:"", sag:""});
+   rebuild("beam-" + i + "-load-" + (beam.steps.length - 1));
+  } else if (beam.steps.length > 1){
+   beam.steps.splice(+rem.getAttribute("data-remove-step"), 1);
+   rebuild();
+  }
+ });
+ byId("lockBtn").addEventListener("click", function(){
+  if (state.lockedAt) return;
+  readDom();
+  const m = model();
+  if (!m.predReady){ paint(); persist(); return; }
+  if (!confirm("Lock these predictions? You can't edit them after this.")) return;
+  state.lockedAt = new Date().toISOString();
+  rebuild();
+ });
+ byId("clearBtn").addEventListener("click", function(){
+  if (!confirm("Erase this beam test on this device?")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  state = defaultState();
+  reportShown = false;
+  renderBeams();
+  fill();
+  paint();
+ });
+}
+function beamReport(){
+ const m = model();
+ if (!m.complete) throw new Error("Test is not finished");
+ if (!state.finishedAt) state.finishedAt = new Date().toISOString();
+ const fields = {
+  "Report type": "Engineering C2 beam test",
+  "Planned day": "Thu Dec 10",
+  "Finished at": fmtTime(state.finishedAt),
+  "Predictions locked at": fmtTime(state.lockedAt),
+  "Load unit": state.unit === "kg" ? "kilograms" : "grams",
+  "Safety glasses": "confirmed",
+  "X-axis label (his words)": state.xLabel,
+  "Y-axis label (his words)": state.yLabel,
+  "Photo reminder": "If Mom asks, also send a photo of the tested beams.",
+  "Teacher note": "Christian's teacher reviews the work. This page does not award credit or a grade."
+ };
+ state.beams.forEach(function(raw, i){
+  fields["Beam " + (i + 1) + " — steps, slope, break load, ratio (his words)"] = beamReportBlock(raw);
+ });
+ state.write.forEach(function(text, i){
+  fields["Write-up " + (i + 1) + " — " + PROMPTS[i] + " (his words, verbatim)"] = text;
+ });
+ return fields;
+}
+
+/* ---- Report to Mom (FormSubmit AJAX) — same mechanism as the yeast lab ---- */
+const REPORT_SUBJECT = "Lab Report: Christian – C2 Beam Test";
+const REPORT_PLAYER = "Christian (age 14)";
+const REPORT_GAME = "Engineering: C2 Beam Test";
+const MOM_EMAIL="8caedc1e9653325b52b367e2e172d2a3";
+const REPORT_URL="https://formsubmit.co/ajax/"+MOM_EMAIL;
+function nowStr(){try{return new Date().toLocaleString("en-US",{timeZone:"America/New_York",weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return new Date().toString();}}
+function fmtTime(iso){ if(!iso) return "—"; try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return iso;} }
+function postReport(fields){
+ const ctl=typeof AbortController!=="undefined"?new AbortController():null;
+ const t=ctl?setTimeout(()=>ctl.abort(),15000):null;
+ return fetch(REPORT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(fields),signal:ctl?ctl.signal:undefined})
+  .then(r=>r.json().catch(()=>({success:r.ok?"true":"false",message:"HTTP "+r.status})).then(j=>{j._status=r.status;return j;}))
+  .finally(()=>{if(t)clearTimeout(t);});
+}
+function reportBtn(builder,label,small){
+ if(PREVIEW) return `<div class="report"><button type="button" class="rep${small?" small":""}" disabled>📨 Reports off (preview)</button><span class="rstat">Preview – reports off</span></div>`;
+ return `<div class="report"><button type="button" class="rep${small?" small":""}" onclick="reportToMom(this,${builder})">${label}</button><span class="rstat" role="status" aria-live="polite"></span></div>`;
+}
+/*BACKUP_SENDER_v1*/
+const MOM_MAILTO="dawnclay2011@gmail.com";
+function reportText(f){return Object.keys(f).filter(k=>k[0]!=="_").map(k=>k+": "+(typeof f[k]==="object"?JSON.stringify(f[k]):f[k])).join("\n");}
+function retryReport(fields){
+ const body=new URLSearchParams();Object.keys(fields).forEach(k=>body.append(k,typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k])));
+ return fetch(REPORT_URL,{method:"POST",headers:{"Accept":"application/json"},body:body}).then(r=>r.json()).then(j=>{if(String(j.success)!=="true")throw new Error(j.message||"retry failed");return j;});
+}
+function formPost(fields){try{
+ let fr=document.getElementById("bkFrame");if(!fr){fr=document.createElement("iframe");fr.name=fr.id="bkFrame";fr.style.display="none";document.body.appendChild(fr);}
+ const fm=document.createElement("form");fm.method="POST";fm.action="https://formsubmit.co/"+MOM_EMAIL;fm.target="bkFrame";fm.style.display="none";
+ Object.keys(fields).forEach(k=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=typeof fields[k]==="object"?JSON.stringify(fields[k]):String(fields[k]);fm.appendChild(i);});
+ document.body.appendChild(fm);fm.submit();setTimeout(()=>fm.remove(),5000);}catch(e){}}
+function backupPanel(btn,fields){
+ const host=btn.parentNode;let p=host.querySelector(".bkp");if(p)return;
+ const txt=(fields._subject||"Game Report")+"\n\n"+reportText(fields);
+ p=document.createElement("div");p.className="bkp";p.style.cssText="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center";
+ const sub=encodeURIComponent(fields._subject||"Game Report");let b=txt;if(b.length>1800)b=b.slice(0,1800)+"\n…(cut short — tap Copy report and paste the rest)";
+ const mk=(l,fn)=>{const x=document.createElement("button");x.type="button";x.className="alt small";x.textContent=l;x.onclick=fn;p.appendChild(x);return x;};
+ mk("✉️ Send to Mom by email",()=>{location.href="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);});
+ const cp=mk("📋 Copy report",()=>{const ok=()=>{cp.textContent="Copied! ✅";};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt,ok));else fallbackCopy(txt,ok);});
+ if(navigator.share)mk("📤 Share report",()=>{navigator.share({title:fields._subject||"Game Report",text:txt}).catch(()=>{});});
+ const n=document.createElement("div");n.style.cssText="width:100%;font-size:.85em";n.textContent="Backup: email or copy your report to Mom, or tap Try again.";p.appendChild(n);
+ host.appendChild(p);p.dataset.mailto="mailto:"+MOM_MAILTO+"?subject="+sub+"&body="+encodeURIComponent(b);
+}
+function fallbackCopy(t,ok){try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok();}catch(e){prompt("Copy this report:",t);}}
+function reportToMom(btn,build){
+ const st=btn.nextElementSibling;
+ if(PREVIEW){btn.disabled=true;st.textContent="Preview – reports off";return;}
+ if(btn.dataset.sent||btn.disabled)return;
+ if(navigator.onLine===false){st.className="rstat bad";st.textContent="No internet — try again later.";btn.textContent="🔁 Try again";return;}
+ let fields;
+ try{fields=Object.assign({_subject:REPORT_SUBJECT,_template:"box",_captcha:"false",Date:nowStr(),Player:REPORT_PLAYER,Game:REPORT_GAME},build());}
+ catch(e){st.className="rstat bad";st.textContent="Oops — couldn't build the report.";return;}
+ btn.disabled=true;btn.textContent="Sending… 📤";st.className="rstat";st.textContent="";
+ postReport(fields).then(j=>{
+  if(String(j.success)!=="true")throw new Error(j.message||"Send failed");
+  btn.dataset.sent="1";btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Report sent to Mom.";
+ }).catch(e=>{ if(navigator.onLine!==false&&!/activat/i.test(e&&e.message||"")&&!btn.dataset.retried){btn.dataset.retried="1";btn.textContent="Trying another way… 📤";return retryReport(fields).then(()=>{btn.dataset.sent="1";btn.disabled=true;btn.textContent="Sent! ✅";btn.classList.add("sent");st.className="rstat good";st.textContent="Mom got your report!";}).catch(e2=>{formPost(fields);bkFail(btn,st,fields,e2);});}
+  bkFail(btn,st,fields,e);
+ });
+}
+function bkFail(btn,st,fields,e){ backupPanel(btn,fields);
+ btn.disabled=false;btn.textContent="🔁 Try again";st.className="rstat bad";
+ st.textContent=navigator.onLine===false?"No internet — try again later.":/activat/i.test(e&&e.message||"")?"Reports aren't switched on yet. Try again later.":"That didn't send. Tap to try again.";
+}
+
+renderBeams();
+restore();
+renderBeams();
+fill();
+wire();
+paint();
+persist();
+</script>
+</body>
+</html>
