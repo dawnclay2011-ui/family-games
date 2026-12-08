@@ -423,8 +423,8 @@ const REPORT_PLAYER = "Christian (age 14)";
 const REPORT_GAME = "English: Know Who You Are";
 const MOM_EMAIL="8caedc1e9653325b52b367e2e172d2a3";
 const REPORT_URL="https://formsubmit.co/ajax/"+MOM_EMAIL;
-function nowStr(){try{return new Date().toLocaleString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});}catch(e){return new Date().toString();}}
-function fmtTime(iso){ if(!iso) return "—"; try{return new Date(iso).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});}catch(e){return iso;} }
+function nowStr(){try{return new Date().toLocaleString("en-US",{timeZone:"America/New_York",weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return new Date().toString();}}
+function fmtTime(iso){ if(!iso) return "—"; try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";}catch(e){return iso;} }
 function postReport(fields){
  const ctl=typeof AbortController!=="undefined"?new AbortController():null;
  const t=ctl?setTimeout(()=>ctl.abort(),15000):null;
