@@ -584,9 +584,21 @@ test("committed checklist copy stays free of private and unapproved topic text",
         : JSON.stringify(day.children.cam);
       assert.equal(topic.test(camText), false, `${day.date} cam`);
     }
+    const christianDecember = [
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+    ];
     if (day.date === "2026-11-13" || day.date === "2026-11-16" || day.date === "2026-11-17" || day.date === "2026-11-18") {
       assert.match(JSON.stringify(day.children.christian), /\bzoo\b/);
       assert.match(JSON.stringify(day.children.christian), /food-truck/);
+    } else if (christianDecember.includes(day.date)) {
+      assert.equal(day.children.christian.status, "ready", day.date);
+      assert.equal(day.children.christian.tasks.length >= 1, true, day.date);
     } else {
       assert.equal(day.children?.christian, undefined, day.date);
     }
