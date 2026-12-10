@@ -935,19 +935,6 @@
                 "Answer any follow-up question Mom asks."
               ],
               "finishedMeans": "You gave your spoken answer and Mom listened."
-            },
-            {
-              "id": "look-walk-species-record",
-              "version": 1,
-              "title": "Look-walk: Species Found Record",
-              "instruction": "Take a short walk near home and add what you spot to your Species Found Record.",
-              "steps": [
-                "Tell Mom your route and dress warm.",
-                "Walk about 20 to 30 minutes. For each living thing, jot a quick clue or snap a photo.",
-                "Add your finds to your Species Found Record.",
-                "Pick one find and fill in the ID outline."
-              ],
-              "finishedMeans": "The walk is taken, your record has new entries, and your ID outline is submitted."
             }
           ]
         }

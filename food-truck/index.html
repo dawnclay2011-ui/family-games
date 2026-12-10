@@ -40,19 +40,19 @@ const DILEMMAS=[
  {n:"Supplier offered cheap, nearly-expired meat",pa:"Took the cheap, nearly-expired meat",pb:"Paid full price for fresh food",t:"Your supplier offers cheap meat that's close to its expiration date. It would cut your cost per meal by $1 this week.",
   a:{l:"Take the cheap meat",now:s=>{s.costCut=1},later:{w:3,f:s=>{s.rep-=25;return"Two customers got sick. Word spread fast. Reputation −25."}}},
   b:{l:"Pay full price for fresh food",now:s=>{},later:{w:3,f:s=>{s.rep+=10;return"A food blogger praised your fresh ingredients. Reputation +10."}}},
-  q:"\"If it is not right, do not do it; if it is not true, do not say it.\" — Marcus Aurelius"},
+  q:"If it is not right, do not do it; if it is not true, do not say it."},
  {n:"Rival truck undercut his prices",pa:"Posted fake bad reviews about the rival",pb:"Competed on quality (no fake reviews)",t:"A rival truck parks right next to you and undercuts your prices. You could post fake bad reviews about them online.",
   a:{l:"Post the fake reviews",now:s=>{s.rep+=5},later:{w:2,f:s=>{s.rep-=35;return"The reviews were traced back to you. Reputation −35."}}},
   b:{l:"Compete on quality instead",now:s=>{},later:{w:2,f:s=>{s.rep+=8;return"Customers noticed you stayed classy. Reputation +8."}}},
-  q:"\"The best revenge is not to be like your enemy.\" — Marcus Aurelius"},
+  q:"The best revenge is not to be like your enemy."},
  {n:"Hardest-working employee asked for a $40/week raise",pa:"Said no to the raise",pb:"Gave the raise",t:"Your teen employee asks for a raise of $40/week. They're your hardest worker.",
   a:{l:"Say no — keep costs down",now:s=>{},later:{w:2,f:s=>{s.speed-=0.15;return"Your best worker quit. You serve 15% fewer customers."}}},
   b:{l:"Give the raise",now:s=>{s.wage+=40},later:{w:2,f:s=>{s.speed+=0.1;return"Your crew is motivated. You serve 10% more customers."}}},
-  q:"\"We are made for cooperation, like feet, like hands.\" — Marcus Aurelius"},
+  q:"We are made for cooperation, like feet, like hands."},
  {n:"Storm wrecked the awning",pa:"Closed the truck for the week",pb:"Paid $200 to fix it and stayed open",t:"A big storm wrecks your awning. You can feel frustrated and close for the week, or spend $200 fixing it and keep going.",
   a:{l:"Close for the week",now:s=>{s.closed=true},later:null},
   b:{l:"Fix it and open ($200)",now:s=>{s.cash-=200},later:{w:1,f:s=>{s.rep+=5;return"Regulars admired that you never quit. Reputation +5."}}},
-  q:"\"The impediment to action advances action. What stands in the way becomes the way.\" — Marcus Aurelius"}
+  q:"The impediment to action advances action. What stands in the way becomes the way."}
 ];
 let s, pending, log;
 const best=()=>+localStorage.getItem("tycoonBest")||0;
@@ -215,8 +215,8 @@ function seasonFields(L){
   "Final reputation":`${L.rep} / 100`,
   "Personal best":money(L.best)+(L.newBest?" — NEW personal best! 🎉":"")
  };
- if(!L.choices.length)f["Stoic dilemmas"]="None reached this season";
- L.choices.forEach((c,i)=>{f[`Stoic dilemma ${i+1}`]=`Week ${c.week} — ${c.dilemma}. He chose: ${c.choice}.`;});
+ if(!L.choices.length)f["Think-it-through question"]="None reached this season";
+ L.choices.forEach((c,i)=>{f[`Think-it-through question ${i+1}`]=`Week ${c.week} — ${c.dilemma}. He chose: ${c.choice}.`;});
  return f;
 }
 function seasonReport(){return seasonFields(lastSeason);}
