@@ -839,36 +839,6 @@
               "finishedMeans": "You chose something and enjoyed it, or you chose to rest."
             }
           ]
-        },
-        "christian": {
-          "status": "ready",
-          "tasks": [
-            {
-              "id": "pf-estimate-vs-actual",
-              "version": 1,
-              "title": "Personal Finance: compare your estimate with the real cost",
-              "instruction": "If you have not done this yet, compare your estimate with your receipts.",
-              "steps": [
-                "Open your estimate and your receipts.",
-                "Fill in the real cost for each item and find each difference.",
-                "Answer the comparison questions in your own words."
-              ],
-              "finishedMeans": "Your estimate-versus-real-cost write-up is submitted and any math corrections are finished."
-            },
-            {
-              "id": "optional-pokagon-hike",
-              "version": 1,
-              "title": "Optional: Pokagon Trail 3 look-and-learn hike",
-              "instruction": "This task is optional. Take an easy trail walk and look for plants from your hike list. Look only: taste nothing unless Mom confirms the ID in person, and take only photos of mushrooms. Do not dig, and stay on the trail.",
-              "steps": [
-                "Tell Mom your route. Dress warm, wear orange, carry water and a charged phone.",
-                "Walk the trail and look for the plants on your hike list.",
-                "Take photos or jot a quick note for each one you find.",
-                "Tell Mom what you found."
-              ],
-              "finishedMeans": "You told Mom what you found and showed your photos or notes."
-            }
-          ]
         }
       }
     },

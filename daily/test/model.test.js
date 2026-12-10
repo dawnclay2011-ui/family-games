@@ -586,7 +586,6 @@ test("committed checklist copy stays free of private and unapproved topic text",
     }
     const christianDecember = [
       "2026-12-10",
-      "2026-12-12",
       "2026-12-13",
       "2026-12-14",
       "2026-12-15",
