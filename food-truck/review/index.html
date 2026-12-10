@@ -352,7 +352,7 @@ function shiftReport(){
    "Needed more than one try":String(L.results.filter(r=>r.ok && r.tries>1).length),
    "Time on shift":`${mins(L.activeSec)} of active time (started ${fmtTime(L.startedAt)}, finished ${fmtTime(L.finishedAt)})`,
    "Play":L.play>1?`Replay #${L.play}`:"First play",
-   "Mid-shift event (stoic moment)":"None on this review shift."
+   "Mid-shift event (Think-it-through question)":"None on this review shift."
   };
   DAY.tasks.forEach((t,i)=>{ const r=L.results[i];
     f[`Q${i+1} ${t.title}`]=`${r.tries===1?"✅ first try":"✅ try "+r.tries} — his answer${r.answers.length>1?"s":""}: ${r.answers.map(a=>'"'+a+'"').join(" then ")} • key: ${t.show}`; });
