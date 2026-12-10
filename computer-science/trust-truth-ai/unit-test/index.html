@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1115'/%3E%3C/svg%3E">
+<title>Unit test — Trust, Truth and AI</title>
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-storage-key="csTrustTruthAiTest">
+<header>
+ <div>
+  <h1>Computer Science — Trust, Truth and AI</h1>
+  <p class="tagline">Being sure is not the same as being right.</p>
+  <span class="muted">Unit test · Wed Jan 13, 2027 · 1:00–1:45 PM ET · tentative</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <nav class="unitnav" aria-label="Unit pages">
+  <a href="../">Syllabus</a>
+  <a href="../class-1/">Class 1</a>
+  <a href="../class-2/">Class 2</a>
+  <a href="../class-3/">Class 3</a>
+  <a href="../class-4/">Class 4</a>
+  <a href="../class-5/">Class 5</a>
+  <a href="../assignment/">Assignment</a>
+  <span aria-current="page">Unit test</span>
+ </nav>
+
+ <section class="panel">
+  <span class="tag">Unit test</span>
+  <h2 style="margin-top:8px">Unit test</h2>
+  <p>Wednesday, January 13, 2027, in the same block as Class 5. Answer in your own words. This page does not show answers, and it does not mark ideas right or wrong. Your teacher reads what you wrote.</p>
+  <p class="goal"><b>Learning objective:</b> Show how you would check a claim, a picture, a privacy risk, a schoolwork choice, and a harm to a real person.</p>
+  <p class="note"><b>Indiana standard area:</b> Impacts of Computing and Data and Analysis / privacy (Computing Foundations 4565.D5.1, 4565.D5.4, 4565.D5.5, and 4565.D4.5). English 9 research, argument, and evaluating claims (9-10.W.5, 9-10.W.1, and 9-10.RC.7).</p>
+  <p class="note"><b>Finished means:</b> a real answer to each of the 14 short questions, a choice of written-response prompt, and at least three sentences for that response.</p>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <ul class="check">
+   <li id="ckShort"><span class="mark" aria-hidden="true">○</span><div><b>Questions 1–14</b><div class="status"></div></div></li>
+   <li id="ckEssay"><span class="mark" aria-hidden="true">○</span><div><b>Question 15</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status"><b class="good">Test answers are in.</b><span id="doneWhen"></span></div>
+ </section>
+
+ <section class="panel">
+  <h2>Questions</h2>
+  <div id="qHost"></div>
+  <article class="card">
+   <h3>15. Short written response</h3>
+   <p>Choose one prompt. Write at least three sentences. End each sentence with a period.</p>
+   <label class="choice"><input type="radio" name="prompt" value="consent"> If no one would ever find out, would sharing a fake image of a real person still hurt them? Explain.</label>
+   <label class="choice"><input type="radio" name="prompt" value="school"> When does using an AI on schoolwork stop being help and become misuse? Use one example.</label>
+   <p class="hint" id="h-prompt"></p>
+   <label class="lbl" for="essay">Your response</label>
+   <textarea id="essay" class="tall" aria-describedby="h-essay"></textarea>
+   <p class="hint" id="h-essay"></p>
+  </article>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically. Print anytime. In the print dialog, choose Save as PDF if you want a file to hand in.</p>
+  <button type="button" id="printBtn">Print / save as PDF</button>
+  <button type="button" class="sec" id="clearBtn">Start this page over</button>
+  <p><a href="../">Syllabus</a> · <a href="../../../">Family Games</a></p>
+ </section>
+</main>
+<script src="../lesson.js"></script>
+<script>
+"use strict";
+var QUESTIONS = [
+ "Before you trust an answer from an AI, what would you check? Name the check.",
+ "Being sure is not the same as being right. Give an example of an answer that sounds sure and could still be wrong.",
+ "Scenario: An AI gives you a date for an event and sounds certain. What do you do before you put that date in a report?",
+ "Scenario: A post says a scientist proved something shocking and shows a chart with no source. Is the chart enough? What would you want to see?",
+ "What is source tracing? Answer in your own words.",
+ "Scenario: A video of a public person saying something outrageous is all over your feed today. What two checks would you run before you believe it?",
+ "What does “who benefits?” help you notice, and what does it not prove?",
+ "Scenario: You search an image and find the same picture from three years ago with a different caption. What does that do to the claim attached to it today?",
+ "Scenario: A privacy policy says an app collects your location and your contacts “to improve the app.” Why might the company want those two things?",
+ "Scenario: A call comes in. The voice sounds exactly like someone you trust. They want money sent right now and tell you not to call anyone else. What do you do before you trust the call?",
+ "Why is calling back on a number you already know stronger than trusting how a voice sounds?",
+ "Scenario: You ask an AI to write your paragraph, change three words, and turn it in with your name. Is that your work? Explain.",
+ "Scenario: You ask an AI for one worked example, close it, and do the assigned problems yourself. How is that different from the situation in question 12?",
+ "What has to be true before it is fair to use a real person’s face or voice in something they did not do?"
+];
+var qHost = document.getElementById("qHost");
+QUESTIONS.forEach(function(text, i){
+ var card = document.createElement("article");
+ card.className = "card";
+ card.innerHTML =
+  "<h3>" + (i + 1) + ".</h3><p></p>" +
+  "<label class='lbl' for='a" + i + "'>Your answer</label>" +
+  "<textarea id='a" + i + "' class='short' aria-describedby='h-a" + i + "'></textarea>" +
+  "<p class='hint' id='h-a" + i + "'></p>";
+ card.querySelector("p").textContent = text;
+ qHost.appendChild(card);
+});
+function promptLabel(value){
+ if (value === "consent") return "Consent: if no one would find out, would a fake image still hurt them?";
+ if (value === "school") return "Schoolwork: when help becomes misuse.";
+ return "";
+}
+TTA.start({
+ key: "csTrustTruthAiTest",
+ subject: "Unit test: Christian – Trust, Truth and AI",
+ game: "Computer Science: Trust, Truth and AI — Unit test",
+ clearConfirm: "Erase this unit test on this device?",
+ defaults: function(){
+  return {v:1, answers: QUESTIONS.map(function(){ return ""; }), prompt:"", essay:"", finishedAt:null};
+ },
+ write: function(state){
+  state.answers.forEach(function(text, i){ document.getElementById("a" + i).value = text; });
+  TTA.setRadio("prompt", state.prompt);
+  document.getElementById("essay").value = state.essay;
+ },
+ read: function(state){
+  state.answers = QUESTIONS.map(function(_, i){ return document.getElementById("a" + i).value; });
+  state.prompt = TTA.getRadio("prompt");
+  state.essay = document.getElementById("essay").value;
+ },
+ assess: function(state){
+  var missing = [];
+  state.answers.forEach(function(text, i){ if (!TTA.whyReal(text)) missing.push(String(i + 1)); });
+  var promptOk = state.prompt === "consent" || state.prompt === "school";
+  var essayOk = promptOk && TTA.sentences(state.essay) >= 3;
+  return {
+   complete: missing.length === 0 && essayOk,
+   items: [
+    {id:"ckShort", ok: missing.length === 0, text: missing.length === 0 ? "All 14 answers are in." : ("Still needed: " + missing.join(", ") + ".")},
+    {id:"ckEssay", ok: essayOk, text: essayOk ? "The written response is in." : "Choose a prompt and write at least three sentences."}
+   ]
+  };
+ },
+ paint: function(state){
+  state.answers.forEach(function(text, i){
+   TTA.paintText("a" + i, "h-a" + i, TTA.whyReal(text), "Answer in your own words.", "Write a real answer, not a word or two.");
+  });
+  var promptOk = state.prompt === "consent" || state.prompt === "school";
+  TTA.setHint("h-prompt", promptOk ? promptLabel(state.prompt) : "Choose one prompt.", promptOk ? "good" : "");
+  var count = TTA.sentences(state.essay);
+  var essayOk = count >= 3;
+  TTA.paintText("essay", "h-essay", essayOk, "At least three sentences. A sentence ends with a period. You have " + count + " so far.", "You have " + count + " sentence" + (count === 1 ? "" : "s") + ". Three are needed, and each one ends with a period.");
+ },
+ report: function(state){
+  var fields = {"Report type": "Trust, Truth and AI unit test"};
+  state.answers.forEach(function(text, i){
+   fields["Question " + (i + 1) + " (his words, verbatim)"] = QUESTIONS[i] + "\nAnswer: " + text;
+  });
+  fields["Question 15 prompt"] = promptLabel(state.prompt);
+  fields["Question 15 (his words, verbatim)"] = state.essay;
+  return fields;
+ }
+});
+</script>
+</body>
+</html>

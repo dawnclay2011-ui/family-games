@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1115'/%3E%3C/svg%3E">
+<title>Assignment — Trust, Truth and AI</title>
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-storage-key="csTrustTruthAiAssignment">
+<header>
+ <div>
+  <h1>Computer Science — Trust, Truth and AI</h1>
+  <p class="tagline">Being sure is not the same as being right.</p>
+  <span class="muted">Assignment · due Wed Jan 13, 2027 · tentative</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <nav class="unitnav" aria-label="Unit pages">
+  <a href="../">Syllabus</a>
+  <a href="../class-1/">Class 1</a>
+  <a href="../class-2/">Class 2</a>
+  <a href="../class-3/">Class 3</a>
+  <a href="../class-4/">Class 4</a>
+  <a href="../class-5/">Class 5</a>
+  <span aria-current="page">Assignment</span>
+  <a href="../unit-test/">Unit test</a>
+ </nav>
+
+ <section class="panel">
+  <span class="tag">Assignment</span>
+  <h2 style="margin-top:8px">Verification report and AI-use policy</h2>
+  <p>Due at the end of the unit, Wednesday, January 13, 2027. All of the writing is yours. An AI does not write this report or these rules. If you used an AI in a way your policy allows, say so in the report, and still write the sentences yourself.</p>
+  <p class="goal"><b>Learning objective:</b> Write a one-to-two-page verification report on one viral claim, with your own reasoning and sources, and a personal AI-use policy of five to eight rules, each with a reason.</p>
+  <p class="note"><b>Indiana standard area:</b> English 9 argument writing and research (9-10.W.1, 9-10.W.5). Impacts of Computing — evaluate generative AI for accuracy (Computing Foundations 4565.D5.5).</p>
+  <p class="note"><b>Finished means:</b> a report of at least 250 words in your own writing (about one page; two pages is about 600 words), with the claim, where you saw it, what you checked, your verdict, and at least two sources (title and link), plus 5 to 8 rules each with a reason, and your typed name and the date.</p>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <ul class="check">
+   <li id="ckReport"><span class="mark" aria-hidden="true">○</span><div><b>Verification report</b><div class="status"></div></div></li>
+   <li id="ckSources"><span class="mark" aria-hidden="true">○</span><div><b>Sources</b><div class="status"></div></div></li>
+   <li id="ckPolicy"><span class="mark" aria-hidden="true">○</span><div><b>AI-use policy</b><div class="status"></div></div></li>
+   <li id="ckSign"><span class="mark" aria-hidden="true">○</span><div><b>Typed name and date</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status"><b class="good">Assignment evidence is in.</b><span id="doneWhen"></span></div>
+ </section>
+
+ <section class="panel">
+  <h2>Part 1 — Verification report</h2>
+  <p>Pick one viral claim. Check it the way Class 2 taught: source tracing, and reverse image search or “who benefits?” when they fit. One to two pages means about 250 to 600 words across these boxes. Longer is fine if it is still yours.</p>
+  <label class="lbl" for="claim">The claim</label>
+  <textarea id="claim" class="short" aria-describedby="h-claim"></textarea>
+  <p class="hint" id="h-claim"></p>
+  <label class="lbl" for="where">Where I saw it</label>
+  <textarea id="where" class="short" aria-describedby="h-where"></textarea>
+  <p class="hint" id="h-where"></p>
+  <label class="lbl" for="checks">What I checked</label>
+  <textarea id="checks" aria-describedby="h-checks"></textarea>
+  <p class="hint" id="h-checks"></p>
+  <label class="lbl" for="verdict">Verdict</label>
+  <textarea id="verdict" class="short" aria-describedby="h-verdict"></textarea>
+  <p class="hint" id="h-verdict"></p>
+  <label class="lbl" for="reasoning">My reasoning</label>
+  <textarea id="reasoning" class="tall" aria-describedby="h-reasoning"></textarea>
+  <p class="hint" id="h-reasoning"></p>
+  <p class="hint" id="wordCount"></p>
+  <h3>Sources</h3>
+  <p class="hint">At least two. Each one needs the title and the link you opened. A third source is optional. You opened them. Listing a link you did not open is not a source.</p>
+  <div id="sourceHost"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Part 2 — Personal AI-use policy</h2>
+  <p>Five to eight rules. Each rule needs a reason. These are your rules for schoolwork and for how you treat people. Rules 6, 7, and 8 are optional. You can start from your Class 4 draft, but type the finished rules here.</p>
+  <div id="ruleHost"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Signature</h2>
+  <p>Typing your name is your statement that the writing above is yours.</p>
+  <div class="pair">
+   <div>
+    <label class="lbl" for="signature">Typed name</label>
+    <input id="signature" type="text" autocomplete="name" aria-describedby="h-signature">
+    <p class="hint" id="h-signature"></p>
+   </div>
+   <div>
+    <label class="lbl" for="signDate">Date</label>
+    <input id="signDate" type="text" autocomplete="off" aria-describedby="h-signDate">
+    <p class="hint" id="h-signDate"></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically. Print anytime. In the print dialog, choose Save as PDF if you want a file to hand in.</p>
+  <button type="button" id="printBtn">Print / save as PDF</button>
+  <button type="button" class="sec" id="clearBtn">Start this page over</button>
+  <p><a href="../">Syllabus</a> · <a href="../../../">Family Games</a></p>
+ </section>
+</main>
+<script src="../lesson.js"></script>
+<script>
+"use strict";
+var sourceHost = document.getElementById("sourceHost");
+for (var s = 0; s < 3; s++){
+ var sourceCard = document.createElement("article");
+ sourceCard.className = "card";
+ sourceCard.innerHTML =
+  "<h3>Source " + (s + 1) + (s === 2 ? " (optional)" : "") + "</h3><div class='pair'>" +
+  "<div><label class='lbl' for='st" + s + "'>Title</label><input id='st" + s + "' type='text' autocomplete='off' aria-describedby='h-st" + s + "'><p class='hint' id='h-st" + s + "'></p></div>" +
+  "<div><label class='lbl' for='sl" + s + "'>Link</label><input id='sl" + s + "' type='text' autocomplete='off' inputmode='url' spellcheck='false' aria-describedby='h-sl" + s + "'><p class='hint' id='h-sl" + s + "'></p></div></div>";
+ sourceHost.appendChild(sourceCard);
+}
+var ruleHost = document.getElementById("ruleHost");
+for (var r = 0; r < 8; r++){
+ var ruleCard = document.createElement("article");
+ ruleCard.className = "card";
+ ruleCard.innerHTML =
+  "<h3>Rule " + (r + 1) + (r >= 5 ? " (optional)" : "") + "</h3>" +
+  "<label class='lbl' for='ar" + r + "'>Rule</label><textarea id='ar" + r + "' class='short' aria-describedby='h-ar" + r + "'></textarea><p class='hint' id='h-ar" + r + "'></p>" +
+  "<label class='lbl' for='aw" + r + "'>Reason</label><textarea id='aw" + r + "' class='short' aria-describedby='h-aw" + r + "'></textarea><p class='hint' id='h-aw" + r + "'></p>";
+ ruleHost.appendChild(ruleCard);
+}
+function blankSource(){ return {title:"", link:""}; }
+function blankRule(){ return {rule:"", reason:""}; }
+function titleOk(s){
+ var t = String(s || "").trim();
+ return t.length >= 3 && /[A-Za-z]/.test(t);
+}
+function sourceState(item){
+ var title = String(item.title || "").trim();
+ var link = String(item.link || "").trim();
+ if (!title && !link) return "empty";
+ if (titleOk(title) && TTA.linkOk(link)) return "full";
+ return "partial";
+}
+function ruleState(item){
+ var rule = String(item.rule || "").trim();
+ var reason = String(item.reason || "").trim();
+ if (!rule && !reason) return "empty";
+ if (TTA.whyReal(rule) && TTA.whyReal(reason)) return "full";
+ return "partial";
+}
+function reportWords(state){
+ return TTA.words([state.claim, state.where, state.checks, state.verdict, state.reasoning].join(" "));
+}
+TTA.start({
+ key: "csTrustTruthAiAssignment",
+ subject: "Assignment: Christian – Trust, Truth and AI",
+ game: "Computer Science: Trust, Truth and AI — Assignment",
+ clearConfirm: "Erase this assignment on this device?",
+ defaults: function(){
+  var sources = [], rules = [];
+  for (var i = 0; i < 3; i++) sources.push(blankSource());
+  for (var j = 0; j < 8; j++) rules.push(blankRule());
+  return {v:1, claim:"", where:"", checks:"", verdict:"", reasoning:"", sources:sources, rules:rules, signature:"", signDate:"", finishedAt:null};
+ },
+ write: function(state){
+  ["claim","where","checks","verdict","reasoning","signature","signDate"].forEach(function(id){
+   document.getElementById(id).value = state[id];
+  });
+  state.sources.forEach(function(item, i){
+   document.getElementById("st" + i).value = item.title;
+   document.getElementById("sl" + i).value = item.link;
+  });
+  state.rules.forEach(function(item, i){
+   document.getElementById("ar" + i).value = item.rule;
+   document.getElementById("aw" + i).value = item.reason;
+  });
+ },
+ read: function(state){
+  ["claim","where","checks","verdict","reasoning","signature","signDate"].forEach(function(id){
+   state[id] = document.getElementById(id).value;
+  });
+  state.sources = [0,1,2].map(function(i){
+   return {title: document.getElementById("st" + i).value, link: document.getElementById("sl" + i).value};
+  });
+  state.rules = [0,1,2,3,4,5,6,7].map(function(i){
+   return {rule: document.getElementById("ar" + i).value, reason: document.getElementById("aw" + i).value};
+  });
+ },
+ assess: function(state){
+  var count = reportWords(state);
+  var parts = TTA.whyReal(state.claim) && TTA.whyReal(state.where) && TTA.evidenced(state.checks) && TTA.evidenced(state.verdict) && TTA.evidenced(state.reasoning);
+  var reportOk = parts && count >= 250;
+  var sources = TTA.slotStatus(state.sources, sourceState);
+  var sourceOk = sources.full >= 2 && sources.partialAt < 0;
+  var rules = TTA.slotStatus(state.rules, ruleState);
+  var policyOk = rules.full >= 5 && rules.full <= 8 && rules.partialAt < 0;
+  var signOk = TTA.nameOk(state.signature) && TTA.dateOk(state.signDate);
+  return {
+   complete: reportOk && sourceOk && policyOk && signOk,
+   items: [
+    {id:"ckReport", ok:reportOk, text: reportOk ? (count + " words are in.") : ("Report is at " + count + " words. It needs the claim, the check, the verdict, the reasoning, and at least 250 words.")},
+    {id:"ckSources", ok:sourceOk, text: sourceOk ? (sources.full + " sources are in.") : (sources.partialAt >= 0 ? ("Finish source " + (sources.partialAt + 1) + " or clear it.") : (sources.full + " of 2 sources are in."))},
+    {id:"ckPolicy", ok:policyOk, text: policyOk ? (rules.full + " rules with reasons are in.") : (rules.partialAt >= 0 ? ("Finish rule " + (rules.partialAt + 1) + " or clear both boxes.") : (rules.full + " of 5 rules are in."))},
+    {id:"ckSign", ok:signOk, text: signOk ? "Name and date are in." : "Type your name and the date."}
+   ]
+  };
+ },
+ paint: function(state){
+  var count = reportWords(state);
+  var guide = count < 250
+   ? "About 250 to 600 words is one to two pages. You are at " + count + " words."
+   : count <= 600
+    ? "You are at " + count + " words, inside one to two pages."
+    : "You are at " + count + " words, past two pages. That is fine if it is still your writing.";
+  document.getElementById("wordCount").textContent = guide;
+  TTA.paintText("claim", "h-claim", TTA.whyReal(state.claim), "The claim, in your words.", "Write the claim.");
+  TTA.paintText("where", "h-where", TTA.whyReal(state.where), "Where you saw it.", "Say where.");
+  TTA.paintText("checks", "h-checks", TTA.evidenced(state.checks), "What you checked, and what you found.", "Add what the check showed.");
+  TTA.paintText("verdict", "h-verdict", TTA.evidenced(state.verdict), "Real, false, or partly true, with the reason in the sentence.", "Add the reason.");
+  TTA.paintText("reasoning", "h-reasoning", TTA.evidenced(state.reasoning), "Your reasoning. This is the long part. All of it is yours.", "Write the reasoning in your own sentences.");
+  state.sources.forEach(function(item, i){
+   var res = sourceState(item);
+   var optional = i === 2;
+   if (res === "empty" && optional){
+    TTA.paintText("st" + i, "h-st" + i, false, "Optional.", "");
+    TTA.paintText("sl" + i, "h-sl" + i, false, "Optional.", "");
+    return;
+   }
+   TTA.paintText("st" + i, "h-st" + i, titleOk(item.title), "Title of a source you opened.", "Write a title someone could find.");
+   var linkNode = document.getElementById("sl" + i);
+   if (TTA.linkOk(item.link)){ TTA.setHint("h-sl" + i, "Link is in.", "good"); TTA.mark(linkNode, "ok"); }
+   else if (!String(item.link || "").trim()){ TTA.setHint("h-sl" + i, "The https link you opened.", ""); TTA.mark(linkNode, ""); }
+   else { TTA.setHint("h-sl" + i, "Use a full https link.", "bad"); TTA.mark(linkNode, "bad"); }
+  });
+  state.rules.forEach(function(item, i){
+   var res = ruleState(item);
+   if (res === "empty" && i >= 5){
+    TTA.paintText("ar" + i, "h-ar" + i, false, "Optional. Five rules meet the assignment.", "");
+    TTA.paintText("aw" + i, "h-aw" + i, false, "Optional.", "");
+    return;
+   }
+   TTA.paintText("ar" + i, "h-ar" + i, res === "full", "Write the rule.", "Write the rule and the reason, or clear both.");
+   TTA.paintText("aw" + i, "h-aw" + i, res === "full", "Why this rule.", "Add the reason, or clear both.");
+  });
+  var nameNode = document.getElementById("signature");
+  if (TTA.nameOk(state.signature)){ TTA.setHint("h-signature", "In.", "good"); TTA.mark(nameNode, "ok"); }
+  else if (!String(state.signature || "").trim()){ TTA.setHint("h-signature", "Type your name.", ""); TTA.mark(nameNode, ""); }
+  else { TTA.setHint("h-signature", "Type your name, not a link.", "bad"); TTA.mark(nameNode, "bad"); }
+  TTA.paintText("signDate", "h-signDate", TTA.dateOk(state.signDate), "Example: Jan 13, 2027.", "Include a day and a month, or a numeric date.");
+ },
+ report: function(state){
+  var fields = {
+   "Report type": "Trust, Truth and AI assignment",
+   "Word count of the report": String(reportWords(state)),
+   "Claim (his words, verbatim)": state.claim,
+   "Where he saw it (his words, verbatim)": state.where,
+   "What he checked (his words, verbatim)": state.checks,
+   "Verdict (his words, verbatim)": state.verdict,
+   "Reasoning (his words, verbatim)": state.reasoning
+  };
+  state.sources.forEach(function(item, i){
+   if (sourceState(item) === "empty") return;
+   fields["Source " + (i + 1)] = item.title + "\n" + item.link;
+  });
+  state.rules.forEach(function(item, i){
+   if (ruleState(item) === "empty") return;
+   fields["Rule " + (i + 1) + " (his words, verbatim)"] = item.rule + "\nReason: " + item.reason;
+  });
+  fields["Typed name"] = state.signature;
+  fields["Date signed"] = state.signDate;
+  return fields;
+ }
+});
+</script>
+</body>
+</html>
