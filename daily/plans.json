@@ -790,41 +790,6 @@
               ]
             }
           ]
-        },
-        "christian": {
-          "status": "ready",
-          "tasks": [
-            {
-              "id": "pf-gingerbread-estimate",
-              "version": 1,
-              "title": "Personal Finance: Gingerbread festival cost estimate",
-              "instruction": "Before the outing, estimate what it will cost from posted prices.",
-              "steps": [
-                "Open the festival page and write down each posted price and where you found it.",
-                "Look up posted prices for parking and food. If a price is not posted, write not posted and make a labeled guess.",
-                "Fill in the quantity and your estimate for each item and add them up.",
-                "Turn in your written estimate before you go."
-              ],
-              "finishedMeans": "Your written estimate from posted prices is turned in.",
-              "materials": [
-                {
-                  "label": "Festival of Gingerbread page",
-                  "href": "https://fwhistorycenter.org/event-sched/festival-of-gingerbread/"
-                }
-              ]
-            },
-            {
-              "id": "pf-gingerbread-receipts",
-              "version": 1,
-              "title": "Keep your receipts from the festival outing",
-              "instruction": "At the outing, keep every receipt or take a photo of it.",
-              "steps": [
-                "Keep each receipt, or photograph it.",
-                "Put them where you can find them after the outing."
-              ],
-              "finishedMeans": "You have every receipt from the outing saved, on paper or as photos."
-            }
-          ]
         }
       }
     },
