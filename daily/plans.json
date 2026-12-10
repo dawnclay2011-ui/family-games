@@ -904,7 +904,7 @@
               "id": "case-15",
               "version": 1,
               "title": "Today's case: Daily Case #15: Premiere Night",
-              "instruction": "Open Daily Case #15: Premiere Night and work through today's case. This is the last case in the set.",
+              "instruction": "Open Daily Case #15: Premiere Night and work through today's case. This is the last case in the set. It is flexible: it can be done later in the day or in the car.",
               "steps": [
                 "Open Daily Case #15: Premiere Night.",
                 "Follow the case from the start.",
@@ -917,6 +917,18 @@
                   "href": "https://dawnclay2011-ui.github.io/family-games/case-files/day15/"
                 }
               ]
+            },
+            {
+              "id": "library-print-tic-tac",
+              "version": 1,
+              "title": "Tentative: Library — print your Tic Tac shooter (after laptops)",
+              "instruction": "This task is tentative. It depends on laptop shopping time and Mom's schedule. After laptop shopping, go to the library with Mom and print your Tic Tac shooter.",
+              "steps": [
+                "Go to the library with Mom after laptop shopping.",
+                "Print the Tic Tac shooter parts.",
+                "Bring all the printed parts home in a bag."
+              ],
+              "finishedMeans": "All parts are printed and bagged."
             }
           ]
         },
@@ -975,46 +987,35 @@
               "finishedMeans": "Your one sentence is written by hand on paper."
             },
             {
-              "id": "spelling-detective",
+              "id": "build-tic-tac-shooter",
               "version": 1,
-              "title": "Spelling detective: your practice words",
-              "instruction": "Be a spelling detective with your own practice words. Look at each word, cover it, and write it from memory.",
+              "title": "Tentative: Build your Tic Tac shooter",
+              "instruction": "This task is tentative. Build your Tic Tac shooter using the build-box card from your binder.",
               "steps": [
-                "Get your practice words: Thanksgiving, harvest, dough, yeast, forest, camera, scene, history.",
-                "Look at one word, then cover it.",
-                "Write the word from memory.",
-                "Check it against the list. If a letter is different, look again and write it once more."
+                "Lay out all the parts.",
+                "Follow the build-box card from your binder.",
+                "Do the predict-then-test.",
+                "Finish the checklist on the card."
               ],
-              "finishedMeans": "You have practiced your practice words by writing each one from memory."
+              "finishedMeans": "The Tic Tac shooter is built, the predict-then-test is done, and the checklist on the build-box card is finished."
             },
             {
-              "id": "word-puzzles-pack-3",
+              "id": "plan-b-if-not-printed",
               "version": 1,
-              "title": "Word Puzzles Pack 3: Tuesday half (puzzles 29-34)",
-              "instruction": "Open Word Puzzles Pack 3 and do the Tuesday half, puzzles 29-34. Say what you see out loud. Hints are free.",
+              "title": "Plan B (only if the shooter didn't get printed)",
+              "instruction": "This task is tentative. Only do it if the shooter didn't get printed. Do spelling detective, the Pack 3 Tuesday puzzles, and 20 minutes of reading.",
               "steps": [
-                "Open Word Puzzles Pack 3.",
-                "Do the Tuesday half, puzzles 29 through 34.",
-                "Tap Show a hint if you want one, then tap Show the answer to check."
+                "Do spelling detective: look at each practice word, cover it, and write it from memory. The words are Thanksgiving, harvest, dough, yeast, forest, camera, scene, history.",
+                "Open Word Puzzles Pack 3 and do the Tuesday puzzles, 29 through 34.",
+                "Read a book of your choice for 20 minutes."
               ],
-              "finishedMeans": "You have tried puzzles 29-34 in the Tuesday half of Word Puzzles Pack 3.",
+              "finishedMeans": "You did spelling detective, the Tuesday puzzles, and 20 minutes of reading, or the shooter was printed so this plan was not needed.",
               "materials": [
                 {
                   "label": "Word Puzzles Pack 3: Tuesday half",
                   "href": "https://dawnclay2011-ui.github.io/family-games/puzzles/pack3/#tuesday"
                 }
               ]
-            },
-            {
-              "id": "reading-choice",
-              "version": 1,
-              "title": "Reading: 20 minutes, your choice",
-              "instruction": "Read a book of your choice for 20 minutes.",
-              "steps": [
-                "Pick a book you want to read.",
-                "Read for 20 minutes."
-              ],
-              "finishedMeans": "You have read a book of your choice for 20 minutes."
             },
             {
               "id": "look-walk",
@@ -1138,16 +1139,58 @@
               "finishedMeans": "Your one sentence is written by hand on paper."
             },
             {
-              "id": "finish-open",
+              "id": "spelling-detective",
               "version": 1,
-              "title": "Finish anything still open from the week",
-              "instruction": "Look back at this week's checklist. Pick anything still open and finish it. Then check off what you finished.",
+              "title": "Tentative: Spelling detective: your practice words",
+              "instruction": "Be a spelling detective with your own practice words. Look at each word, cover it, and write it from memory.",
               "steps": [
-                "Use the date picker to look back at this week's days.",
-                "Pick anything still open. It is your pick.",
-                "Finish it, then check it off."
+                "Get your practice words: Thanksgiving, harvest, dough, yeast, forest, camera, scene, history.",
+                "Look at one word, then cover it.",
+                "Write the word from memory.",
+                "Check it against the list. If a letter is different, look again and write it once more."
               ],
-              "finishedMeans": "You looked back at the week and finished what you picked, or nothing was left open."
+              "finishedMeans": "You have practiced your practice words by writing each one from memory."
+            },
+            {
+              "id": "word-puzzles-pack-3",
+              "version": 1,
+              "title": "Tentative: Word Puzzles Pack 3: Tuesday half (puzzles 29-34)",
+              "instruction": "Open Word Puzzles Pack 3 and do the Tuesday half, puzzles 29-34. Say what you see out loud. Hints are free.",
+              "steps": [
+                "Open Word Puzzles Pack 3.",
+                "Do the Tuesday half, puzzles 29 through 34.",
+                "Tap Show a hint if you want one, then tap Show the answer to check."
+              ],
+              "finishedMeans": "You have tried puzzles 29-34 in the Tuesday half of Word Puzzles Pack 3.",
+              "materials": [
+                {
+                  "label": "Word Puzzles Pack 3: Tuesday half",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/puzzles/pack3/#tuesday"
+                }
+              ]
+            },
+            {
+              "id": "reading-choice",
+              "version": 1,
+              "title": "Tentative: Reading: 20 minutes, your choice",
+              "instruction": "Read a book of your choice for 20 minutes.",
+              "steps": [
+                "Pick a book you want to read.",
+                "Read for 20 minutes."
+              ],
+              "finishedMeans": "You have read a book of your choice for 20 minutes."
+            },
+            {
+              "id": "finish-open",
+              "version": 2,
+              "title": "Finish any open work and check off your own checklist",
+              "instruction": "This task is tentative. Finish any open work, then check off your own checklist.",
+              "steps": [
+                "Look at your checklist for anything still open.",
+                "Finish that open work.",
+                "Check off your own checklist."
+              ],
+              "finishedMeans": "Any open work is finished, and you checked off your own checklist."
             },
             {
               "id": "show-and-tell-prep",
