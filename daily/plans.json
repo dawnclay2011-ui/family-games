@@ -626,13 +626,14 @@
               "id": "handwriting",
               "version": 1,
               "title": "Handwriting: 5 minutes",
-              "instruction": "Copy one sentence in print, then write today's cursive letter.",
+              "instruction": "Copy one sentence in print, then trace the gray cursive word and write it two more times. A real shopping list you write counts as today's handwriting.",
               "steps": [
                 "Get paper and a pencil.",
-                "Copy this sentence in print: The camera caught a harvest scene.",
-                "Write today's cursive letter: c. Write it three times."
+                "Copy this sentence in print: The woods are quiet today.",
+                "Trace the gray cursive word woods, then write it two more times.",
+                "A real shopping list you write by hand counts as today's handwriting."
               ],
-              "finishedMeans": "The sentence is copied in print, and the cursive letter c is written."
+              "finishedMeans": "The sentence is copied in print, and the gray cursive word woods is traced and written two more times, or a real shopping list is written by hand."
             },
             {
               "id": "detectives-report",
@@ -747,13 +748,14 @@
               "id": "handwriting",
               "version": 1,
               "title": "Handwriting: 5 minutes",
-              "instruction": "Copy one sentence in print, then write today's cursive letter.",
+              "instruction": "Copy one sentence in print, then trace the gray cursive word and write it two more times. A real shopping list you write counts as today's handwriting.",
               "steps": [
                 "Get paper and a pencil.",
-                "Copy this sentence in print: Officer Cam found a clue in the woods.",
-                "Write today's cursive letter: o. Write it three times."
+                "Copy this sentence in print: Officer Cam found a clue.",
+                "Trace the gray cursive word clue, then write it two more times.",
+                "A real shopping list you write by hand counts as today's handwriting."
               ],
-              "finishedMeans": "The sentence is copied in print, and the cursive letter o is written."
+              "finishedMeans": "The sentence is copied in print, and the gray cursive word clue is traced and written two more times, or a real shopping list is written by hand."
             },
             {
               "id": "detectives-report",
@@ -838,13 +840,14 @@
               "id": "handwriting",
               "version": 1,
               "title": "Handwriting: 5 minutes",
-              "instruction": "Copy one sentence in print, then write today's cursive word. Saturday is optional, so do this only if you want to.",
+              "instruction": "Copy one sentence in print, then trace the gray cursive word and write it two more times. A real shopping list you write counts as today's handwriting. Saturday is optional, so do this only if you want to.",
               "steps": [
                 "Get paper and a pencil.",
-                "Copy this sentence in print: The dough and yeast make the bread rise.",
-                "Write today's cursive word: scene. Write it twice."
+                "Copy this sentence in print: I like to cook pizza.",
+                "Trace the gray cursive word cook, then write it two more times.",
+                "A real shopping list you write by hand counts as today's handwriting."
               ],
-              "finishedMeans": "The sentence is copied in print, and the cursive word scene is written."
+              "finishedMeans": "The sentence is copied in print, and the gray cursive word cook is traced and written two more times, or a real shopping list is written by hand."
             },
             {
               "id": "detectives-report",
@@ -940,13 +943,14 @@
               "id": "handwriting",
               "version": 1,
               "title": "Handwriting: 5 minutes",
-              "instruction": "Copy one sentence in print, then write today's cursive word.",
+              "instruction": "Copy one sentence in print, then trace the gray cursive word and write it two more times. A real shopping list you write counts as today's handwriting.",
               "steps": [
                 "Get paper and a pencil.",
-                "Copy this sentence in print: The forest path had a footprint in the mud.",
-                "Write today's cursive word: forest. Write it twice."
+                "Copy this sentence in print: My paper plane flew far.",
+                "Trace the gray cursive word plane, then write it two more times.",
+                "A real shopping list you write by hand counts as today's handwriting."
               ],
-              "finishedMeans": "The sentence is copied in print, and the cursive word forest is written."
+              "finishedMeans": "The sentence is copied in print, and the gray cursive word plane is traced and written two more times, or a real shopping list is written by hand."
             },
             {
               "id": "detectives-report",
@@ -1026,13 +1030,14 @@
               "id": "handwriting",
               "version": 1,
               "title": "Handwriting: 5 minutes",
-              "instruction": "Copy one sentence in print, then write today's cursive word.",
+              "instruction": "Copy one sentence in print, then trace the gray cursive word and write it two more times. A real shopping list you write counts as today's handwriting.",
               "steps": [
                 "Get paper and a pencil.",
-                "Copy this sentence in print: The detective checked the camera for clues.",
-                "Write today's cursive word: camera. Write it twice."
+                "Copy this sentence in print: The camera is ready for my shot.",
+                "Trace the gray cursive word shot, then write it two more times.",
+                "A real shopping list you write by hand counts as today's handwriting."
               ],
-              "finishedMeans": "The sentence is copied in print, and the cursive word camera is written."
+              "finishedMeans": "The sentence is copied in print, and the gray cursive word shot is traced and written two more times, or a real shopping list is written by hand."
             },
             {
               "id": "detectives-report",
@@ -1188,13 +1193,14 @@
               "id": "handwriting",
               "version": 1,
               "title": "Handwriting: 5 minutes",
-              "instruction": "Copy one sentence in print, then write today's cursive word.",
+              "instruction": "Copy one sentence in print, then trace the gray cursive word and write it two more times. A real shopping list you write counts as today's handwriting.",
               "steps": [
                 "Get paper and a pencil.",
-                "Copy this sentence in print: I solved the case with one good clue.",
-                "Write today's cursive word: harvest. Write it twice."
+                "Copy this sentence in print: I solved the case this week.",
+                "Trace the gray cursive word case, then write it two more times.",
+                "A real shopping list you write by hand counts as today's handwriting."
               ],
-              "finishedMeans": "The sentence is copied in print, and the cursive word harvest is written."
+              "finishedMeans": "The sentence is copied in print, and the gray cursive word case is traced and written two more times, or a real shopping list is written by hand."
             },
             {
               "id": "detectives-report",
