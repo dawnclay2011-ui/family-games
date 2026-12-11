@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c3557">
+<link rel="icon" href="data:,">
+<title>Algebra I Mid-Year Check-In</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --navy: #1c3557;
+    --paper: #fffdf8;
+    --desk: #e6e0d4;
+    --rule: #d5cec0;
+    --muted: #5c564c;
+    --miss: #8e1b2c;
+    --miss-bg: #fff4f4;
+    --stretch: #6e4a28;
+    --ok: #1f6b45;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--desk);
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", serif;
+    line-height: 1.45;
+  }
+  header.mast {
+    background: var(--navy);
+    color: #f7f4ee;
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+  .sheet {
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+  .kicker {
+    margin: 0;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  header.mast h1 {
+    margin: 0.2rem 0 0;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.92rem;
+  }
+  .meta b { font-weight: 650; }
+  .preview-badge {
+    display: inline-block;
+    margin: 0.85rem 0 0;
+    background: #6d28a8;
+    color: #fff;
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  main.sheet { padding: 1.25rem 1rem 3rem; }
+  .card, .section, .submitbar, .confirmation {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1rem 1.1rem;
+    margin: 0 0 0.9rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.35rem 0.75rem;
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.95rem;
+  }
+  .facts dt { margin: 0; color: var(--muted); font-weight: 650; }
+  .facts dd { margin: 0; }
+  #intro { margin: 0; font-size: 1.05rem; }
+  .credit {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .band {
+    margin: 1.15rem 0 0.45rem;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .band.stretch-band { color: var(--stretch); }
+  .section h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+  #stretch .section h2 { color: var(--stretch); }
+  .std, .optnote {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .problem { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .problem:first-of-type { border-top: 0; padding-top: 0.35rem; }
+  .ph { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+  .qnum { font-weight: 750; font-size: 1.05rem; }
+  .ias {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .prompt { margin: 0.45rem 0 0.15rem; font-size: 1.05rem; }
+  .prompt p { margin: 0.35rem 0; }
+  .eq {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+    font-size: 1.12rem;
+    margin: 0.45rem 0;
+  }
+  ol.work { margin: 0.4rem 0 0.5rem; padding-left: 1.3rem; }
+  ol.work li { margin: 0.2rem 0; }
+  sup { font-size: 0.72em; line-height: 0; }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 0.2rem;
+    font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.2;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 0.4rem 0.08rem; }
+  .frac .den { padding: 0.08rem 0.4rem 0; }
+  .field { margin-top: 0.75rem; }
+  label {
+    display: block;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 650;
+    font-size: 0.95rem;
+    margin-bottom: 0.28rem;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #b7b0a2;
+    border-radius: 2px;
+    padding: 0.55rem 0.65rem;
+  }
+  textarea { min-height: 6.5rem; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+  input.missing, textarea.missing {
+    border-color: var(--miss);
+    background: var(--miss-bg);
+    box-shadow: inset 3px 0 0 var(--miss);
+  }
+  input:disabled, textarea:disabled {
+    color: var(--ink);
+    background: #f3f0e8;
+    opacity: 1;
+  }
+  .alert {
+    margin: 0 0 0.75rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--miss);
+    background: var(--miss-bg);
+    color: var(--miss);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 650;
+  }
+  .alert.notice {
+    border-color: var(--navy);
+    background: #f4f7fb;
+    color: var(--navy);
+  }
+  button {
+    font: 650 1rem/1.2 "Segoe UI", system-ui, sans-serif;
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 2px;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+  }
+  button.alt, button.small {
+    background: #efeae0;
+    color: var(--ink);
+    border: 1px solid #b7b0a2;
+  }
+  button.small { font-size: 0.88rem; padding: 0.45rem 0.7rem; }
+  button:disabled { cursor: default; opacity: 0.7; }
+  .fine, .save-note {
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .confirmation h2 { margin: 0 0 0.35rem; color: var(--ok); font-size: 1.45rem; }
+  .confirmation p { margin: 0.35rem 0; }
+  .bkp, .backup-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.75rem; }
+  .rstat { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 650; }
+  .rstat.bad { color: var(--miss); }
+  .rstat.good { color: var(--ok); }
+  a { color: var(--navy); }
+  @media (max-width: 640px) {
+    header.mast h1 { font-size: 1.55rem; }
+    .facts { grid-template-columns: 1fr; gap: 0.1rem; }
+    .facts dt { margin-top: 0.45rem; }
+    .facts div:first-child dt { margin-top: 0; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.mast { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 0 0 0.6rem; }
+    .preview-badge, .noprint, .submitbar, .backup-actions, .bkp { display: none !important; }
+    main.sheet { padding: 0.5rem 0 0; max-width: none; }
+    .card, .section, .confirmation { border: 0; padding: 0 0 0.5rem; break-inside: auto; }
+    .section { break-before: page; }
+    .section:first-of-type { break-before: auto; }
+    .problem { break-inside: avoid; }
+    input[type="text"], textarea {
+      border: 1px solid #000;
+      background: #fff;
+      color: #000;
+    }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="sheet">
+    <p class="kicker">Algebra I · IDOE 2520</p>
+    <h1>Mid-Year Check-In</h1>
+    <ul class="meta">
+      <li>Friday, December 11, 2026</li>
+      <li>Christian · Grade 9</li>
+      <li>Time on task: <b id="activeTime">0 min 0 sec</b></li>
+    </ul>
+  </div>
+</header>
+<main class="sheet" id="exam">
+  <div id="confirmation" class="confirmation" hidden></div>
+
+  <section class="card" aria-labelledby="dirHead">
+    <h2 id="dirHead" class="kicker">Directions</h2>
+    <dl class="facts">
+      <dt>Course</dt>
+      <dd>Algebra I (IDOE 2520)</dd>
+      <dt>Estimated time</dt>
+      <dd>20–30 minutes</dd>
+      <dt>Calculator</dt>
+      <dd>Basic or scientific calculator allowed for arithmetic. Show your setup or steps where asked.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <p id="intro">This is an independent mid-year check-in across Algebra I. There are 12 core problems and 2 stretch problems at the end. There are no hints and no retries — just show what you actually know right now. A basic or scientific calculator is fine for arithmetic, but show your setup or steps where asked. If you aren't sure on a problem, write what you tried or "not sure yet" instead of guessing wildly. That helps us skip what you already own and spend time only where it counts.</p>
+    <p class="credit">Diagnostic baseline. This check-in does not award credit by itself. It guides placement and second-semester pacing.</p>
+  </section>
+
+  <p class="band">Core · Problems 1–12</p>
+
+  <section class="section" id="section-1" data-section="1">
+    <header class="sechead">
+      <h2>Section 1: Linear Equations, Slope &amp; Rate of Change</h2>
+      <p class="std">IAS AI.L.1, AI.L.2, AI.L.3</p>
+    </header>
+
+    <article class="problem" id="problem-1" data-q="1">
+      <div class="ph"><span class="qnum">Problem 1</span><span class="ias">IAS AI.L.1</span></div>
+      <div class="prompt">
+        <p>Solve for x:</p>
+        <p class="eq">3(2x − 5) + 4 = 2x + 9</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-2" data-q="2">
+      <div class="ph"><span class="qnum">Problem 2</span><span class="ias">IAS AI.L.3</span></div>
+      <div class="prompt">
+        <p>A line passes through the points (−2, 7) and (4, −5). Find the slope and write the equation of the line in slope-intercept form (y = mx + b).</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-3" data-q="3">
+      <div class="ph"><span class="qnum">Problem 3</span><span class="ias">IAS AI.L.1, AI.L.2</span></div>
+      <div class="prompt">
+        <p><b>Spot the mistake:</b> A student solved 4 − 2(x − 3) = 16 and got x = −9:</p>
+        <ol class="work">
+          <li>4 − 2x − 6 = 16</li>
+          <li>−2x − 2 = 16</li>
+          <li>−2x = 18 ⟹ x = −9</li>
+        </ol>
+        <p>Which step has the mistake, why is it wrong, and what is the correct value of x?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+  </section>
+
+  <section class="section" id="section-2" data-section="2">
+    <header class="sechead">
+      <h2>Section 2: Systems of Equations &amp; Linear Inequalities</h2>
+      <p class="std">IAS AI.SEI.1, AI.SEI.2, AI.SEI.3</p>
+    </header>
+
+    <article class="problem" id="problem-4" data-q="4">
+      <div class="ph"><span class="qnum">Problem 4</span><span class="ias">IAS AI.SEI.1</span></div>
+      <div class="prompt">
+        <p>Solve the inequality for x:</p>
+        <p class="eq">7 − 3x ≤ 22</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-5" data-q="5">
+      <div class="ph"><span class="qnum">Problem 5</span><span class="ias">IAS AI.SEI.2</span></div>
+      <div class="prompt">
+        <p>Solve the system of equations algebraically:</p>
+        <p class="eq">2x + 3y = 19</p>
+        <p class="eq">y = 2x − 7</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-6" data-q="6">
+      <div class="ph"><span class="qnum">Problem 6</span><span class="ias">IAS AI.SEI.3</span></div>
+      <div class="prompt">
+        <p>A concessions stand sold 45 items total — hot dogs at $4 each and pretzels at $3 each — and brought in $158. How many hot dogs and how many pretzels were sold?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+  </section>
+
+  <section class="section" id="section-3" data-section="3">
+    <header class="sechead">
+      <h2>Section 3: Functions — Notation, Evaluating, Domain &amp; Range</h2>
+      <p class="std">IAS AI.NF.3, AI.NF.4</p>
+    </header>
+
+    <article class="problem" id="problem-7" data-q="7">
+      <div class="ph"><span class="qnum">Problem 7</span><span class="ias">IAS AI.NF.3</span></div>
+      <div class="prompt">
+        <p>Given f(x) = −4x + 11:</p>
+        <p>(a) Find f(−3).</p>
+        <p>(b) Find the value of x when f(x) = −9.</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-8" data-q="8">
+      <div class="ph"><span class="qnum">Problem 8</span><span class="ias">IAS AI.NF.4</span></div>
+      <div class="prompt">
+        <p>Consider the function g(x) = 3x + 1 on the restricted domain {1, 2, 3, 4}.</p>
+        <p>(a) List the range of g(x) for this domain.</p>
+        <p>(b) Compare g(x) with the relation h given by the ordered pairs (1, 2), (2, 5), (3, 10), (4, 17). Explain how you know h is <b>not</b> a linear function.</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+  </section>
+
+  <section class="section" id="section-4" data-section="4">
+    <header class="sechead">
+      <h2>Section 4: Exponents &amp; Polynomials</h2>
+      <p class="std">IAS AI.NF.2, AI.QE.1</p>
+    </header>
+
+    <article class="problem" id="problem-9" data-q="9">
+      <div class="ph"><span class="qnum">Problem 9</span><span class="ias">IAS AI.NF.2</span></div>
+      <div class="prompt">
+        <p>Simplify using only positive exponents:</p>
+        <p class="eq">
+          <span class="frac" role="math" aria-label="the quantity 2 x cubed y to the negative 2, cubed, divided by 4 x to the fifth y to the negative 4">
+            <span class="num">(2x<sup>3</sup>y<sup>−2</sup>)<sup>3</sup></span>
+            <span class="den">4x<sup>5</sup>y<sup>−4</sup></span>
+          </span>
+        </p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-10" data-q="10">
+      <div class="ph"><span class="qnum">Problem 10</span><span class="ias">IAS AI.QE.1</span></div>
+      <div class="prompt">
+        <p>Multiply and simplify completely:</p>
+        <p class="eq">(2x − 3)(x + 5) − (x<sup>2</sup> − 4x + 1)</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+  </section>
+
+  <section class="section" id="section-5" data-section="5">
+    <header class="sechead">
+      <h2>Section 5: Exponential Growth &amp; Decay</h2>
+      <p class="std">IAS AI.QE.2</p>
+    </header>
+
+    <article class="problem" id="problem-11" data-q="11">
+      <div class="ph"><span class="qnum">Problem 11</span><span class="ias">IAS AI.QE.2</span></div>
+      <div class="prompt">
+        <p>A bacteria culture is modeled by P(t) = 500 · 2<sup>t</sup>, where t is hours.</p>
+        <p>(a) How many cells are there after 4 hours?</p>
+        <p>(b) What do the numbers 500 and 2 represent in this situation?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-12" data-q="12">
+      <div class="ph"><span class="qnum">Problem 12</span><span class="ias">IAS AI.QE.2</span></div>
+      <div class="prompt">
+        <p>A set of used hockey equipment is worth $1,200 today and loses 15% of its value each year, modeled by V(t) = 1200(0.85)<sup>t</sup>.</p>
+        <p>Write the value after 5 years. <b>Keep full precision through intermediate steps and round only at the very end to the nearest cent.</b></p>
+      </div>
+      <div class="fields"></div>
+    </article>
+  </section>
+
+  <div id="stretch">
+    <p class="band stretch-band">Stretch · Problems 13–14 · optional</p>
+    <section class="section" id="section-6" data-section="6">
+      <header class="sechead">
+        <h2>Section 6: Stretch Problems — Factoring &amp; Quadratics</h2>
+        <p class="std">Optional / diagnostic ceiling · IAS AI.QE.2</p>
+        <p class="optnote">Optional. Leave a stretch problem blank if you are not sure. Stretch answers are not required to submit.</p>
+      </header>
+
+      <article class="problem" id="problem-13" data-q="13">
+        <div class="ph"><span class="qnum">Problem 13 (Stretch)</span><span class="ias">IAS AI.QE.2</span></div>
+        <div class="prompt">
+          <p>Solve by factoring:</p>
+          <p class="eq">x<sup>2</sup> − 7x + 12 = 0</p>
+        </div>
+        <div class="fields"></div>
+      </article>
+
+      <article class="problem" id="problem-14" data-q="14">
+        <div class="ph"><span class="qnum">Problem 14 (Stretch)</span><span class="ias">IAS AI.QE.2</span></div>
+        <div class="prompt">
+          <p>Factor completely and solve:</p>
+          <p class="eq">2x<sup>2</sup> + 5x − 12 = 0</p>
+          <p>Then explain in 1–2 sentences why a quadratic equation can have two different solutions.</p>
+        </div>
+        <div class="fields"></div>
+      </article>
+    </section>
+  </div>
+
+  <div class="submitbar noprint" id="submitBar">
+    <p id="formAlert" class="alert" hidden></p>
+    <button type="button" id="submitBtn">Submit check-in</button>
+    <p class="fine">One submission. After it sends, the answers lock. This page does not show a score.</p>
+    <p class="save-note">Answers save on this device while you work.</p>
+    <div id="reportHost"></div>
+  </div>
+
+  <p class="fine"><a href="../../">Family Games</a></p>
+</main>
+<script src="grade.js"></script>
+<script src="checkin.js"></script>
+</body>
+</html>
