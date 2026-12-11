@@ -539,7 +539,7 @@ test("pages and scripts do not publish private or sibling routes", () => {
   assert.equal(/location\.(search|hash)\s*=|history\.pushState|sendBeacon|XMLHttpRequest|formsubmit|mailto:|MOM_EMAIL/.test(js + model), false);
 });
 
-test("Christian December 11 is the printed history museum notes sheet", () => {
+test("Christian December 11 starts with the Algebra I mid-year check-in", () => {
   const raw = plan.days.find((day) => day.date === "2026-12-11");
   assert.equal(raw.status, "preparing");
   assert.equal(raw.message, "Your plan is being prepared.");
@@ -549,9 +549,30 @@ test("Christian December 11 is the printed history museum notes sheet", () => {
     "word-puzzles-pack-3",
   ]);
   assert.equal(raw.children.christian.status, "ready");
-  assert.equal(raw.children.christian.tasks.length, 1);
-  const task = raw.children.christian.tasks[0];
-  assert.deepEqual(task, {
+  assert.equal(raw.children.christian.tasks.length, 2);
+  const [algebra, history] = raw.children.christian.tasks;
+  assert.deepEqual(algebra, {
+    id: "algebra-1-midyear-checkin",
+    version: 1,
+    title: "Algebra I: Mid-Year Check-In",
+    instruction:
+      "Independent mid-year check-in (12 core problems plus 2 optional stretch problems, about 20–30 minutes, no hints, single submission). Work carefully on paper and show your steps in the work boxes.",
+    steps: [
+      "Open the Algebra I Mid-Year Check-In link.",
+      "Work through all 12 core problems on your own with no hints (write \"not sure yet\" if you truly get stuck, rather than leaving a box blank).",
+      "Show your steps and reasoning in the required work boxes.",
+      "Try the 2 optional stretch problems if you want a challenge.",
+      "Submit your check-in once you've checked over your work.",
+    ],
+    finishedMeans: "Your check-in is submitted with all 12 core problems and required work boxes answered.",
+    materials: [
+      {
+        label: "Algebra I Mid-Year Check-In",
+        href: "https://dawnclay2011-ui.github.io/family-games/math/algebra-1-midyear-checkin/",
+      },
+    ],
+  });
+  assert.deepEqual(history, {
     id: "history-museum-notes",
     version: 1,
     title: "History Museum Notes, After the Tour",
@@ -568,15 +589,19 @@ test("Christian December 11 is the printed history museum notes sheet", () => {
     finishedMeans:
       "Packet p. 5 is filled in, in your own words: three things you saw, one fact checked against a museum label (what you thought, what the label says, whether they matched, and which you trust more and why), and one question the tour didn't answer.",
   });
-  assert.equal(/https?:|www\./.test(JSON.stringify(task)), false);
-  assert.equal(/\bCam\b/.test(JSON.stringify(task)), false);
+  assert.equal(/https?:|www\./.test(JSON.stringify(history)), false);
+  assert.equal(/\bCam\b/.test(JSON.stringify(algebra)), false);
+  assert.equal(/\bCam\b/.test(JSON.stringify(history)), false);
 
   const christian = getDayContent(parsed.plan, "plan", "2026-12-11", "christian");
   assert.equal(christian.phase, "tasks");
-  assert.equal(christian.tasks[0].title, "History Museum Notes, After the Tour");
-  assert.deepEqual(christian.tasks[0].materials, []);
+  assert.equal(christian.tasks[0].title, "Algebra I: Mid-Year Check-In");
+  assert.equal(christian.tasks[0].materials[0].href, "https://dawnclay2011-ui.github.io/family-games/math/algebra-1-midyear-checkin/");
+  assert.equal(christian.tasks[1].title, "History Museum Notes, After the Tour");
+  assert.deepEqual(christian.tasks[1].materials, []);
   const cam = getDayContent(parsed.plan, "plan", "2026-12-11", "cam");
   assert.equal(cam.tasks.some((item) => item.id === "history-museum-notes"), false);
+  assert.equal(cam.tasks.some((item) => item.id === "algebra-1-midyear-checkin"), false);
   assert.equal(cam.tasks[2].title, "Word Puzzles Pack 3: Friday half (puzzles 23-28)");
   assert.equal(getDayContent(parsed.plan, "plan", "2026-12-11").phase, "preparing");
 });
