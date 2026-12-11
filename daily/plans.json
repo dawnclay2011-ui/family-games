@@ -795,6 +795,26 @@
           "status": "ready",
           "tasks": [
             {
+              "id": "algebra-1-midyear-checkin",
+              "version": 1,
+              "title": "Algebra I: Mid-Year Check-In",
+              "instruction": "Independent mid-year check-in (12 core problems plus 2 optional stretch problems, about 20–30 minutes, no hints, single submission). Work carefully on paper and show your steps in the work boxes.",
+              "steps": [
+                "Open the Algebra I Mid-Year Check-In link.",
+                "Work through all 12 core problems on your own with no hints (write \"not sure yet\" if you truly get stuck, rather than leaving a box blank).",
+                "Show your steps and reasoning in the required work boxes.",
+                "Try the 2 optional stretch problems if you want a challenge.",
+                "Submit your check-in once you've checked over your work."
+              ],
+              "finishedMeans": "Your check-in is submitted with all 12 core problems and required work boxes answered.",
+              "materials": [
+                {
+                  "label": "Algebra I Mid-Year Check-In",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/math/algebra-1-midyear-checkin/"
+                }
+              ]
+            },
+            {
               "id": "history-museum-notes",
               "version": 1,
               "title": "History Museum Notes, After the Tour",
