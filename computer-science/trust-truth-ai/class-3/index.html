@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1115'/%3E%3C/svg%3E">
+<title>Class 3 — Privacy, data, and scams</title>
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-storage-key="csTrustTruthAiClass3">
+<header>
+ <div>
+  <h1>Computer Science — Trust, Truth and AI</h1>
+  <p class="tagline">Being sure is not the same as being right.</p>
+  <span class="muted">Class 3 · Mon Jan 11, 2027 · 1:00–1:45 PM ET · tentative</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <nav class="unitnav" aria-label="Unit pages">
+  <a href="../">Syllabus</a>
+  <a href="../class-1/">Class 1</a>
+  <a href="../class-2/">Class 2</a>
+  <span aria-current="page">Class 3</span>
+  <a href="../class-4/">Class 4</a>
+  <a href="../class-5/">Class 5</a>
+  <a href="../assignment/">Assignment</a>
+  <a href="../unit-test/">Unit test</a>
+ </nav>
+
+ <section class="panel">
+  <span class="tag">Class 3</span>
+  <h2 style="margin-top:8px">Privacy, data, and scams</h2>
+  <p>An app’s privacy policy is a list of what it collects and what it may do with that information. “To improve your experience” is a phrase the company chose. It is not the whole reason.</p>
+  <p class="goal"><b>Learning objective:</b> Read a real policy excerpt, name what it collects and why the app might want it, and write checks to use before trusting a voice on the phone.</p>
+  <p class="note"><b>Indiana standard area:</b> Data and Analysis / privacy — privacy concerns of collected and generated data (Computing Foundations 4565.D5.1), the dynamic between privacy and security (4565.D4.1), and privacy in safety, law, and ethics (4565.D4.5).</p>
+  <p class="note"><b>Finished means:</b> the app name, a real excerpt from its terms or privacy policy, your list of what it collects, your reason it might want that, and four verify-before-you-trust checks.</p>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <ul class="check">
+   <li id="ckPolicy"><span class="mark" aria-hidden="true">○</span><div><b>Policy excerpt</b><div class="status"></div></div></li>
+   <li id="ckRead"><span class="mark" aria-hidden="true">○</span><div><b>What it collects, and why</b><div class="status"></div></div></li>
+   <li id="ckList"><span class="mark" aria-hidden="true">○</span><div><b>Verify-before-you-trust checklist</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status"><b class="good">Class 3 evidence is in.</b><span id="doneWhen"></span></div>
+ </section>
+
+ <section class="panel">
+  <h2>A policy you actually use</h2>
+  <p>Open the terms of service or the privacy policy of an app you use. Paste a real excerpt. Do not summarize it from memory and do not ask an AI to rewrite it.</p>
+  <label class="lbl" for="app">App</label>
+  <input id="app" type="text" autocomplete="off" aria-describedby="h-app">
+  <p class="hint" id="h-app"></p>
+  <label class="lbl" for="excerpt">Excerpt from the policy, in the policy’s words</label>
+  <textarea id="excerpt" class="tall" aria-describedby="h-excerpt"></textarea>
+  <p class="hint" id="h-excerpt"></p>
+  <label class="lbl" for="collects">What it says it collects</label>
+  <textarea id="collects" aria-describedby="h-collects"></textarea>
+  <p class="hint" id="h-collects"></p>
+  <label class="lbl" for="why">Why it might want that</label>
+  <textarea id="why" aria-describedby="h-why"></textarea>
+  <p class="hint" id="h-why"></p>
+ </section>
+
+ <section class="panel">
+  <h2>How voice-cloning scam calls work</h2>
+  <p>A voice clone is a copy of a person’s voice made by software. Someone can take a short clip from a video and use it to make new sentences that sound like that person. The call can sound scared, rushed, or exactly like someone you know.</p>
+  <p>The voice is not proof. A clip that was posted in public can be copied. What to notice is the pressure: a rush, a demand for money or a code, a request to keep the call secret, or a number you do not already know.</p>
+  <p>What works is a check you agreed on ahead of time. Then hang up and call back on a number you already had saved. Do not trust the number that just called. The callback is the check. The voice is not.</p>
+  <p class="hint">This is protection, not a set of instructions for copying a voice. You do not need the tool names to refuse the call.</p>
+ </section>
+
+ <section class="panel">
+  <h2>Verify before you trust</h2>
+  <p>Write four checks the household will use before anyone trusts a call, a text, or a voice that asks for money, a code, or secrecy. You do not have to type a secret word on this page. You can write “our code word” and keep the word itself off the page.</p>
+  <details class="note">
+   <summary>Hint: checks that actually work</summary>
+   <p>A code word you ask for, then a hang-up. A callback on a number already saved in the phone, not the number on the screen. No money and no codes while the surprising call is still open. If it is a real emergency, the person will still be there when you call back on the known number.</p>
+  </details>
+  <div id="listHost"></div>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically. Print anytime. In the print dialog, choose Save as PDF if you want a file to hand in.</p>
+  <button type="button" id="printBtn">Print / save as PDF</button>
+  <button type="button" class="sec" id="clearBtn">Start this page over</button>
+  <p><a href="../">Syllabus</a> · <a href="../../../">Family Games</a></p>
+ </section>
+</main>
+<script src="../lesson.js"></script>
+<script>
+"use strict";
+var host = document.getElementById("listHost");
+for (var i = 0; i < 4; i++){
+ var card = document.createElement("article");
+ card.className = "card";
+ card.innerHTML =
+  "<h3>Check " + (i + 1) + "</h3>" +
+  "<label class='lbl' for='rule" + i + "'>The check</label>" +
+  "<textarea id='rule" + i + "' class='short' aria-describedby='h-rule" + i + "'></textarea><p class='hint' id='h-rule" + i + "'></p>" +
+  "<label class='lbl' for='when" + i + "'>When we use it</label>" +
+  "<textarea id='when" + i + "' class='short' aria-describedby='h-when" + i + "'></textarea><p class='hint' id='h-when" + i + "'></p>";
+ host.appendChild(card);
+}
+function appOk(s){
+ var t = String(s || "").trim();
+ return t.length >= 2 && /[A-Za-z0-9]/.test(t);
+}
+function blankCheck(){ return {rule:"", when:""}; }
+TTA.start({
+ key: "csTrustTruthAiClass3",
+ subject: "Class work: Christian – Trust, Truth and AI, Class 3",
+ game: "Computer Science: Trust, Truth and AI — Class 3",
+ clearConfirm: "Erase Class 3 on this device?",
+ defaults: function(){ return {v:1, app:"", excerpt:"", collects:"", why:"", checks:[blankCheck(), blankCheck(), blankCheck(), blankCheck()], finishedAt:null}; },
+ write: function(state){
+  document.getElementById("app").value = state.app;
+  document.getElementById("excerpt").value = state.excerpt;
+  document.getElementById("collects").value = state.collects;
+  document.getElementById("why").value = state.why;
+  state.checks.forEach(function(item, i){
+   document.getElementById("rule" + i).value = item.rule;
+   document.getElementById("when" + i).value = item.when;
+  });
+ },
+ read: function(state){
+  state.app = document.getElementById("app").value;
+  state.excerpt = document.getElementById("excerpt").value;
+  state.collects = document.getElementById("collects").value;
+  state.why = document.getElementById("why").value;
+  state.checks = [0,1,2,3].map(function(i){
+   return {rule: document.getElementById("rule" + i).value, when: document.getElementById("when" + i).value};
+  });
+ },
+ assess: function(state){
+  var excerptOk = TTA.words(state.excerpt) >= 12;
+  var readOk = TTA.whyReal(state.collects) && TTA.evidenced(state.why);
+  var listOk = state.checks.every(function(item){ return TTA.whyReal(item.rule) && TTA.whyReal(item.when); });
+  return {
+   complete: appOk(state.app) && excerptOk && readOk && listOk,
+   items: [
+    {id:"ckPolicy", ok: appOk(state.app) && excerptOk, text: (appOk(state.app) && excerptOk) ? "App and excerpt are in." : "Need the app name and a real excerpt from the policy."},
+    {id:"ckRead", ok: readOk, text: readOk ? "The list and the reason are in." : "Say what it collects, and why it might want that."},
+    {id:"ckList", ok: listOk, text: listOk ? "Four checks are in." : "Each check needs the rule and when you use it."}
+   ]
+  };
+ },
+ paint: function(state){
+  var appNode = document.getElementById("app");
+  if (appOk(state.app)){ TTA.setHint("h-app", "In.", "good"); TTA.mark(appNode, "ok"); }
+  else if (!String(state.app || "").trim()){ TTA.setHint("h-app", "The app you opened the policy for.", ""); TTA.mark(appNode, ""); }
+  else { TTA.setHint("h-app", "Write the app’s name.", "bad"); TTA.mark(appNode, "bad"); }
+  var excerptOk = TTA.words(state.excerpt) >= 12;
+  TTA.paintText("excerpt", "h-excerpt", excerptOk, "Paste the policy’s own words. A short paragraph is enough. You are at " + TTA.words(state.excerpt) + " words.", "Paste a little more of the policy’s own words. You are at " + TTA.words(state.excerpt) + " words.");
+  TTA.paintText("collects", "h-collects", TTA.whyReal(state.collects), "List what the excerpt says the app collects.", "Name the kinds of data.");
+  TTA.paintText("why", "h-why", TTA.evidenced(state.why), "Give a reason the company might want that data. Ads, a bigger user list, or a map of habits are examples of reasons, not answers you must copy.", "Add the reason, not only the list.");
+  state.checks.forEach(function(item, i){
+   TTA.paintText("rule" + i, "h-rule" + i, TTA.whyReal(item.rule), "Write the check. “Our code word” is enough if you want the word kept off this page.", "Write the check in a short phrase.");
+   TTA.paintText("when" + i, "h-when" + i, TTA.whyReal(item.when), "When would you use this check?", "Say when.");
+  });
+ },
+ report: function(state){
+  var fields = {
+   "Report type": "Trust, Truth and AI, Class 3",
+   "App": state.app,
+   "Policy excerpt (pasted, verbatim)": state.excerpt,
+   "What it collects (his words, verbatim)": state.collects,
+   "Why it might want that (his words, verbatim)": state.why
+  };
+  state.checks.forEach(function(item, i){
+   fields["Check " + (i + 1) + " (his words, verbatim)"] = item.rule + "\nWhen: " + item.when;
+  });
+  return fields;
+ }
+});
+</script>
+</body>
+</html>

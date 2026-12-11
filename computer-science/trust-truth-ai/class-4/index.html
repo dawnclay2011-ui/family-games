@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1115'/%3E%3C/svg%3E">
+<title>Class 4 — AI as a tutor vs. AI doing it for you</title>
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-storage-key="csTrustTruthAiClass4">
+<header>
+ <div>
+  <h1>Computer Science — Trust, Truth and AI</h1>
+  <p class="tagline">Being sure is not the same as being right.</p>
+  <span class="muted">Class 4 · Tue Jan 12, 2027 · 1:00–1:45 PM ET · tentative</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <nav class="unitnav" aria-label="Unit pages">
+  <a href="../">Syllabus</a>
+  <a href="../class-1/">Class 1</a>
+  <a href="../class-2/">Class 2</a>
+  <a href="../class-3/">Class 3</a>
+  <span aria-current="page">Class 4</span>
+  <a href="../class-5/">Class 5</a>
+  <a href="../assignment/">Assignment</a>
+  <a href="../unit-test/">Unit test</a>
+ </nav>
+
+ <section class="panel">
+  <span class="tag">Class 4</span>
+  <h2 style="margin-top:8px">AI as a tutor vs. AI doing it for you</h2>
+  <p>A tutor helps you do the thinking. A shortcut that turns in someone else’s thinking under your name is not help. Some of these are easy to call. Some are not. There is no single right call on this page, and it does not mark your calls right or wrong.</p>
+  <p class="goal"><b>Learning objective:</b> Sort ten real schoolwork situations into learning or cheating, defend each call, and draft the rules you will actually follow.</p>
+  <p class="note"><b>Indiana standard area:</b> Impacts of Computing — evaluate generative AI for a specific need (Computing Foundations 4565.D5.5). English 9 argument writing (9-10.W.1).</p>
+  <p class="note"><b>Finished means:</b> a call and a defending sentence for all ten situations, plus at least three draft rules, each with a reason. The finished policy of five to eight rules is the <a href="../assignment/">assignment</a>.</p>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <p class="muted">A green mark means the evidence is written. It does not mean the call was the one someone else would make.</p>
+  <ul class="check">
+   <li id="ckSort"><span class="mark" aria-hidden="true">○</span><div><b>Ten calls, each with a reason</b><div class="status"></div></div></li>
+   <li id="ckDraft"><span class="mark" aria-hidden="true">○</span><div><b>Draft policy</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status"><b class="good">Class 4 evidence is in.</b><span id="doneWhen"></span></div>
+ </section>
+
+ <section class="panel">
+  <h2>Ten situations</h2>
+  <p>Choose learning or cheating. Then write one sentence that defends your call. “Because it just is” is not a defense.</p>
+  <div id="sortHost"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Draft your AI-use policy</h2>
+  <p>Write at least three rules you could live with. Each rule needs a reason. The assignment asks for five to eight finished rules. This draft does not copy itself onto that page. You type the finished rules there, in your own words.</p>
+  <div id="ruleHost"></div>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically. Print anytime. In the print dialog, choose Save as PDF if you want a file to hand in.</p>
+  <button type="button" id="printBtn">Print / save as PDF</button>
+  <button type="button" class="sec" id="clearBtn">Start this page over</button>
+  <p><a href="../">Syllabus</a> · <a href="../../../">Family Games</a></p>
+ </section>
+</main>
+<script src="../lesson.js"></script>
+<script>
+"use strict";
+var SITUATIONS = [
+ "You are stuck on one algebra step. You ask an AI to explain that step. Then you finish the problem yourself.",
+ "You paste the whole algebra worksheet into an AI and copy its answers onto your paper.",
+ "You ask an AI for three possible openings for a report. You pick one idea and write the page yourself.",
+ "You ask an AI to write your verification report. You change a few words and put your name on it.",
+ "You finished a draft. You ask an AI what is unclear. Then you rewrite those sentences yourself.",
+ "During the unit test, you ask an AI to answer question 7.",
+ "You ask an AI what “consent” means. Then you explain it in your own words on the class page.",
+ "You let an AI pick your viral claim, find the sources, and write the verdict. You paste that in.",
+ "You use an AI to quiz you. You answer out loud first. Then you look, and you write down what you missed.",
+ "You ask an AI to summarize a privacy policy you have not read, and you turn that summary in as your list of what the app collects."
+];
+var sortHost = document.getElementById("sortHost");
+SITUATIONS.forEach(function(text, i){
+ var card = document.createElement("article");
+ card.className = "card";
+ card.innerHTML =
+  "<h3>" + (i + 1) + ".</h3><p></p>" +
+  "<label class='choice'><input type='radio' name='c" + i + "' value='learning'> Learning</label>" +
+  "<label class='choice'><input type='radio' name='c" + i + "' value='cheating'> Cheating</label>" +
+  "<label class='lbl' for='d" + i + "'>Why I call it that</label>" +
+  "<textarea id='d" + i + "' class='short' aria-describedby='h-d" + i + "'></textarea><p class='hint' id='h-d" + i + "'></p>";
+ card.querySelector("p").textContent = text;
+ sortHost.appendChild(card);
+});
+var ruleHost = document.getElementById("ruleHost");
+for (var r = 0; r < 4; r++){
+ var ruleCard = document.createElement("article");
+ ruleCard.className = "card";
+ ruleCard.innerHTML =
+  "<h3>Draft rule " + (r + 1) + (r === 3 ? " (optional)" : "") + "</h3>" +
+  "<label class='lbl' for='pr" + r + "'>Rule</label>" +
+  "<textarea id='pr" + r + "' class='short' aria-describedby='h-pr" + r + "'></textarea><p class='hint' id='h-pr" + r + "'></p>" +
+  "<label class='lbl' for='preason" + r + "'>Reason</label>" +
+  "<textarea id='preason" + r + "' class='short' aria-describedby='h-preason" + r + "'></textarea><p class='hint' id='h-preason" + r + "'></p>";
+ ruleHost.appendChild(ruleCard);
+}
+function blankItem(){ return {choice:"", why:""}; }
+function blankRule(){ return {rule:"", reason:""}; }
+function ruleState(item){
+ var rule = String(item.rule || "").trim();
+ var reason = String(item.reason || "").trim();
+ if (!rule && !reason) return "empty";
+ if (TTA.whyReal(rule) && TTA.whyReal(reason)) return "full";
+ return "partial";
+}
+TTA.start({
+ key: "csTrustTruthAiClass4",
+ subject: "Class work: Christian – Trust, Truth and AI, Class 4",
+ game: "Computer Science: Trust, Truth and AI — Class 4",
+ clearConfirm: "Erase Class 4 on this device?",
+ defaults: function(){
+  return {
+   v:1,
+   items: SITUATIONS.map(function(){ return blankItem(); }),
+   rules: [blankRule(), blankRule(), blankRule(), blankRule()],
+   finishedAt: null
+  };
+ },
+ write: function(state){
+  state.items.forEach(function(item, i){
+   TTA.setRadio("c" + i, item.choice);
+   document.getElementById("d" + i).value = item.why;
+  });
+  state.rules.forEach(function(item, i){
+   document.getElementById("pr" + i).value = item.rule;
+   document.getElementById("preason" + i).value = item.reason;
+  });
+ },
+ read: function(state){
+  state.items = SITUATIONS.map(function(_, i){
+   return {choice: TTA.getRadio("c" + i), why: document.getElementById("d" + i).value};
+  });
+  state.rules = [0,1,2,3].map(function(i){
+   return {rule: document.getElementById("pr" + i).value, reason: document.getElementById("preason" + i).value};
+  });
+ },
+ assess: function(state){
+  var missing = [];
+  state.items.forEach(function(item, i){
+   var choiceOk = item.choice === "learning" || item.choice === "cheating";
+   if (!choiceOk || !TTA.whyReal(item.why)) missing.push(String(i + 1));
+  });
+  var slots = TTA.slotStatus(state.rules, ruleState);
+  var draftOk = slots.full >= 3 && slots.partialAt < 0;
+  var draftText = draftOk ? slots.full + " rules with reasons are in."
+   : slots.partialAt >= 0 ? ("Finish rule " + (slots.partialAt + 1) + " or clear both boxes.")
+   : (slots.full + " of 3 rules are in.");
+  return {
+   complete: missing.length === 0 && draftOk,
+   items: [
+    {id:"ckSort", ok: missing.length === 0, text: missing.length === 0 ? "All ten calls have a reason." : ("Still needed: " + missing.join(", ") + ".")},
+    {id:"ckDraft", ok: draftOk, text: draftText}
+   ]
+  };
+ },
+ paint: function(state){
+  state.items.forEach(function(item, i){
+   var choiceOk = item.choice === "learning" || item.choice === "cheating";
+   var ok = choiceOk && TTA.whyReal(item.why);
+   var empty = !choiceOk ? "Choose learning or cheating, then defend the call in a sentence. There is no auto-score." : "Defend the call in a sentence.";
+   TTA.paintText("d" + i, "h-d" + i, ok, empty, choiceOk ? "Say why in a real sentence." : "Choose one, then say why.");
+  });
+  state.rules.forEach(function(item, i){
+   var res = ruleState(item);
+   if (res === "empty" && i === 3){
+    TTA.paintText("pr" + i, "h-pr" + i, false, "Optional. Three rules are enough for this draft.", "");
+    TTA.paintText("preason" + i, "h-preason" + i, false, "Optional.", "");
+    return;
+   }
+   TTA.paintText("pr" + i, "h-pr" + i, res === "full", "Write a rule you could follow.", "Write the rule and a reason, or clear both.");
+   TTA.paintText("preason" + i, "h-preason" + i, res === "full", "Why this rule, in your own words.", "Add the reason, or clear both boxes.");
+  });
+ },
+ report: function(state){
+  var fields = {"Report type": "Trust, Truth and AI, Class 4"};
+  state.items.forEach(function(item, i){
+   fields["Situation " + (i + 1) + " (his call and reason, verbatim)"] = (item.choice === "learning" ? "Learning" : "Cheating") + "\n" + SITUATIONS[i] + "\nWhy: " + item.why;
+  });
+  state.rules.forEach(function(item, i){
+   if (ruleState(item) === "empty") return;
+   fields["Draft rule " + (i + 1) + " (his words, verbatim)"] = item.rule + "\nReason: " + item.reason;
+  });
+  fields["Judgment note"] = "Calls are open judgment. This page did not mark them right or wrong.";
+  return fields;
+ }
+});
+</script>
+</body>
+</html>
