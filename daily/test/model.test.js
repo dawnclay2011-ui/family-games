@@ -539,6 +539,48 @@ test("pages and scripts do not publish private or sibling routes", () => {
   assert.equal(/location\.(search|hash)\s*=|history\.pushState|sendBeacon|XMLHttpRequest|formsubmit|mailto:|MOM_EMAIL/.test(js + model), false);
 });
 
+test("Christian December 11 is the printed history museum notes sheet", () => {
+  const raw = plan.days.find((day) => day.date === "2026-12-11");
+  assert.equal(raw.status, "preparing");
+  assert.equal(raw.message, "Your plan is being prepared.");
+  assert.deepEqual(raw.children.cam.tasks.map((task) => task.id), [
+    "handwriting",
+    "detectives-report",
+    "word-puzzles-pack-3",
+  ]);
+  assert.equal(raw.children.christian.status, "ready");
+  assert.equal(raw.children.christian.tasks.length, 1);
+  const task = raw.children.christian.tasks[0];
+  assert.deepEqual(task, {
+    id: "history-museum-notes",
+    version: 1,
+    title: "History Museum Notes, After the Tour",
+    instruction:
+      "Do this after the Festival of Gingerbread tour at The History Center in Fort Wayne. Use History Museum Notes, After the Tour, printed in your binder as packet p. 5 (U.S. History, USH.10.2). It takes about 15–20 minutes. Write in your own words.",
+    steps: [
+      "Open packet p. 5 in your binder: History Museum Notes, After the Tour.",
+      "Write three things you saw on the tour, in your own words. A thing can be an artifact, a photo, a room, or a display. Add a rough date if a label gave one.",
+      "Pick one fact you had an idea about before you read its label. It might be who made something, when, or what it was used for.",
+      "Write what you thought before reading the label, then write what the label says.",
+      "Write whether they matched. If not, write which you trust more and why. A museum label is one telling of the story, so think about whose point of view it shows.",
+      "Write one question the tour didn't answer that you'd like to look into. It might be who made this, why it was kept, what happened next, or whose story isn't on the label.",
+    ],
+    finishedMeans:
+      "Packet p. 5 is filled in, in your own words: three things you saw, one fact checked against a museum label (what you thought, what the label says, whether they matched, and which you trust more and why), and one question the tour didn't answer.",
+  });
+  assert.equal(/https?:|www\./.test(JSON.stringify(task)), false);
+  assert.equal(/\bCam\b/.test(JSON.stringify(task)), false);
+
+  const christian = getDayContent(parsed.plan, "plan", "2026-12-11", "christian");
+  assert.equal(christian.phase, "tasks");
+  assert.equal(christian.tasks[0].title, "History Museum Notes, After the Tour");
+  assert.deepEqual(christian.tasks[0].materials, []);
+  const cam = getDayContent(parsed.plan, "plan", "2026-12-11", "cam");
+  assert.equal(cam.tasks.some((item) => item.id === "history-museum-notes"), false);
+  assert.equal(cam.tasks[2].title, "Word Puzzles Pack 3: Friday half (puzzles 23-28)");
+  assert.equal(getDayContent(parsed.plan, "plan", "2026-12-11").phase, "preparing");
+});
+
 test("committed checklist copy stays free of private and unapproved topic text", () => {
   const files = walk(daily).filter((path) => !relative(daily, path).startsWith("test"));
   const visible = files.filter((path) => /\.(html|css|json|md)$/.test(path));
@@ -586,6 +628,7 @@ test("committed checklist copy stays free of private and unapproved topic text",
     }
     const christianDecember = [
       "2026-12-10",
+      "2026-12-11",
       "2026-12-13",
       "2026-12-14",
       "2026-12-15",
