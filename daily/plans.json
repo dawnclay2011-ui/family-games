@@ -790,6 +790,26 @@
               ]
             }
           ]
+        },
+        "christian": {
+          "status": "ready",
+          "tasks": [
+            {
+              "id": "history-museum-notes",
+              "version": 1,
+              "title": "History Museum Notes, After the Tour",
+              "instruction": "Do this after the Festival of Gingerbread tour at The History Center in Fort Wayne. Use History Museum Notes, After the Tour, printed in your binder as packet p. 5 (U.S. History, USH.10.2). It takes about 15–20 minutes. Write in your own words.",
+              "steps": [
+                "Open packet p. 5 in your binder: History Museum Notes, After the Tour.",
+                "Write three things you saw on the tour, in your own words. A thing can be an artifact, a photo, a room, or a display. Add a rough date if a label gave one.",
+                "Pick one fact you had an idea about before you read its label. It might be who made something, when, or what it was used for.",
+                "Write what you thought before reading the label, then write what the label says.",
+                "Write whether they matched. If not, write which you trust more and why. A museum label is one telling of the story, so think about whose point of view it shows.",
+                "Write one question the tour didn't answer that you'd like to look into. It might be who made this, why it was kept, what happened next, or whose story isn't on the label."
+              ],
+              "finishedMeans": "Packet p. 5 is filled in, in your own words: three things you saw, one fact checked against a museum label (what you thought, what the label says, whether they matched, and which you trust more and why), and one question the tour didn't answer."
+            }
+          ]
         }
       }
     },
