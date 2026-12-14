@@ -606,6 +606,39 @@ test("Christian December 11 starts with the Algebra I mid-year check-in", () => 
   assert.equal(getDayContent(parsed.plan, "plan", "2026-12-11").phase, "preparing");
 });
 
+test("Christian December 14 keeps the Algebra carry-forward and the English and Biology check-in", () => {
+  const raw = plan.days.find((day) => day.date === "2026-12-14");
+  assert.equal(raw.status, "preparing");
+  assert.equal(raw.message, "Your plan is being prepared.");
+  assert.deepEqual(raw.children.christian.tasks.map((task) => task.id), [
+    "algebra-1-midyear-checkin",
+    "english-biology-midyear-checkin",
+  ]);
+  assert.equal(raw.children.christian.tasks.some((task) => task.id === "know-who-you-are-spoken"), false);
+  const algebra = raw.children.christian.tasks[0];
+  assert.equal(algebra.title, "Algebra I: Mid-Year Check-In (carries forward from Friday)");
+  assert.equal(algebra.version, 1);
+  assert.equal(
+    algebra.materials[0].href,
+    "https://dawnclay2011-ui.github.io/family-games/math/algebra-1-midyear-checkin/"
+  );
+  const checkin = raw.children.christian.tasks[1];
+  assert.equal(checkin.title, "English 9 + Biology I: Mid-Year Check-In");
+  assert.equal(checkin.version, 1);
+  assert.match(checkin.instruction, /Independent/);
+  assert.match(checkin.instruction, /No hints/);
+  assert.equal(checkin.finishedMeans, "Submitted with all required boxes answered.");
+  assert.equal(
+    checkin.materials[0].href,
+    "https://dawnclay2011-ui.github.io/family-games/checkins/english-biology-midyear/"
+  );
+  assert.equal(/\bCam\b/.test(JSON.stringify(checkin)), false);
+  const christian = getDayContent(parsed.plan, "plan", "2026-12-14", "christian");
+  assert.equal(christian.phase, "tasks");
+  assert.equal(christian.tasks[1].title, "English 9 + Biology I: Mid-Year Check-In");
+  assert.equal(getDayContent(parsed.plan, "plan", "2026-12-14").phase, "preparing");
+});
+
 test("committed checklist copy stays free of private and unapproved topic text", () => {
   const files = walk(daily).filter((path) => !relative(daily, path).startsWith("test"));
   const visible = files.filter((path) => /\.(html|css|json|md)$/.test(path));
