@@ -959,16 +959,17 @@
               ]
             },
             {
-              "id": "library-print-tic-tac",
+              "id": "magic-trick-show",
               "version": 1,
-              "title": "Tentative: Library — print your Tic Tac shooter (after laptops)",
-              "instruction": "This task is tentative. It depends on laptop shopping time and Mom's schedule. After laptop shopping, go to the library with Mom and print your Tic Tac shooter.",
+              "title": "Christmas magic trick show for May-may",
+              "instruction": "Show May-may one of the magic tricks you worked on today, then tell her the steps in order.",
               "steps": [
-                "Go to the library with Mom after laptop shopping.",
-                "Print the Tic Tac shooter parts.",
-                "Bring all the printed parts home in a bag."
+                "Pick your best Christmas magic trick.",
+                "Practice it two times.",
+                "Perform it for May-may.",
+                "Tell her the steps in order: first, next, then, last."
               ],
-              "finishedMeans": "All parts are printed and bagged."
+              "finishedMeans": "You performed one trick for May-may and told her the steps in order."
             }
           ]
         },
@@ -1027,35 +1028,35 @@
               "finishedMeans": "Your one sentence is written by hand on paper."
             },
             {
-              "id": "build-tic-tac-shooter",
-              "version": 1,
-              "title": "Tentative: Build your Tic Tac shooter",
-              "instruction": "This task is tentative. Build your Tic Tac shooter using the build-box card from your binder.",
-              "steps": [
-                "Lay out all the parts.",
-                "Follow the build-box card from your binder.",
-                "Do the predict-then-test.",
-                "Finish the checklist on the card."
-              ],
-              "finishedMeans": "The Tic Tac shooter is built, the predict-then-test is done, and the checklist on the build-box card is finished."
-            },
-            {
-              "id": "plan-b-if-not-printed",
-              "version": 1,
-              "title": "Plan B (only if the shooter didn't get printed)",
-              "instruction": "This task is tentative. Only do it if the shooter didn't get printed. Do spelling detective, the Pack 3 Tuesday puzzles, and 20 minutes of reading.",
+              "id": "morning-spelling-puzzles-reading",
+              "version": 2,
+              "title": "Morning: spelling, puzzles, and reading",
+              "instruction": "Your shark print isn't ready until the afternoon, so this is your morning work: spelling detective, the Pack 3 Tuesday puzzles, and 20 minutes of reading.",
               "steps": [
                 "Do spelling detective: look at each practice word, cover it, and write it from memory. The words are Thanksgiving, harvest, dough, yeast, forest, camera, scene, history.",
                 "Open Word Puzzles Pack 3 and do the Tuesday puzzles, 29 through 34.",
                 "Read a book of your choice for 20 minutes."
               ],
-              "finishedMeans": "You did spelling detective, the Tuesday puzzles, and 20 minutes of reading, or the shooter was printed so this plan was not needed.",
+              "finishedMeans": "You did spelling detective, the Tuesday puzzles, and 20 minutes of reading.",
               "materials": [
                 {
                   "label": "Word Puzzles Pack 3: Tuesday half",
                   "href": "https://dawnclay2011-ui.github.io/family-games/puzzles/pack3/#tuesday"
                 }
               ]
+            },
+            {
+              "id": "shark-print-finish",
+              "version": 1,
+              "title": "Tentative afternoon: pick up and finish your shark print",
+              "instruction": "This task is tentative. It depends on getting to the library after it opens at 1:00. Pick up your shark print with Mom, then finish it at home.",
+              "steps": [
+                "Pick up your shark print at the library with Mom.",
+                "At home, test how it stands. Does it tip over? Fix it if you can.",
+                "Give your shark a name.",
+                "Write 2 or 3 sentences about what you changed from the Tic Tac shooter and why. Start each sentence with a capital letter and end it with a period."
+              ],
+              "finishedMeans": "Your shark is picked up, tested, and named, and your 2 or 3 sentences are written with capitals and periods. If you didn't get to the library, this carries forward."
             },
             {
               "id": "look-walk",
