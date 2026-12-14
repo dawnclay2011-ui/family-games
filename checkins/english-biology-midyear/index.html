@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c3557">
+<link rel="icon" href="data:,">
+<title>English 9 + Biology I Mid-Year Check-In</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --navy: #1c3557;
+    --paper: #fffdf8;
+    --desk: #e6e0d4;
+    --rule: #d5cec0;
+    --muted: #5c564c;
+    --miss: #8e1b2c;
+    --miss-bg: #fff4f4;
+    --ok: #1f6b45;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--desk);
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", serif;
+    line-height: 1.45;
+  }
+  header.mast {
+    background: var(--navy);
+    color: #f7f4ee;
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+  .sheet { max-width: 44rem; margin: 0 auto; }
+  .kicker {
+    margin: 0;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  header.mast h1 {
+    margin: 0.2rem 0 0;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.92rem;
+  }
+  .meta b { font-weight: 650; }
+  .preview-badge {
+    display: inline-block;
+    margin: 0.85rem 0 0;
+    background: #6d28a8;
+    color: #fff;
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  main.sheet { padding: 1.25rem 1rem 3rem; }
+  .card, .section, .submitbar, .confirmation {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1rem 1.1rem;
+    margin: 0 0 0.9rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.35rem 0.75rem;
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.95rem;
+  }
+  .facts dt { margin: 0; color: var(--muted); font-weight: 650; }
+  .facts dd { margin: 0; }
+  #intro { margin: 0; font-size: 1.05rem; }
+  .credit {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .band {
+    margin: 1.15rem 0 0.45rem;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .section h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+  .std {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .passage {
+    margin: 0.9rem 0 0.2rem;
+    padding: 0.85rem 1rem 0.35rem;
+    background: #f7f4ee;
+    border-left: 3px solid var(--navy);
+  }
+  .passage h3 { margin: 0 0 0.45rem; font-size: 1.2rem; color: var(--navy); }
+  .passage p { margin: 0.55rem 0; }
+  .problem { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .ph { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+  .qnum { font-weight: 750; font-size: 1.05rem; }
+  .ias {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: right;
+  }
+  .prompt { margin: 0.45rem 0 0.15rem; font-size: 1.05rem; }
+  .prompt p { margin: 0.35rem 0; }
+  .field { margin-top: 0.75rem; }
+  label, legend {
+    display: block;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 650;
+    font-size: 0.95rem;
+    margin-bottom: 0.28rem;
+  }
+  fieldset { border: 0; margin: 0.75rem 0 0; padding: 0; min-width: 0; }
+  fieldset.missing { box-shadow: inset 3px 0 0 var(--miss); background: var(--miss-bg); }
+  .choice {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    margin: 0.4rem 0;
+    padding: 0.65rem 0.7rem;
+    background: #fff;
+    border: 1px solid #b7b0a2;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+  .choice input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; flex: none; }
+  input[type="text"], textarea {
+    width: 100%;
+    font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #b7b0a2;
+    border-radius: 2px;
+    padding: 0.55rem 0.65rem;
+  }
+  textarea { min-height: 6.5rem; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, .choice:focus-within {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+  input.missing, textarea.missing {
+    border-color: var(--miss);
+    background: var(--miss-bg);
+    box-shadow: inset 3px 0 0 var(--miss);
+  }
+  input:disabled, textarea:disabled, .choice:has(input:disabled) {
+    color: var(--ink);
+    background: #f3f0e8;
+    opacity: 1;
+    cursor: default;
+  }
+  .chart {
+    margin: 0.7rem 0 0.2rem;
+    padding: 0.75rem 0.8rem;
+    background: #f7f4ee;
+    border: 1px solid var(--rule);
+  }
+  .chart figcaption {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 750;
+    color: var(--navy);
+  }
+  .chart-note {
+    margin: 0.3rem 0 0.65rem;
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .bars { list-style: none; margin: 0; padding: 0; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 11rem) 1fr auto;
+    gap: 0.45rem;
+    align-items: center;
+    margin: 0.4rem 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.92rem;
+  }
+  .who { min-width: 0; }
+  .track { display: block; height: 0.75rem; background: #efeae0; border-radius: 2px; }
+  .bar { display: block; height: 100%; min-width: 2px; background: var(--navy); border-radius: 2px; }
+  .num { font-weight: 750; font-variant-numeric: tabular-nums; }
+  .alert {
+    margin: 0 0 0.75rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--miss);
+    background: var(--miss-bg);
+    color: var(--miss);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 650;
+  }
+  .alert.notice { border-color: var(--navy); background: #f4f7fb; color: var(--navy); }
+  button {
+    font: 650 1rem/1.2 "Segoe UI", system-ui, sans-serif;
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 2px;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+  }
+  button.alt, button.small {
+    background: #efeae0;
+    color: var(--ink);
+    border: 1px solid #b7b0a2;
+  }
+  button.small { font-size: 0.88rem; padding: 0.45rem 0.7rem; }
+  button:disabled { cursor: default; opacity: 0.7; }
+  .fine, .save-note {
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .confirmation h2 { margin: 0 0 0.35rem; color: var(--ok); font-size: 1.45rem; }
+  .confirmation p { margin: 0.35rem 0; }
+  .bkp, .backup-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.75rem; }
+  .rstat { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 650; }
+  .rstat.bad { color: var(--miss); }
+  .rstat.good { color: var(--ok); }
+  a { color: var(--navy); }
+  @media (max-width: 640px) {
+    header.mast h1 { font-size: 1.55rem; }
+    .facts { grid-template-columns: 1fr; gap: 0.1rem; }
+    .facts dt { margin-top: 0.45rem; }
+    .facts div:first-child dt { margin-top: 0; }
+    .ph { flex-direction: column; gap: 0.15rem; }
+    .ias { text-align: left; }
+    .bar-row { grid-template-columns: 1fr auto; }
+    .bar-row .who { grid-column: 1 / -1; }
+    .bar-row .track { grid-column: 1 / 2; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.mast { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 0 0 0.6rem; }
+    .preview-badge, .noprint, .submitbar, .backup-actions, .bkp { display: none !important; }
+    main.sheet { padding: 0.5rem 0 0; max-width: none; }
+    .card, .section, .confirmation { border: 0; padding: 0 0 0.5rem; break-inside: auto; }
+    .section { break-before: page; }
+    .section:first-of-type { break-before: auto; }
+    .problem { break-inside: avoid; }
+    input[type="text"], textarea { border: 1px solid #000; background: #fff; color: #000; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="sheet">
+    <p class="kicker">English 9 · Biology I</p>
+    <h1>Mid-Year Check-In</h1>
+    <ul class="meta">
+      <li>Monday, December 14, 2026</li>
+      <li>Christian · 9th grade</li>
+      <li>Time on task: <b id="activeTime">0 min 0 sec</b></li>
+    </ul>
+  </div>
+</header>
+<main class="sheet" id="checkin">
+  <div id="confirmation" class="confirmation" hidden></div>
+
+  <section class="card" aria-labelledby="dirHead">
+    <h2 id="dirHead" class="kicker">Directions</h2>
+    <dl class="facts">
+      <dt>Courses</dt>
+      <dd>English 9 and Biology I</dd>
+      <dt>Standards</dt>
+      <dd>2023 Indiana Academic Standards, Grades 9–10 ELA and Biology</dd>
+      <dt>Estimated time</dt>
+      <dd>30–40 minutes</dd>
+      <dt>What to use</dt>
+      <dd>Just what you know today. No notes, no hints, and no lab page.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <p id="intro">This is an independent mid-year check-in for English 9 and Biology I. There are no hints and no second try — just show what you actually know right now. If a question is fuzzy, choose "I'm not sure yet" or write "not sure yet." That is a fine answer. It is more useful than a wild guess, and it shows what to practice next.</p>
+    <p class="credit">Diagnostic only. This check-in does not award credit. This page does not show a score.</p>
+  </section>
+
+  <p class="band">Section A · English 9</p>
+
+  <section class="section" id="section-english" data-section="english">
+    <header class="sechead">
+      <h2>Read, then answer</h2>
+      <p class="std">One passage. Six reading questions, then a short response in your own words.</p>
+    </header>
+
+    <article class="passage" id="passage">
+      <h3>The Map in the Bark</h3>
+      <p>On a cold Saturday in March, Mara Ellison knelt beside a fallen white oak at the edge of her uncle's woodlot and brushed snow off a fresh cut. She had not come to admire the rings. She had come to read them.</p>
+      <p>A tree lays down one pale band and one dark band in a single year. The pale band forms in spring, when water moves easily through the trunk. The dark band forms later, when growth slows. Count the pairs, and you have a careful estimate of age. Mara counted seventy-eight. The oak had begun as a sapling when her great-grandfather was a boy, decades before anyone in the family carried a phone.</p>
+      <p>Width told a harder story than age. A wide ring meant a year of rain and open sky. A narrow ring meant stress: a dry summer, a crowded stand of neighboring trees, or an injury that pulled energy toward healing. Near the center the rings were broad and even. About twenty pairs out, they pinched tight for three years in a row. Mara's uncle had described a drought that browned the pasture during his high-school years. The pinched rings lined up with that memory. Still, the wood did not print the word drought. It showed only that growth had nearly stopped.</p>
+      <p>Farther toward the bark, a dark seam crossed eight rings like a healed scratch. Mara had noticed the same mark on trunks along the old logging road. A limb had torn away, or a machine had grazed the tree, and new wood had closed over the wound. The seam was not proof that the oak had failed. It was proof that the oak had kept growing with a scar.</p>
+      <p>She wrote three lines in a small notebook: the age, the three tight years, and the scar. Then she stood and looked at the living trees still holding the ridge. Bark hid the same kind of record. A person could walk that ridge for a lifetime and never know which summers had been hard. Mara closed the notebook. Reading one stump would not save a whole forest. It could, she decided, stop her from treating every tree as if it had lived the same easy life.</p>
+    </article>
+
+    <article class="problem" id="problem-a1" data-q="A1">
+      <div class="ph"><span class="qnum">A1</span><span class="ias">IAS 9-10.RC.4</span></div>
+      <div class="prompt">
+        <p>Which statement best describes the two central ideas, including how the second one builds on the first?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-a2" data-q="A2">
+      <div class="ph"><span class="qnum">A2</span><span class="ias">IAS 9-10.RC.13</span></div>
+      <div class="prompt">
+        <p>The author calls the dark seam a "scar" and writes that the oak had "kept growing." What tone does that word choice create?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-a3" data-q="A3">
+      <div class="ph"><span class="qnum">A3</span><span class="ias">IAS 9-10.RC.1</span></div>
+      <div class="prompt">
+        <p>The pinched rings "lined up with" the uncle's drought story, but the passage also says the wood did not print the word drought. What is the most reasonable inference?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-a4" data-q="A4">
+      <div class="ph"><span class="qnum">A4</span><span class="ias">IAS 9-10.RC.9</span></div>
+      <div class="prompt">
+        <p>In the sentence "they pinched tight for three years in a row," the word <b>pinched</b> most nearly means</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-a5" data-q="A5">
+      <div class="ph"><span class="qnum">A5</span><span class="ias">IAS 9-10.RC.5</span></div>
+      <div class="prompt">
+        <p>How does the author organize the information in the passage?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-a6" data-q="A6">
+      <div class="ph"><span class="qnum">A6</span><span class="ias">IAS 9-10.RC.6</span></div>
+      <div class="prompt">
+        <p>The ending says that reading one stump will not save a whole forest, but it can stop Mara from treating every tree as if it had lived the same easy life. What does that ending do?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-a7" data-q="A7">
+      <div class="ph"><span class="qnum">A7</span><span class="ias">PROPOSED · 9-10.W.1</span></div>
+      <div class="prompt">
+        <p>Write 4–6 sentences of your own. Make a claim about what Mara understands by the end of the passage. Give two pieces of evidence from the passage (quote a line or put it in your own words). Then explain how that evidence supports your claim.</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+  </section>
+
+  <p class="band">Section B · Biology I</p>
+
+  <section class="section" id="section-biology" data-section="biology">
+    <header class="sechead">
+      <h2>Cells, energy, DNA, and ecosystems</h2>
+      <p class="std">2023 IAS Biology. Answer from what you know. You do not need a textbook.</p>
+    </header>
+
+    <article class="problem" id="problem-b1" data-q="B1">
+      <div class="ph"><span class="qnum">B1</span><span class="ias">PROPOSED · HS-LS1-1</span></div>
+      <div class="prompt">
+        <p>A cell uses instructions in its DNA to build a protein. Which structure assembles the amino acids into that protein?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-b2" data-q="B2">
+      <div class="ph"><span class="qnum">B2</span><span class="ias">IAS HS-LS1-5, HS-LS1-7</span></div>
+      <div class="prompt">
+        <p>Which statement correctly pairs the chloroplast and the mitochondrion?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-b3" data-q="B3">
+      <div class="ph"><span class="qnum">B3</span><span class="ias">IAS HS-LS1-5</span></div>
+      <div class="prompt">
+        <p>During photosynthesis, a leaf uses light, carbon dioxide, and water. Name the two main products. You may name them in either order.</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-b4" data-q="B4">
+      <div class="ph"><span class="qnum">B4</span><span class="ias">IAS HS-LS1-7</span></div>
+      <div class="prompt">
+        <p>Which statement best describes cellular respiration?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-b5" data-q="B5">
+      <div class="ph"><span class="qnum">B5</span><span class="ias">IAS HS-LS2-3</span></div>
+      <div class="prompt">
+        <p>Picture the yeast setup: warm water, yeast, and sugar in a bottle, with a balloon stretched over the opening.</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-b6" data-q="B6">
+      <div class="ph"><span class="qnum">B6</span><span class="ias">IAS HS-LS1-1</span></div>
+      <div class="prompt">
+        <p>A gene is a section of DNA. What does the order of bases in that gene determine about the protein the cell builds?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-b7" data-q="B7">
+      <div class="ph"><span class="qnum">B7</span><span class="ias">IAS HS-LS2-4</span></div>
+      <div class="prompt">
+        <figure class="chart">
+          <figcaption>Energy stored at each level of a meadow food chain</figcaption>
+          <p class="chart-note">Energy units per year in this meadow. Longer bars mean more stored energy. Use the numbers.</p>
+          <ul class="bars">
+            <li class="bar-row">
+              <span class="who">Grass, producer</span>
+              <span class="track" aria-hidden="true"><span class="bar" style="width:100%"></span></span>
+              <span class="num">8,000</span>
+            </li>
+            <li class="bar-row">
+              <span class="who">Grasshoppers, primary consumer</span>
+              <span class="track" aria-hidden="true"><span class="bar" style="width:10%"></span></span>
+              <span class="num">800</span>
+            </li>
+            <li class="bar-row">
+              <span class="who">Shrews, secondary consumer</span>
+              <span class="track" aria-hidden="true"><span class="bar" style="width:1%"></span></span>
+              <span class="num">80</span>
+            </li>
+            <li class="bar-row">
+              <span class="who">Owls, tertiary consumer</span>
+              <span class="track" aria-hidden="true"><span class="bar" style="width:0.1%"></span></span>
+              <span class="num">8</span>
+            </li>
+          </ul>
+        </figure>
+        <p>The energy stored in the shrews is about what part of the energy stored in the grasshoppers?</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+
+    <article class="problem" id="problem-b8" data-q="B8">
+      <div class="ph"><span class="qnum">B8</span><span class="ias">IAS HS-LS2-4</span></div>
+      <div class="prompt">
+        <p>Explain why the stored energy gets much smaller at each step from the grass up to the owls. Use the numbers from the chart in your explanation.</p>
+      </div>
+      <div class="fields"></div>
+    </article>
+  </section>
+
+  <div class="submitbar noprint" id="submitBar">
+    <p id="formAlert" class="alert" hidden></p>
+    <button type="button" id="submitBtn">Submit check-in</button>
+    <p class="fine">One submission. After it sends, the answers lock. This page does not show a score.</p>
+    <p class="save-note">Answers save on this device while you work.</p>
+    <div id="reportHost"></div>
+  </div>
+
+  <p class="fine"><a href="../../">Family Games</a></p>
+</main>
+<script src="grade.js"></script>
+<script src="checkin.js"></script>
+</body>
+</html>

@@ -997,17 +997,24 @@
               ]
             },
             {
-              "id": "know-who-you-are-spoken",
+              "id": "english-biology-midyear-checkin",
               "version": 1,
-              "title": "English 9 and Ethics: spoken Know who you are answer",
-              "instruction": "Answer one Know who you are question out loud, in your own words.",
+              "title": "English 9 + Biology I: Mid-Year Check-In",
+              "instruction": "Independent mid-year check-in for English 9 and Biology I. About 30–40 minutes. No hints and no retries. The page does not award credit. If you are not sure, choose \"I'm not sure yet\" or write \"not sure yet.\"",
               "steps": [
-                "Get this week's question from Mom or the Bot.",
-                "Make short planning notes: how you start, two points, an example, how you finish.",
-                "Say your answer out loud to Mom, or record a voice memo.",
-                "Answer any follow-up question Mom asks."
+                "Open the English 9 + Biology I Mid-Year Check-In.",
+                "Read the passage and answer Section A on your own. There are no hints.",
+                "Answer Section B, including the chart and the explain-why box.",
+                "Fill every required box. If you are stuck, write \"not sure yet\" or choose \"I'm not sure yet.\"",
+                "Submit once, when every required box is answered."
               ],
-              "finishedMeans": "You gave your spoken answer and Mom listened."
+              "finishedMeans": "Submitted with all required boxes answered.",
+              "materials": [
+                {
+                  "label": "English 9 + Biology I Mid-Year Check-In",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/checkins/english-biology-midyear/"
+                }
+              ]
             }
           ]
         }
