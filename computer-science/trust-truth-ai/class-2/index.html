@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1115'/%3E%3C/svg%3E">
+<title>Class 2 — Deepfakes and misinformation</title>
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-storage-key="csTrustTruthAiClass2">
+<header>
+ <div>
+  <h1>Computer Science — Trust, Truth and AI</h1>
+  <p class="tagline">Being sure is not the same as being right.</p>
+  <span class="muted">Class 2 · Fri Jan 8, 2027 · 1:00–1:45 PM ET · tentative</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <nav class="unitnav" aria-label="Unit pages">
+  <a href="../">Syllabus</a>
+  <a href="../class-1/">Class 1</a>
+  <span aria-current="page">Class 2</span>
+  <a href="../class-3/">Class 3</a>
+  <a href="../class-4/">Class 4</a>
+  <a href="../class-5/">Class 5</a>
+  <a href="../assignment/">Assignment</a>
+  <a href="../unit-test/">Unit test</a>
+ </nav>
+
+ <section class="panel">
+  <span class="tag">Class 2</span>
+  <h2 style="margin-top:8px">Deepfakes and misinformation</h2>
+  <p>A deepfake is a picture, video, or voice changed so a real person seems to say or do something they did not. Misinformation is a claim that spreads when it is false or only partly true. A post with a million views is still not a source.</p>
+  <p>Today you check one viral claim and one image or video. You use three tools: source tracing, reverse image search, and the question “who benefits?” Then you write a verdict that shows the evidence.</p>
+  <p class="goal"><b>Learning objective:</b> Check one viral claim and one image or video, then write a verdict that a reader could retrace.</p>
+  <p class="note"><b>Indiana standard area:</b> Impacts of Computing — emerging technology, including AI-generated news (Computing Foundations 4565.D5.4). English 9 evaluating claims and research (9-10.RC.7, 9-10.W.5).</p>
+  <p class="note"><b>Finished means:</b> notes from each method on both items, and a verdict with evidence for the claim and for the image or video.</p>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <ul class="check">
+   <li id="ckClaim"><span class="mark" aria-hidden="true">○</span><div><b>Viral claim</b><div class="status"></div></div></li>
+   <li id="ckMedia"><span class="mark" aria-hidden="true">○</span><div><b>Image or video</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status"><b class="good">Class 2 evidence is in.</b><span id="doneWhen"></span></div>
+ </section>
+
+ <section class="panel">
+  <h2>Methods</h2>
+  <details class="note">
+   <summary>Hint: source tracing</summary>
+   <p>Follow the claim back to the first place that stated it, not the account that reposted it. A real origin has a name, a date, and a link you can open. If you cannot find where it started, write that. “I could not find an origin” is a result.</p>
+  </details>
+  <details class="note">
+   <summary>Hint: reverse image search</summary>
+   <p>On a computer, open Google, Bing, or TinEye and use the image-search control. Put the picture in. Look for an older copy, a different caption, or a stock photo. Write what you found and the link. If the search finds nothing, write that, and say what else you checked.</p>
+  </details>
+  <details class="note">
+   <summary>Hint: who benefits?</summary>
+   <p>Ask who gains if you believe this and share it. Money, votes, clicks, or a fight all count. That question does not prove the claim is false. A true claim can benefit someone too. It tells you where to look harder.</p>
+  </details>
+ </section>
+
+ <section class="panel" aria-labelledby="claimHead">
+  <h2 id="claimHead">One viral claim</h2>
+  <label class="lbl" for="claim">The claim</label>
+  <textarea id="claim" class="short" aria-describedby="h-claim"></textarea>
+  <p class="hint" id="h-claim"></p>
+  <label class="lbl" for="where">Where I saw it</label>
+  <textarea id="where" class="short" aria-describedby="h-where"></textarea>
+  <p class="hint" id="h-where"></p>
+  <label class="lbl" for="trace">Source tracing</label>
+  <textarea id="trace" aria-describedby="h-trace"></textarea>
+  <p class="hint" id="h-trace"></p>
+  <label class="lbl" for="benefits">Who benefits?</label>
+  <textarea id="benefits" class="short" aria-describedby="h-benefits"></textarea>
+  <p class="hint" id="h-benefits"></p>
+  <label class="lbl" for="claimVerdict">Verdict with evidence</label>
+  <textarea id="claimVerdict" aria-describedby="h-claimVerdict"></textarea>
+  <p class="hint" id="h-claimVerdict"></p>
+ </section>
+
+ <section class="panel" aria-labelledby="mediaHead">
+  <h2 id="mediaHead">One image or video</h2>
+  <label class="lbl" for="media">What it shows</label>
+  <textarea id="media" class="short" aria-describedby="h-media"></textarea>
+  <p class="hint" id="h-media"></p>
+  <label class="lbl" for="mediaWhere">Where I saw it</label>
+  <textarea id="mediaWhere" class="short" aria-describedby="h-mediaWhere"></textarea>
+  <p class="hint" id="h-mediaWhere"></p>
+  <label class="lbl" for="reverse">Reverse image search</label>
+  <textarea id="reverse" aria-describedby="h-reverse"></textarea>
+  <p class="hint" id="h-reverse"></p>
+  <label class="lbl" for="mediaTrace">Source tracing</label>
+  <textarea id="mediaTrace" aria-describedby="h-mediaTrace"></textarea>
+  <p class="hint" id="h-mediaTrace"></p>
+  <label class="lbl" for="mediaBenefits">Who benefits?</label>
+  <textarea id="mediaBenefits" class="short" aria-describedby="h-mediaBenefits"></textarea>
+  <p class="hint" id="h-mediaBenefits"></p>
+  <label class="lbl" for="mediaVerdict">Verdict with evidence</label>
+  <textarea id="mediaVerdict" aria-describedby="h-mediaVerdict"></textarea>
+  <p class="hint" id="h-mediaVerdict"></p>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically. Print anytime. In the print dialog, choose Save as PDF if you want a file to hand in.</p>
+  <button type="button" id="printBtn">Print / save as PDF</button>
+  <button type="button" class="sec" id="clearBtn">Start this page over</button>
+  <p><a href="../">Syllabus</a> · <a href="../../../">Family Games</a></p>
+ </section>
+</main>
+<script src="../lesson.js"></script>
+<script>
+"use strict";
+var IDS = ["claim","where","trace","benefits","claimVerdict","media","mediaWhere","reverse","mediaTrace","mediaBenefits","mediaVerdict"];
+TTA.start({
+ key: "csTrustTruthAiClass2",
+ subject: "Class work: Christian – Trust, Truth and AI, Class 2",
+ game: "Computer Science: Trust, Truth and AI — Class 2",
+ clearConfirm: "Erase Class 2 on this device?",
+ defaults: function(){
+  var state = {v:1, finishedAt:null};
+  IDS.forEach(function(id){ state[id] = ""; });
+  return state;
+ },
+ write: function(state){ IDS.forEach(function(id){ document.getElementById(id).value = state[id]; }); },
+ read: function(state){ IDS.forEach(function(id){ state[id] = document.getElementById(id).value; }); },
+ assess: function(state){
+  var claimOk = TTA.whyReal(state.claim) && TTA.whyReal(state.where) && TTA.whyReal(state.trace) && TTA.whyReal(state.benefits) && TTA.evidenced(state.claimVerdict);
+  var mediaOk = TTA.whyReal(state.media) && TTA.whyReal(state.mediaWhere) && TTA.whyReal(state.reverse) && TTA.whyReal(state.mediaTrace) && TTA.whyReal(state.mediaBenefits) && TTA.evidenced(state.mediaVerdict);
+  return {
+   complete: claimOk && mediaOk,
+   items: [
+    {id:"ckClaim", ok:claimOk, text: claimOk ? "Claim, methods, and verdict are in." : "The claim still needs every box, including a verdict with evidence."},
+    {id:"ckMedia", ok:mediaOk, text: mediaOk ? "Image or video, methods, and verdict are in." : "The image or video still needs every box, including a verdict with evidence."}
+   ]
+  };
+ },
+ paint: function(state){
+  TTA.paintText("claim", "h-claim", TTA.whyReal(state.claim), "Quote it or put it in your own words. Say it fully.", "Write the claim.");
+  TTA.paintText("where", "h-where", TTA.whyReal(state.where), "The site, show, or post. A name is enough.", "Say where you saw it.");
+  TTA.paintText("trace", "h-trace", TTA.whyReal(state.trace), "Who said it first, or that you could not find an origin. Include a link in the sentence if you have one.", "Write what the trace turned up.");
+  TTA.paintText("benefits", "h-benefits", TTA.whyReal(state.benefits), "Who gains if this spreads? This does not prove it is false.", "Name who benefits, and remember it is not proof.");
+  TTA.paintText("claimVerdict", "h-claimVerdict", TTA.evidenced(state.claimVerdict), "Real, false, or partly true, plus the evidence. One sentence with the reason is enough.", "Add the evidence, not only the verdict word.");
+  TTA.paintText("media", "h-media", TTA.whyReal(state.media), "Describe the picture or video. Do not only paste a link.", "Say what it shows.");
+  TTA.paintText("mediaWhere", "h-mediaWhere", TTA.whyReal(state.mediaWhere), "Where you saw it.", "Say where you saw it.");
+  TTA.paintText("reverse", "h-reverse", TTA.whyReal(state.reverse), "What the image search found, or that it found nothing, and the link if there is one.", "Write the search result.");
+  TTA.paintText("mediaTrace", "h-mediaTrace", TTA.whyReal(state.mediaTrace), "Where the picture or video started, if you can find it.", "Write the trace.");
+  TTA.paintText("mediaBenefits", "h-mediaBenefits", TTA.whyReal(state.mediaBenefits), "Who gains if people believe the story on this image?", "Name who benefits.");
+  TTA.paintText("mediaVerdict", "h-mediaVerdict", TTA.evidenced(state.mediaVerdict), "Does this image or video show what the post claims? Give the evidence.", "Add the evidence, not only the verdict word.");
+ },
+ report: function(state){
+  return {
+   "Report type": "Trust, Truth and AI, Class 2",
+   "Viral claim (his words, verbatim)": state.claim,
+   "Where he saw the claim (his words, verbatim)": state.where,
+   "Source tracing of the claim (his words, verbatim)": state.trace,
+   "Who benefits from the claim (his words, verbatim)": state.benefits,
+   "Claim verdict with evidence (his words, verbatim)": state.claimVerdict,
+   "Image or video (his words, verbatim)": state.media,
+   "Where he saw the image or video (his words, verbatim)": state.mediaWhere,
+   "Reverse image search (his words, verbatim)": state.reverse,
+   "Source tracing of the image or video (his words, verbatim)": state.mediaTrace,
+   "Who benefits from the image or video (his words, verbatim)": state.mediaBenefits,
+   "Image or video verdict with evidence (his words, verbatim)": state.mediaVerdict
+  };
+ }
+});
+</script>
+</body>
+</html>

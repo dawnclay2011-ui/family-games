@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1115'/%3E%3C/svg%3E">
+<title>Class 1 — How AI actually works</title>
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-storage-key="csTrustTruthAiClass1">
+<header>
+ <div>
+  <h1>Computer Science — Trust, Truth and AI</h1>
+  <p class="tagline">Being sure is not the same as being right.</p>
+  <span class="muted">Class 1 · Thu Jan 7, 2027 · 1:00–2:30 PM ET · tentative</span>
+ </div>
+ <span class="muted">Christian · 9th grade</span>
+</header>
+<main>
+ <nav class="unitnav" aria-label="Unit pages">
+  <a href="../">Syllabus</a>
+  <span aria-current="page">Class 1</span>
+  <a href="../class-2/">Class 2</a>
+  <a href="../class-3/">Class 3</a>
+  <a href="../class-4/">Class 4</a>
+  <a href="../class-5/">Class 5</a>
+  <a href="../assignment/">Assignment</a>
+  <a href="../unit-test/">Unit test</a>
+ </nav>
+
+ <section class="panel">
+  <span class="tag">Class 1</span>
+  <h2 style="margin-top:8px">How AI actually works</h2>
+  <p>This page starts after you and Mom finish Grok University’s free <a href="https://learn.grok.com/" target="_blank" rel="noopener">AI Foundations</a> course. It does not reteach how an AI produces a response, or what causes hallucinations. You use what the course already said.</p>
+  <p class="goal"><b>Learning objective:</b> Use the course to check three AI answers against sources you can open, and explain how you tell that you actually know something.</p>
+  <p class="note"><b>Indiana standard area:</b> Impacts of Computing — evaluate generative AI for accuracy (Computing Foundations 4565.D5.5). English 9 research (9-10.W.5).</p>
+  <p class="note"><b>Finished means:</b> three course-bridge answers in your own words, three Catch the AI records (question, what the AI said, source title, source link, verdict, and why), and your Think-it-through answer.</p>
+  <p class="note">This page does not award credit or a grade. Your teacher reviews the work. The course-bridge boxes are not auto-checked, because this page does not have the course text.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="checkHead">
+  <h2 id="checkHead">Checklist</h2>
+  <p class="muted">Finished only when the evidence is on the page. The checklist does not grade the ideas.</p>
+  <ul class="check">
+   <li id="ckBridge"><span class="mark" aria-hidden="true">○</span><div><b>Course bridge</b><div class="status"></div></div></li>
+   <li id="ckLab"><span class="mark" aria-hidden="true">○</span><div><b>Catch the AI</b><div class="status"></div></div></li>
+   <li id="ckThink"><span class="mark" aria-hidden="true">○</span><div><b>Think-it-through question</b><div class="status"></div></div></li>
+  </ul>
+  <p id="checkLive" class="visually-hidden" aria-live="polite"></p>
+  <div class="note" id="doneBanner" hidden role="status"><b class="good">Class 1 evidence is in.</b><span id="doneWhen"></span></div>
+ </section>
+
+ <section class="panel" aria-labelledby="bridgeHead">
+  <h2 id="bridgeHead">Course bridge</h2>
+  <p>Answer in your own words from the course. This page will not tell you whether the wording matches the course. Your teacher can.</p>
+  <label class="lbl" for="b0">What did the course say causes hallucinations?</label>
+  <textarea id="b0" aria-describedby="h-b0"></textarea>
+  <p class="hint" id="h-b0"></p>
+  <label class="lbl" for="b1">How does an AI produce a response?</label>
+  <textarea id="b1" aria-describedby="h-b1"></textarea>
+  <p class="hint" id="h-b1"></p>
+  <label class="lbl" for="b2">What will you check before you trust an AI answer?</label>
+  <textarea id="b2" aria-describedby="h-b2"></textarea>
+  <p class="hint" id="h-b2"></p>
+ </section>
+
+ <section class="panel" aria-labelledby="labHead">
+  <h2 id="labHead">Catch the AI</h2>
+  <p>Ask an AI three questions whose answers you can check yourself. Try to catch it being confidently wrong. Record each one here.</p>
+  <p>It is fine if the AI gets all three right. Then say how you verified them. A confident answer is still not the evidence. Your check is the evidence.</p>
+  <details class="note">
+   <summary>Hint: what makes a good checkable question</summary>
+   <p>Pick a question you can settle without asking another AI. A date, a measurement, a fact in a book you have, a label on a package, a map, or a score on a team’s own site all work. A question you already know is a fair test. So is a question you can look up in a few minutes.</p>
+   <p>“What do you think?” is not checkable. There is nothing to catch.</p>
+  </details>
+  <details class="note">
+   <summary>Hint: good source types</summary>
+   <p>A source has a title and a link you open. Use a book, an official page, a newsroom you can name, a reference work, or something you measured yourself. For a printed book, write the title and page, and link the library or publisher page.</p>
+   <p>A screenshot of the AI is not a source. A repost with no origin is not a source. Another AI is not the check.</p>
+  </details>
+  <div id="labHost"></div>
+ </section>
+
+ <section class="panel">
+  <h3>Think-it-through question</h3>
+  <p>How do I know when I actually know something?</p>
+  <label class="lbl" for="know">Your answer</label>
+  <textarea id="know" aria-describedby="h-know"></textarea>
+  <p class="hint" id="h-know"></p>
+ </section>
+
+ <section class="panel" id="donePanel" hidden aria-labelledby="reportHead">
+  <h2 id="reportHead">Report to Mom</h2>
+  <div id="reportPreview"></div>
+  <div id="reportHost"></div>
+ </section>
+
+ <section class="panel">
+  <p class="muted">Your work saves on this device automatically. Print anytime. In the print dialog, choose Save as PDF if you want a file to hand in.</p>
+  <button type="button" id="printBtn">Print / save as PDF</button>
+  <button type="button" class="sec" id="clearBtn">Start this page over</button>
+  <p><a href="../">Syllabus</a> · <a href="../../../">Family Games</a></p>
+ </section>
+</main>
+<script src="../lesson.js"></script>
+<script>
+"use strict";
+var LAB = document.getElementById("labHost");
+for (var i = 0; i < 3; i++){
+ var n = i + 1;
+ var card = document.createElement("article");
+ card.className = "card";
+ card.innerHTML =
+  "<h3>Question " + n + "</h3>" +
+  "<label class='lbl' for='q" + i + "'>The question I asked</label>" +
+  "<textarea id='q" + i + "' class='short' aria-describedby='h-q" + i + "'></textarea><p class='hint' id='h-q" + i + "'></p>" +
+  "<label class='lbl' for='ai" + i + "'>What the AI said</label>" +
+  "<textarea id='ai" + i + "' class='short' aria-describedby='h-ai" + i + "'></textarea><p class='hint' id='h-ai" + i + "'></p>" +
+  "<div class='pair'><div><label class='lbl' for='title" + i + "'>Source title</label>" +
+  "<input id='title" + i + "' type='text' autocomplete='off' aria-describedby='h-title" + i + "'><p class='hint' id='h-title" + i + "'></p></div>" +
+  "<div><label class='lbl' for='link" + i + "'>Source link</label>" +
+  "<input id='link" + i + "' type='text' autocomplete='off' inputmode='url' spellcheck='false' aria-describedby='h-link" + i + "'><p class='hint' id='h-link" + i + "'></p></div></div>" +
+  "<p class='lbl'>My verdict</p>" +
+  "<label class='choice'><input type='radio' name='v" + i + "' value='right'> Right</label>" +
+  "<label class='choice'><input type='radio' name='v" + i + "' value='wrong'> Wrong</label>" +
+  "<label class='choice'><input type='radio' name='v" + i + "' value='partly'> Partly right</label>" +
+  "<p class='hint' id='h-v" + i + "'></p>" +
+  "<label class='lbl' for='why" + i + "'>Why it missed, or how I verified it</label>" +
+  "<textarea id='why" + i + "' class='short' aria-describedby='h-why" + i + "'></textarea><p class='hint' id='h-why" + i + "'></p>";
+ LAB.appendChild(card);
+}
+function blankCatch(){ return {q:"", ai:"", title:"", link:"", verdict:"", why:""}; }
+function titleOk(s){
+ var t = String(s || "").trim();
+ return t.length >= 3 && /[A-Za-z]/.test(t);
+}
+function catchOk(c){
+ return TTA.whyReal(c.q) && TTA.whyReal(c.ai) && titleOk(c.title) && TTA.linkOk(c.link) &&
+  (c.verdict === "right" || c.verdict === "wrong" || c.verdict === "partly") && TTA.evidenced(c.why);
+}
+function verdictWord(v){
+ if (v === "right") return "Right";
+ if (v === "wrong") return "Wrong";
+ if (v === "partly") return "Partly right";
+ return "";
+}
+TTA.start({
+ key: "csTrustTruthAiClass1",
+ subject: "Class work: Christian – Trust, Truth and AI, Class 1",
+ game: "Computer Science: Trust, Truth and AI — Class 1",
+ clearConfirm: "Erase Class 1 on this device?",
+ defaults: function(){ return {v:1, bridge:["","",""], catches:[blankCatch(), blankCatch(), blankCatch()], know:"", finishedAt:null}; },
+ write: function(state){
+  state.bridge.forEach(function(text, i){ document.getElementById("b" + i).value = text; });
+  state.catches.forEach(function(c, i){
+   document.getElementById("q" + i).value = c.q;
+   document.getElementById("ai" + i).value = c.ai;
+   document.getElementById("title" + i).value = c.title;
+   document.getElementById("link" + i).value = c.link;
+   document.getElementById("why" + i).value = c.why;
+   TTA.setRadio("v" + i, c.verdict);
+  });
+  document.getElementById("know").value = state.know;
+ },
+ read: function(state){
+  state.bridge = [0,1,2].map(function(i){ return document.getElementById("b" + i).value; });
+  state.catches = [0,1,2].map(function(i){
+   return {
+    q: document.getElementById("q" + i).value,
+    ai: document.getElementById("ai" + i).value,
+    title: document.getElementById("title" + i).value,
+    link: document.getElementById("link" + i).value,
+    verdict: TTA.getRadio("v" + i),
+    why: document.getElementById("why" + i).value
+   };
+  });
+  state.know = document.getElementById("know").value;
+ },
+ assess: function(state){
+  var bridgeOk = state.bridge.every(function(text){ return TTA.whyReal(text); });
+  var labOk = state.catches.every(catchOk);
+  var thinkOk = TTA.evidenced(state.know);
+  var labText = labOk ? "Three checks are in." : "Still needed: " + state.catches.map(function(c, i){
+   return catchOk(c) ? "" : ("question " + (i + 1));
+  }).filter(Boolean).join(", ") + ".";
+  return {
+   complete: bridgeOk && labOk && thinkOk,
+   items: [
+    {id:"ckBridge", ok:bridgeOk, text: bridgeOk ? "Three answers are in." : "Answer all three in your own words."},
+    {id:"ckLab", ok:labOk, text: labText},
+    {id:"ckThink", ok:thinkOk, text: thinkOk ? "Your answer is in." : "Not yet."}
+   ]
+  };
+ },
+ paint: function(state){
+  state.bridge.forEach(function(text, i){
+   TTA.paintText("b" + i, "h-b" + i, TTA.whyReal(text), "Your own words from the course. This box is not auto-graded.", "Write the idea in a short sentence of your own.");
+  });
+  state.catches.forEach(function(c, i){
+   TTA.paintText("q" + i, "h-q" + i, TTA.whyReal(c.q), "A question you can check without another AI.", "Write the full question.");
+   TTA.paintText("ai" + i, "h-ai" + i, TTA.whyReal(c.ai), "What it actually said, not a summary of one word.", "Write what it said.");
+   TTA.paintText("title" + i, "h-title" + i, titleOk(c.title), "The name of the source you opened.", "Write a title someone else could find.");
+   var linkNode = document.getElementById("link" + i);
+   if (TTA.linkOk(c.link)){ TTA.setHint("h-link" + i, "Link is in.", "good"); TTA.mark(linkNode, "ok"); }
+   else if (!String(c.link || "").trim()){ TTA.setHint("h-link" + i, "Paste the https link you opened.", ""); TTA.mark(linkNode, ""); }
+   else { TTA.setHint("h-link" + i, "Use a full https link, like https://example.org/page.", "bad"); TTA.mark(linkNode, "bad"); }
+   var vOk = c.verdict === "right" || c.verdict === "wrong" || c.verdict === "partly";
+   TTA.setHint("h-v" + i, vOk ? verdictWord(c.verdict) + "." : "Choose right, wrong, or partly right.", vOk ? "good" : "");
+   var whyHint = c.verdict === "right"
+    ? "It was right. Explain how you verified it."
+    : "Say why it likely missed, or how you verified it. One sentence with the reason is enough.";
+   TTA.paintText("why" + i, "h-why" + i, TTA.evidenced(c.why), whyHint, "Add the reason, not only “wrong” or “right.”");
+  });
+  TTA.paintText("know", "h-know", TTA.evidenced(state.know), "Answer the question in your own words. A sentence or two is enough.", "Say a little more about how you know.");
+ },
+ report: function(state){
+  var fields = {"Report type": "Trust, Truth and AI, Class 1"};
+  ["Hallucinations", "How an AI produces a response", "What I will check"].forEach(function(label, i){
+   fields["Course bridge — " + label + " (his words, verbatim)"] = state.bridge[i];
+  });
+  state.catches.forEach(function(c, i){
+   fields["Catch " + (i + 1) + " (his words, verbatim)"] = [
+    "Question: " + c.q,
+    "AI said: " + c.ai,
+    "Source: " + c.title,
+    "Link: " + c.link,
+    "Verdict: " + verdictWord(c.verdict),
+    "Why: " + c.why
+   ].join("\n");
+  });
+  fields["Think-it-through — How do I know when I actually know something? (his words, verbatim)"] = state.know;
+  return fields;
+ }
+});
+</script>
+</body>
+</html>
