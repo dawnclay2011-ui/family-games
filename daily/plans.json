@@ -1115,6 +1115,46 @@
           "status": "ready",
           "tasks": [
             {
+              "id": "algebra-1-midyear-checkin",
+              "version": 1,
+              "title": "Algebra I: Mid-Year Check-In (carries forward)",
+              "instruction": "Independent mid-year check-in (12 core problems plus 2 optional stretch problems, about 20–30 minutes, no hints, single submission). Work carefully on paper and show your steps in the work boxes.",
+              "steps": [
+                "Open the Algebra I Mid-Year Check-In link.",
+                "Work through all 12 core problems on your own with no hints (write \"not sure yet\" if you truly get stuck, rather than leaving a box blank).",
+                "Show your steps and reasoning in the required work boxes.",
+                "Try the 2 optional stretch problems if you want a challenge.",
+                "Submit your check-in once you've checked over your work."
+              ],
+              "finishedMeans": "Your check-in is submitted with all 12 core problems and required work boxes answered.",
+              "materials": [
+                {
+                  "label": "Algebra I Mid-Year Check-In",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/math/algebra-1-midyear-checkin/"
+                }
+              ]
+            },
+            {
+              "id": "english-biology-midyear-checkin",
+              "version": 1,
+              "title": "English 9 + Biology I: Mid-Year Check-In (carries forward)",
+              "instruction": "Independent mid-year check-in for English 9 and Biology I. About 30–40 minutes. No hints and no retries. The page does not award credit. If you are not sure, choose \"I'm not sure yet\" or write \"not sure yet.\"",
+              "steps": [
+                "Open the English 9 + Biology I Mid-Year Check-In.",
+                "Read the passage and answer Section A on your own. There are no hints.",
+                "Answer Section B, including the chart and the explain-why box.",
+                "Fill every required box. If you are stuck, write \"not sure yet\" or choose \"I'm not sure yet.\"",
+                "Submit once, when every required box is answered."
+              ],
+              "finishedMeans": "Submitted with all required boxes answered.",
+              "materials": [
+                {
+                  "label": "English 9 + Biology I Mid-Year Check-In",
+                  "href": "https://dawnclay2011-ui.github.io/family-games/checkins/english-biology-midyear/"
+                }
+              ]
+            },
+            {
               "id": "algebra-food-truck-dec15",
               "version": 1,
               "title": "Algebra I: Food Truck shift",
